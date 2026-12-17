@@ -8,8 +8,14 @@ import Pill from "@/src/components/Pill";
 import StatBlock from "@/src/components/StatBlock";
 import Steps from "@/src/components/Steps";
 import { getFormats, getSite, getStats } from "@/src/lib/content";
+import { SITE_URL, shareCards } from "@/src/lib/share";
 
-export const metadata: Metadata = { title: "Sponsor Blobby" };
+export const metadata: Metadata = {
+  title: "Sponsor Blobby",
+  description:
+    "Sponsor a 30-second reel on AI news, seen by developers and people who use AI tools.",
+  ...shareCards(`${SITE_URL}sponsors/`),
+};
 
 export default function Sponsors() {
   const { show, items } = getStats();

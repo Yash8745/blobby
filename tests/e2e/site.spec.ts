@@ -64,6 +64,27 @@ test("a bad path shows the 404 page and nothing else fails", async ({ page }) =>
   expect(seen.failed).toEqual([`404 ${response?.url()}`]);
 });
 
+for (const [path, title] of [
+  ["", "Blobby: AI news in 30 seconds"],
+  ["sponsors/", "Sponsor Blobby"],
+]) {
+  test(`/${path} has share tags and a served share image`, async ({ page, request }) => {
+    await page.goto(path);
+    const meta = (key: string) =>
+      page.locator(`meta[property="${key}"], meta[name="${key}"]`).getAttribute("content");
+    const site = "https://yash8745.github.io/sandbox-pages/";
+    const description = await meta("description");
+    expect(await meta("og:url")).toBe(site + path);
+    for (const card of ["og", "twitter"]) {
+      expect(await meta(`${card}:title`)).toBe(title);
+      expect(await meta(`${card}:description`)).toBe(description);
+      expect(await meta(`${card}:image`)).toBe(`${site}share.png`);
+    }
+    expect(await meta("twitter:card")).toBe("summary_large_image");
+    expect((await request.get("share.png")).status()).toBe(200);
+  });
+}
+
 test("every internal link answers 200", async ({ page, request }) => {
   const links = new Set<string>();
   for (const path of ["", "sponsors/", BAD]) {
