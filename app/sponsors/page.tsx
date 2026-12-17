@@ -60,7 +60,7 @@ export default function Sponsors() {
           <Steps />
           <h2 className="rules-title">Rules</h2>
           <div className="section-body">
-            <p>We only cover products we have tried.</p>
+            <p>We only sponsor products we have tried.</p>
             <p>Sponsored reels carry Instagram&apos;s paid partnership label.</p>
           </div>
         </Band>

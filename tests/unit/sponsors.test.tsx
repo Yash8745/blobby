@@ -1,7 +1,7 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import NotFound from "../../app/not-found";
+import NotFound, { metadata as notFoundMetadata } from "../../app/not-found";
 import Sponsors from "../../app/sponsors/page";
 import Header from "../../src/components/Header";
 import { getStats } from "../../src/lib/content";
@@ -93,7 +93,7 @@ describe("Sponsors", () => {
       "The reel goes live",
       "Results at 72 hours",
     ]);
-    expect(screen.getByText("We only cover products we have tried.")).toBeTruthy();
+    expect(screen.getByText("We only sponsor products we have tried.")).toBeTruthy();
     expect(
       screen.getByText("Sponsored reels carry Instagram's paid partnership label."),
     ).toBeTruthy();
@@ -118,6 +118,10 @@ describe("Header", () => {
 });
 
 describe("404", () => {
+  it("has its own title", () => {
+    expect(notFoundMetadata.title).toBe("Page not found");
+  });
+
   it("shows Blobby asking, and a way home under the base path", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
     render(<NotFound />);

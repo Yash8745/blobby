@@ -3,8 +3,6 @@
   "followers": 3,
   "items": [
     { "label": "Followers", "value": "3", "asOf": "2026-12-17" },
-    { "label": "Avg views per reel (30 days)", "value": "62", "asOf": "2026-12-17" },
-    { "label": "Reels per week", "value": "21 planned", "asOf": "2026-12-17" },
-    { "label": "Top countries", "value": "to be read from Insights", "asOf": "2026-12-17" }
+    { "label": "Avg views per reel (30 days)", "value": "62", "asOf": "2026-12-17" }
   ]
 }

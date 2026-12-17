@@ -1,7 +1,10 @@
+import type { Metadata } from "next";
 import Header from "@/src/components/Header";
 import Pill from "@/src/components/Pill";
 import { withBase } from "@/src/lib/base";
 import { ACTIONS, FRAME } from "@/src/toy/sprite";
+
+export const metadata: Metadata = { title: "Page not found" };
 
 export default function NotFound() {
   const { sheet, frames } = ACTIONS.ask;

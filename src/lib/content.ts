@@ -55,9 +55,14 @@ export function getReels(
   return reels.map((reel) => ({ ...reel, instagramUrl: reel.instagramUrl || profileUrl }));
 }
 
+const ISO_DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;
+
 export function getStats(stats: StatsFile = statsFile): { show: boolean; items: Stat[] } {
   for (const item of stats.items) {
     if (!item.asOf) throw new Error(`stat ${item.label} has no asOf date`);
+    if (!ISO_DATE.test(item.asOf)) {
+      throw new Error(`stat ${item.label} has a badly formed asOf date: ${item.asOf}`);
+    }
   }
   return { show: stats.followers >= stats.minFollowersToShow, items: stats.items };
 }

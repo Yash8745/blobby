@@ -58,6 +58,7 @@ test("a bad path shows the 404 page and nothing else fails", async ({ page }) =>
   expect(response?.status()).toBe(404);
   await settle(page);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Not here.");
+  await expect(page).toHaveTitle("Page not found");
   // Only the missing document itself may be reported.
   expect(seen.errors.filter((error) => !error.endsWith(BAD))).toEqual([]);
   expect(seen.failed).toEqual([`404 ${response?.url()}`]);

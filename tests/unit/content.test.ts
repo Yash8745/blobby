@@ -73,8 +73,19 @@ describe("getStats", () => {
     expect(() => getStats(bad)).toThrow("stat Reels per week has no asOf date");
   });
 
-  it("ships four dated stats", () => {
-    expect(getStats().items).toHaveLength(4);
+  it.each(["17-12-2026", "2026-12-7", "2026/12/17", "2026-13-01", "soon"])(
+    "rejects the badly formed date %s, naming the stat",
+    (asOf) => {
+      const bad = stats(3, [{ label: "Followers", value: "3", asOf }]);
+      expect(() => getStats(bad)).toThrow("stat Followers has a badly formed asOf date");
+    },
+  );
+
+  it("ships only the two stats that have real values", () => {
+    expect(getStats().items.map((i) => i.label)).toEqual([
+      "Followers",
+      "Avg views per reel (30 days)",
+    ]);
   });
 });
 

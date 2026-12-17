@@ -30,6 +30,11 @@
   margin-top: 40px;
 }
 
+/* An odd one out takes the whole row. */
+.stat:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
 .stat,
 .format {
   padding: 24px;
