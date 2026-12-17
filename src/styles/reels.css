@@ -1,0 +1,93 @@
+.reels-note {
+  max-width: 46ch;
+  margin-top: 16px;
+}
+
+.reel-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 420px);
+  justify-content: center;
+  gap: 48px 24px;
+  margin: 40px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 640px) {
+  .reel-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .reel-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.reel-media {
+  position: relative;
+  aspect-ratio: 9 / 16;
+  background: var(--band-ink);
+}
+
+.reel-media video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.reel-play {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.reel h3 {
+  margin-top: 16px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+
+.reel-month {
+  margin-top: 8px;
+}
+
+.reel-source {
+  overflow-wrap: anywhere;
+}
+
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 16px var(--pad-side);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.lightbox button {
+  align-self: flex-end;
+  border: 0;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* The largest 9:16 frame that fits under the Close button. */
+.lightbox video {
+  width: min(100%, calc((100vh - 96px) * 9 / 16));
+  width: min(100%, calc((100dvh - 96px) * 9 / 16));
+  aspect-ratio: 9 / 16;
+}
