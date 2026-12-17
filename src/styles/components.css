@@ -1,0 +1,151 @@
+.wrap {
+  width: 100%;
+  max-width: var(--maxw);
+  margin: 0 auto;
+  padding: 0 var(--pad-side);
+}
+
+.band {
+  padding-bottom: var(--pad-hero);
+}
+
+.band-dark {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.band-light {
+  background: var(--band);
+  color: var(--band-ink);
+}
+
+.band-hero {
+  padding-top: var(--pad-hero);
+}
+
+.band-band {
+  padding-top: var(--pad-band);
+  padding-bottom: var(--pad-band);
+}
+
+.band-footer {
+  padding-top: var(--pad-footer);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+/* Keeps the accented phrase on one line unless it cannot fit. */
+.hero h1 .accent {
+  display: inline-block;
+}
+
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 20px;
+  padding-bottom: 20px;
+}
+
+.wordmark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.handle {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: none;
+}
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 0 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.pill-light {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.pill-dark {
+  background: var(--band-ink);
+  color: var(--band);
+}
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-underline-offset: 4px;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 48px;
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .hero {
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 64px;
+  }
+}
+
+.hero-sub {
+  max-width: 34ch;
+  margin-top: 24px;
+  color: var(--muted);
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+  margin-top: 32px;
+}
+
+/* Holds the toy's square until the toy exists. */
+.toy-placeholder {
+  width: 100%;
+  max-width: 440px;
+  aspect-ratio: 1;
+  margin: 0 auto;
+  border: 1px solid var(--muted);
+}
+
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 32px;
+}
+
+.footer h2 {
+  max-width: 16ch;
+}
+
+.footer-small {
+  margin-top: 32px;
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}

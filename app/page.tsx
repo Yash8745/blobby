@@ -1,7 +1,15 @@
+import Footer from "@/src/components/Footer";
+import Header from "@/src/components/Header";
+import Hero from "@/src/components/Hero";
+
 export default function Home() {
   return (
-    <main>
-      <h1>AI news, in 30 seconds.</h1>
-    </main>
+    <>
+      <Header />
+      <main>
+        <Hero toy={<div className="toy-placeholder" aria-hidden="true" />} />
+      </main>
+      <Footer />
+    </>
   );
 }
