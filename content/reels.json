@@ -1,0 +1,29 @@
+[
+  {
+    "slug": "skydive",
+    "title": "ChatGPT can now drive your Mac",
+    "month": "Dec 2026",
+    "source": "TechRadar",
+    "preview": "/reels/skydive/preview.mp4",
+    "poster": "/reels/skydive/poster.jpg",
+    "full": "/reels/skydive/full.mp4"
+  },
+  {
+    "slug": "gpt63",
+    "title": "GPT-6.3 beats Fable at a tenth of the cost",
+    "month": "Dec 2026",
+    "source": "VentureBeat",
+    "preview": "/reels/gpt63/preview.mp4",
+    "poster": "/reels/gpt63/poster.jpg",
+    "full": "/reels/gpt63/full.mp4"
+  },
+  {
+    "slug": "hashicorp",
+    "title": "Would you trust your bots?",
+    "month": "Dec 2026",
+    "source": "HashiCorp",
+    "preview": "/reels/hashicorp/preview.mp4",
+    "poster": "/reels/hashicorp/poster.jpg",
+    "full": "/reels/hashicorp/full.mp4"
+  }
+]
