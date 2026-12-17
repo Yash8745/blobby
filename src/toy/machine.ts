@@ -28,7 +28,7 @@ const GRAVITY = 1200;
 const FALL_SPEED = 160;
 const DROP_EVERY = 1100;
 const IDLE_HOP_EVERY = 2400;
-const DROP_FROM = -340;
+const DROP_FROM = -400;
 
 export function initial(width: number): ToyState {
   return {

@@ -98,6 +98,12 @@ describe("getFormats", () => {
     expect(getFormats(formats).map((f) => f.name)).toEqual(["B", "A"]);
   });
 
+  it("ships the format descriptions", () => {
+    const [reel, , newsletter] = getFormats().map((f) => f.what);
+    expect(reel).toBe("A full 30 s Blobby reel about the product, with sources shown on screen.");
+    expect(newsletter).toBe("A slot in the weekly newsletter.");
+  });
+
   it("ships the three formats", () => {
     expect(getFormats().map((f) => [f.name, f.price])).toEqual([
       ["Dedicated reel", "on request"],

@@ -77,8 +77,8 @@ canvas {
 .mono {
   font-family: var(--font-mono);
   font-size: var(--label);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
+  letter-spacing: 0;
+  color: var(--label-ink, var(--label-on-dark));
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -22,6 +22,16 @@ describe("BlobbyToy", () => {
     expect(screen.getByRole("button", { name: "Play" })).toBeTruthy();
   });
 
+  it("puts the label and readout in one row under the frame", () => {
+    render(<BlobbyToy />);
+    const row = screen.getByText("news 000").parentElement!;
+    expect(box().contains(row)).toBe(false);
+    expect([...row.children].map((c) => c.textContent)).toEqual([
+      "Blobby on the news feed",
+      "news 000",
+    ]);
+  });
+
   it("takes keys only while playing and only on the box", () => {
     render(<BlobbyToy />);
     for (const key of ["ArrowLeft", "ArrowRight", " "]) {

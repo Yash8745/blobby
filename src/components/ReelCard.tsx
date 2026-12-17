@@ -79,7 +79,7 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
         />
         <button
           type="button"
-          className="pill pill-light reel-play"
+          className="pill reel-play"
           aria-label={`Play: ${reel.title}`}
           onClick={(event) => {
             // Safari does not focus clicked buttons; the lightbox returns focus here.
@@ -91,15 +91,17 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
         </button>
       </div>
       <h3>{reel.title}</h3>
-      <p className="reel-month mono">{reel.month}</p>
       <p className="reel-source mono">from the source: {reel.source}</p>
-      <a
-        className="text-link"
-        aria-label={`Open on Instagram: ${reel.title}`}
-        {...linkProps(reel.instagramUrl)}
-      >
-        Open on Instagram
-      </a>
+      <div className="reel-meta">
+        <p className="mono">{reel.month}</p>
+        <a
+          className="text-link"
+          aria-label={`Open on Instagram: ${reel.title}`}
+          {...linkProps(reel.instagramUrl)}
+        >
+          Open on Instagram
+        </a>
+      </div>
     </article>
   );
 }

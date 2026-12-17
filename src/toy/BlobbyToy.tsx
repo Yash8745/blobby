@@ -66,9 +66,6 @@ export default function BlobbyToy() {
         onKeyUp={onKey}
         onBlur={game.clear}
       >
-        <p className="toy-readout mono">
-          news {String(state?.caught ?? 0).padStart(3, "0")}
-        </p>
         <div
           ref={stage}
           className={playing ? "toy-stage is-playing" : "toy-stage"}
@@ -114,7 +111,10 @@ export default function BlobbyToy() {
           </div>
         )}
       </div>
-      <p className="toy-label mono">Blobby on the news feed</p>
+      <div className="toy-caption">
+        <p className="mono">Blobby on the news feed</p>
+        <p className="mono">news {String(state?.caught ?? 0).padStart(3, "0")}</p>
+      </div>
     </div>
   );
 }

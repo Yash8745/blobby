@@ -93,6 +93,17 @@ describe("ReelGrid", () => {
   });
 });
 
+describe("ReelCard text", () => {
+  it("reads title, source, then month beside the Instagram link", () => {
+    render(<ReelGrid />);
+    const card = screen.getByRole("heading", { level: 3, name: first.title }).parentElement!;
+    const [, title, source, meta] = card.children;
+    expect(title.textContent).toBe(first.title);
+    expect(source.textContent).toBe(`from the source: ${first.source}`);
+    expect(meta.textContent).toBe(`${first.month}Open on Instagram`);
+  });
+});
+
 describe("ReelCard video", () => {
   it("is muted, inline, looping and loads only metadata", () => {
     render(<ReelGrid />);

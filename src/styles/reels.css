@@ -7,7 +7,7 @@
   display: grid;
   grid-template-columns: minmax(0, 420px);
   justify-content: center;
-  gap: 48px 24px;
+  gap: 48px 32px;
   margin: 40px 0 0;
   padding: 0;
   list-style: none;
@@ -28,7 +28,9 @@
 .reel-media {
   position: relative;
   aspect-ratio: 9 / 16;
-  background: var(--band-ink);
+  overflow: hidden;
+  border-radius: var(--radius-media);
+  background: var(--media-bg);
 }
 
 .reel-media video {
@@ -39,12 +41,26 @@
 
 .reel-play {
   position: absolute;
+  right: 16px;
   bottom: 16px;
-  left: 16px;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 18px;
   border: 0;
+  background: var(--play-bg);
+  color: var(--ink);
   font: inherit;
+  font-size: 14px;
   font-weight: 700;
   cursor: pointer;
+}
+
+/* A play triangle, drawn so the button's text stays "Play". */
+.reel-play::before {
+  content: "";
+  border-style: solid;
+  border-width: 5px 0 5px 8px;
+  border-color: transparent transparent transparent currentColor;
 }
 
 .reel h3 {
@@ -55,12 +71,16 @@
   letter-spacing: -0.02em;
 }
 
-.reel-month {
+.reel-source {
   margin-top: 8px;
+  overflow-wrap: anywhere;
 }
 
-.reel-source {
-  overflow-wrap: anywhere;
+.reel-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: 16px;
 }
 
 .lightbox {

@@ -5,11 +5,17 @@
   --band-ink: #000;
   --muted: #e6e6e6;
   --accent: #3b82f6;
+  --rule: #262626;
+  /* Secondary labels: each passes AA on its own band. */
+  --label-on-dark: #9ca3af;
+  --label-on-light: #6b7280;
+  --media-bg: #0d1017;
+  --play-bg: rgb(0 0 0 / 0.92);
 
   --font-sans: "Schibsted Grotesk", Arial, sans-serif;
   --font-mono: "Martian Mono", Consolas, monospace;
 
-  --h1: clamp(48px, 8.4vw, 86px);
+  --h1: clamp(48px, 7.1vw, 102px);
   --h2: clamp(36px, 5.4vw, 55px);
   --body: 17px;
   --label: clamp(12px, 1.2vw, 14px);
@@ -21,6 +27,8 @@
 
   --maxw: 1200px;
   --radius-pill: 999px;
+  --radius-media: 22px;
+  --radius-frame: 4px;
 }
 
 @media (min-width: 768px) {

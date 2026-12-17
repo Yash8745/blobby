@@ -75,6 +75,12 @@ describe("playing", () => {
     expect(s.drops[0].x).toBe((s.tick * 137) % (W - 24));
   });
 
+  it("starts a headline above the tallest stage, out of sight", () => {
+    // A 490 px frame: 488 inside, less the 24 px platform and 80 px of controls.
+    const [drop] = run(start(initial(W)), none, 1.1).drops;
+    expect(drop.y + 16).toBeLessThanOrEqual(-384);
+  });
+
   it("catches an overlapping headline and removes it", () => {
     const s = start(initial(W));
     const r = step({ ...s, drops: [{ id: 9, x: s.x + 30, y: -50 }] }, none, 0.02, W);

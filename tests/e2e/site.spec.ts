@@ -162,6 +162,27 @@ test.describe("on a phone", () => {
   });
 });
 
+test("the hero accent stays on one line and nothing scrolls sideways", async ({ page }) => {
+  await page.goto("");
+  await settle(page);
+  for (const width of [320, 360, 390, 640, 768, 899, 900, 1024, 1280, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const found = await page.evaluate(() => {
+      const root = document.documentElement;
+      const accent = document.querySelector<HTMLElement>(".hero h1 .accent")!;
+      const h1 = accent.closest("h1")!;
+      return {
+        overflow: root.scrollWidth - root.clientWidth,
+        lines: Math.round(accent.offsetHeight / parseFloat(getComputedStyle(h1).lineHeight)),
+        spill: accent.getBoundingClientRect().right - h1.getBoundingClientRect().right,
+      };
+    });
+    expect(found.overflow, `overflow at ${width}`).toBe(0);
+    expect(found.lines, `accent lines at ${width}`).toBe(1);
+    expect(found.spill, `accent spill at ${width}`).toBeLessThanOrEqual(0.5);
+  }
+});
+
 for (const [width, height] of [
   [1440, 900],
   [390, 844],

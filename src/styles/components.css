@@ -17,6 +17,7 @@
 .band-light {
   background: var(--band);
   color: var(--band-ink);
+  --label-ink: var(--label-on-light);
 }
 
 .band-hero {
@@ -30,6 +31,7 @@
 
 .band-footer {
   padding-top: var(--pad-footer);
+  border-top: 1px solid var(--rule);
 }
 
 .accent {
@@ -160,9 +162,5 @@
 
   .site-nav {
     column-gap: 10px;
-  }
-
-  .nav-link {
-    letter-spacing: 0;
   }
 }
