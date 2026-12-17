@@ -16,8 +16,8 @@ export default function ReelGrid() {
     <Band tone="light" pad="band" id="reels">
       <h2>Reels</h2>
       <p className="reels-note">
-        Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or open
-        it on Instagram.
+        Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or find
+        Blobby on Instagram.
       </p>
       <ul className="reel-grid">
         {reels.map((reel) => (

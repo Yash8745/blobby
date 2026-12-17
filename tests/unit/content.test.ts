@@ -37,12 +37,14 @@ describe("getSite", () => {
 
 describe("getReels", () => {
   it("falls back to the profile URL", () => {
-    expect(getReels([reel], site.instagramUrl)[0].instagramUrl).toBe(site.instagramUrl);
+    const [card] = getReels([reel], site.instagramUrl);
+    expect([card.instagramUrl, card.hasOwnLink]).toEqual([site.instagramUrl, false]);
   });
 
   it("keeps a reel's own Instagram URL", () => {
     const own = "https://example.test/reel/1/";
-    expect(getReels([{ ...reel, instagramUrl: own }], site.instagramUrl)[0].instagramUrl).toBe(own);
+    const [card] = getReels([{ ...reel, instagramUrl: own }], site.instagramUrl);
+    expect([card.instagramUrl, card.hasOwnLink]).toEqual([own, true]);
   });
 
   it("ships the three reels newest first with their media paths", () => {

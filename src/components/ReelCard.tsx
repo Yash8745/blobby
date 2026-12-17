@@ -2,12 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { withBase } from "../lib/base";
-import type { Reel } from "../lib/content";
+import type { Reel, ReelLink } from "../lib/content";
 import { linkProps } from "../lib/link";
 import { useReducedMotion } from "../toy/useReducedMotion";
 
 type Props = {
-  reel: Reel & { instagramUrl: string };
+  reel: ReelLink;
   onPlay: (reel: Reel) => void;
   /** True while the lightbox is open: previews stay still. */
   suspended?: boolean;
@@ -96,10 +96,14 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
         <p className="mono">{reel.month}</p>
         <a
           className="text-link"
-          aria-label={`Open on Instagram: ${reel.title}`}
+          aria-label={
+            reel.hasOwnLink
+              ? `Open on Instagram: ${reel.title}`
+              : "Follow on Instagram: opens the Blobby profile"
+          }
           {...linkProps(reel.instagramUrl)}
         >
-          Open on Instagram
+          {reel.hasOwnLink ? "Open on Instagram" : "Follow on Instagram"}
         </a>
       </div>
     </article>

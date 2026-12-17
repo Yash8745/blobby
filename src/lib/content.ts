@@ -23,6 +23,9 @@ export type Reel = {
   instagramUrl?: string;
 };
 
+/** A reel with a link to follow: its own post, or else the profile. */
+export type ReelLink = Reel & { instagramUrl: string; hasOwnLink: boolean };
+
 export type Stat = {
   label: string;
   value: string;
@@ -51,8 +54,12 @@ export function getSite(site: Site = siteFile): Site & { newsletterOpen: boolean
 export function getReels(
   reels: Reel[] = reelsFile,
   profileUrl: string = siteFile.instagramUrl,
-): (Reel & { instagramUrl: string })[] {
-  return reels.map((reel) => ({ ...reel, instagramUrl: reel.instagramUrl || profileUrl }));
+): ReelLink[] {
+  return reels.map((reel) => ({
+    ...reel,
+    instagramUrl: reel.instagramUrl || profileUrl,
+    hasOwnLink: Boolean(reel.instagramUrl),
+  }));
 }
 
 const ISO_DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;

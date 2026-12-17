@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import ReelCard from "../../src/components/ReelCard";
 import ReelGrid from "../../src/components/ReelGrid";
 import { getReels } from "../../src/lib/content";
 
@@ -75,21 +76,40 @@ describe("ReelGrid", () => {
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Reels");
     expect(
       screen.getByText(
-        "Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or open it on Instagram.",
+        "Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or find Blobby on Instagram.",
       ),
     ).toBeTruthy();
     expect(screen.getAllByRole("listitem")).toHaveLength(reels.length);
   });
 
-  it("shows title, month, source tag and Instagram link", () => {
+  it("shows title, month and source tag", () => {
     render(<ReelGrid />);
     expect(screen.getByRole("heading", { level: 3, name: first.title })).toBeTruthy();
     expect(screen.getAllByText(first.month).length).toBeGreaterThan(0);
     const tag = screen.getByText(`from the source: ${first.source}`);
     expect(tag.textContent?.startsWith("from the source:")).toBe(true);
-    const link = screen.getByRole("link", { name: `Open on Instagram: ${first.title}` });
-    expect(link.getAttribute("href")).toBe(first.instagramUrl);
+  });
+});
+
+describe("ReelCard Instagram link", () => {
+  it("offers to follow the profile when the reel has no link of its own", () => {
+    const [reel] = getReels([{ ...first, instagramUrl: undefined }], "https://example.test/me/");
+    render(<ReelCard reel={reel} onPlay={() => {}} />);
+    const link = screen.getByRole("link", {
+      name: "Follow on Instagram: opens the Blobby profile",
+    });
+    expect(link.textContent).toBe("Follow on Instagram");
+    expect(link.getAttribute("href")).toBe("https://example.test/me/");
     expect(link.getAttribute("rel")).toBe("noopener");
+  });
+
+  it("opens the reel when it has its own link", () => {
+    const own = "https://example.test/reel/1/";
+    const [reel] = getReels([{ ...first, instagramUrl: own }], "https://example.test/me/");
+    render(<ReelCard reel={reel} onPlay={() => {}} />);
+    const link = screen.getByRole("link", { name: `Open on Instagram: ${first.title}` });
+    expect(link.textContent).toBe("Open on Instagram");
+    expect(link.getAttribute("href")).toBe(own);
   });
 });
 
@@ -100,7 +120,7 @@ describe("ReelCard text", () => {
     const [, title, source, meta] = card.children;
     expect(title.textContent).toBe(first.title);
     expect(source.textContent).toBe(`from the source: ${first.source}`);
-    expect(meta.textContent).toBe(`${first.month}Open on Instagram`);
+    expect(meta.textContent).toBe(`${first.month}Follow on Instagram`);
   });
 });
 
