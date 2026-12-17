@@ -43,10 +43,11 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
     if (hasFinePointer() || typeof IntersectionObserver === "undefined") return;
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.intersectionRatio >= 0.6) preview(video);
+        if (entry.intersectionRatio >= 0.4) preview(video);
         else video.pause();
       },
-      { threshold: [0, 0.6] },
+      // 0.4, so a card taller than a landscape phone screen can still get there.
+      { threshold: [0, 0.4] },
     );
     observer.observe(video);
     return () => observer.disconnect();

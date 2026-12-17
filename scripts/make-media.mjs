@@ -1,15 +1,12 @@
-// Usage: node scripts/make-media.mjs <input.mp4> <slug>
+// Usage: node scripts/make-media.mjs <input.mp4> <slug> [poster seconds, default 0.5]
 // Writes public/reels/<slug>/{preview.mp4,poster.jpg,full.mp4}. Needs ffmpeg on PATH.
 import { execFileSync } from "node:child_process";
 import { existsSync, mkdirSync, rmSync, statSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseArgs } from "./media-args.mjs";
 
-const [input, slug] = process.argv.slice(2);
-if (!input || !/^[a-z0-9-]+$/.test(slug ?? "")) {
-  console.error("usage: node scripts/make-media.mjs <input.mp4> <slug>");
-  process.exit(1);
-}
+const { input, slug, posterAt } = parseArgs(process.argv.slice(2));
 if (!existsSync(input)) throw new Error(`no such input: ${input}`);
 
 const outDir = join(fileURLToPath(new URL("../public/reels/", import.meta.url)), slug);
@@ -43,5 +40,7 @@ fit("preview.mp4", 1_500_000, ["-t", "6"], ["-vf", "scale=540:-2,fps=30", "-an"]
 fit("full.mp4", 8_000_000, [], ["-vf", "scale=720:-2", "-c:a", "aac", "-b:a", "128k"]);
 
 const poster = join(outDir, "poster.jpg");
-ffmpeg(["-ss", "0.5", "-i", input, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", poster]);
+rmSync(poster, { force: true });
+ffmpeg(["-ss", String(posterAt), "-i", input, "-frames:v", "1", "-vf", "scale=540:-2", "-q:v", "4", poster]);
+// ffmpeg exits 0 without writing a frame when the time is past the end.
 console.log(`${slug}/poster.jpg: ${statSync(poster).size} bytes`);

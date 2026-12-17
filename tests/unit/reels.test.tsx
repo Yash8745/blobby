@@ -122,13 +122,13 @@ describe("ReelCard video", () => {
     expect(pause).toHaveBeenCalled();
   });
 
-  it("previews on touch once 60% visible, not on emulated hover", () => {
+  it("previews on touch once 40% visible, not on emulated hover", () => {
     media();
     render(<ReelGrid />);
     fireEvent.mouseEnter(video());
-    show(video(), 0.4);
+    show(video(), 0.39);
     expect(play).not.toHaveBeenCalled();
-    show(video(), 0.6);
+    show(video(), 0.4);
     expect(play).toHaveBeenCalledTimes(1);
     pause.mockClear();
     show(video(), 0.3);
