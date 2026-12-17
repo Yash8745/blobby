@@ -39,6 +39,16 @@ describe("BlobbyToy", () => {
     expect(prevented(box(), " ")).toBe(false);
   });
 
+  it("leaves modified keys to the browser", () => {
+    render(<BlobbyToy />);
+    fireEvent.click(screen.getByRole("button", { name: "Play" }));
+    for (const modifier of ["altKey", "ctrlKey", "metaKey"]) {
+      for (const key of ["ArrowLeft", "ArrowRight", " "]) {
+        expect(fireEvent.keyDown(box(), { key, [modifier]: true })).toBe(true);
+      }
+    }
+  });
+
   it("prefixes sprite URLs with the base path", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
     const { container } = render(<BlobbyToy />);
@@ -56,6 +66,7 @@ describe("BlobbyToy", () => {
     vi.stubGlobal("requestAnimationFrame", raf);
     const { container } = render(<BlobbyToy />);
     expect(screen.queryByRole("button")).toBeNull();
+    expect(box().getAttribute("aria-label")).toBe("Blobby toy");
     expect(container.querySelector(".toy-sprite")).toBeTruthy();
     expect(raf).not.toHaveBeenCalled();
   });

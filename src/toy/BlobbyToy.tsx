@@ -30,6 +30,8 @@ export default function BlobbyToy() {
     // Keys on the Play/Stop button, or while idle, belong to the page.
     if (!playing || event.target !== event.currentTarget) return;
     const down = event.type === "keydown";
+    // Browser shortcuts stay the browser's. Releases still count, or a key sticks.
+    if (down && (event.altKey || event.ctrlKey || event.metaKey)) return;
     const side = ARROWS[event.key];
     if (side) game.setKey(side, down);
     else if (event.key !== " ") return;
@@ -38,7 +40,7 @@ export default function BlobbyToy() {
   }
 
   function onPointerDown(event: PointerEvent<HTMLDivElement>) {
-    if (!playing) return;
+    if (!playing || event.button !== 0) return;
     event.preventDefault();
     box.current?.focus({ preventScroll: true });
     if ((event.target as HTMLElement).dataset.hit) return game.hop();
@@ -58,7 +60,7 @@ export default function BlobbyToy() {
         ref={box}
         className="toy-box"
         role="group"
-        aria-label="Blobby toy: arrow keys move, Space hops"
+        aria-label={still ? "Blobby toy" : "Blobby toy: arrow keys move, Space hops"}
         tabIndex={playing ? 0 : -1}
         onKeyDown={onKey}
         onKeyUp={onKey}
