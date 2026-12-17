@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "@/src/styles/tokens.css";
 import "@/src/styles/base.css";
 import "@/src/styles/components.css";
+import "@/src/styles/toy.css";
 
 export const metadata: Metadata = {
   title: "Blobby: AI news in 30 seconds",

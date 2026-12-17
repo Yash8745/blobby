@@ -124,15 +124,6 @@
   margin-top: 32px;
 }
 
-/* Holds the toy's square until the toy exists. */
-.toy-placeholder {
-  width: 100%;
-  max-width: 440px;
-  aspect-ratio: 1;
-  margin: 0 auto;
-  border: 1px solid var(--muted);
-}
-
 .footer {
   display: flex;
   flex-direction: column;

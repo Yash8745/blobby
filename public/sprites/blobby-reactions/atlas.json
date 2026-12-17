@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "frameWidth": 162,
+  "frameHeight": 95,
+  "columns": 7,
+  "frameCount": 39,
+  "scale": 1,
+  "anchor": {
+    "x": 81.0,
+    "y": 95
+  },
+  "hitBox": {
+    "x": 37,
+    "y": 33,
+    "width": 89,
+    "height": 62
+  },
+  "actions": [
+    {
+      "name": "think",
+      "label": "Thinking, with a question mark",
+      "fps": 6,
+      "loop": true,
+      "manual": false,
+      "frames": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "name": "shock",
+      "label": "Shocked, big eyes",
+      "fps": 10,
+      "loop": false,
+      "manual": false,
+      "frames": [
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ]
+    },
+    {
+      "name": "nod",
+      "label": "Nod while speaking",
+      "fps": 12,
+      "loop": true,
+      "manual": true,
+      "frames": [
+        14,
+        15,
+        16,
+        17,
+        18,
+        19
+      ]
+    },
+    {
+      "name": "ask",
+      "label": "Nod with a question mark",
+      "fps": 12,
+      "loop": true,
+      "manual": true,
+      "frames": [
+        20,
+        21,
+        22,
+        23,
+        24,
+        25
+      ]
+    },
+    {
+      "name": "wow",
+      "label": "Nod with big eyes and an exclamation mark",
+      "fps": 12,
+      "loop": true,
+      "manual": true,
+      "frames": [
+        26,
+        27,
+        28,
+        29,
+        30,
+        31
+      ]
+    },
+    {
+      "name": "happy",
+      "label": "Happy, eyes closed",
+      "fps": 5,
+      "loop": true,
+      "manual": false,
+      "frames": [
+        32,
+        33,
+        34,
+        35,
+        36,
+        37,
+        38
+      ]
+    }
+  ]
+}
