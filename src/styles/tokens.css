@@ -1,0 +1,30 @@
+:root {
+  --bg: #000;
+  --ink: #fff;
+  --band: #fff;
+  --band-ink: #000;
+  --muted: #e6e6e6;
+  --accent: #3b82f6;
+
+  --font-sans: "Schibsted Grotesk", Arial, sans-serif;
+  --font-mono: "Martian Mono", Consolas, monospace;
+
+  --h1: clamp(48px, 8.4vw, 86px);
+  --h2: clamp(36px, 5.4vw, 55px);
+  --body: 17px;
+  --label: clamp(12px, 1.2vw, 14px);
+
+  --pad-hero: clamp(40px, 6vw, 61px);
+  --pad-band: clamp(64px, 10vw, 102px);
+  --pad-footer: clamp(72px, 12vw, 123px);
+  --pad-side: 24px;
+
+  --maxw: 1200px;
+  --radius-pill: 999px;
+}
+
+@media (min-width: 768px) {
+  :root {
+    --pad-side: 48px;
+  }
+}
