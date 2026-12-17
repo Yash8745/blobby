@@ -61,7 +61,14 @@
   text-decoration: none;
 }
 
-.handle {
+.site-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  column-gap: 20px;
+}
+
+.nav-link {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -139,4 +146,23 @@
   margin-top: 32px;
   color: var(--muted);
   overflow-wrap: anywhere;
+}
+
+/* Keeps the header on one line on the narrowest phones. */
+@media (max-width: 359px) {
+  .site-header .wrap {
+    gap: 8px;
+  }
+
+  .wordmark {
+    gap: 6px;
+  }
+
+  .site-nav {
+    column-gap: 10px;
+  }
+
+  .nav-link {
+    letter-spacing: 0;
+  }
 }

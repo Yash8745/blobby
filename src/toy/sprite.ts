@@ -8,6 +8,12 @@ export const ACTIONS = {
   idle: { sheet: "momo", action: "idle", fps: 5, frames: [0, 1, 2, 3, 4, 5, 6] },
   run: { sheet: "momo", action: "run", fps: 9, frames: [0, 1, 2, 3, 4, 5, 6] },
   jump: { sheet: "momo", action: "jump", fps: 10, frames: [14, 15, 16, 17, 18] },
+  ask: {
+    sheet: "blobby-reactions",
+    action: "ask",
+    fps: 12,
+    frames: [20, 21, 22, 23, 24, 25],
+  },
   wow: {
     sheet: "blobby-reactions",
     action: "wow",

@@ -24,9 +24,14 @@ export default function Header() {
           <PixelIcon />
           Blobby
         </a>
-        <a className="handle mono" {...linkProps(instagramUrl)}>
-          {handle}
-        </a>
+        <nav className="site-nav">
+          <a className="nav-link mono" href={withBase("/sponsors/")}>
+            Sponsors
+          </a>
+          <a className="nav-link mono" {...linkProps(instagramUrl)}>
+            {handle}
+          </a>
+        </nav>
       </div>
     </header>
   );
