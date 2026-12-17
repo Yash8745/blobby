@@ -1,0 +1,188 @@
+import { expect, test, type Page } from "@playwright/test";
+
+const BASE = "/sandbox-pages/";
+const BAD = "no-such-page/";
+
+/** Collects everything that went wrong or was fetched while a page is open. */
+function watch(page: Page) {
+  const errors: string[] = [];
+  const failed: string[] = [];
+  const loaded: string[] = [];
+  page.on("console", (message) => {
+    if (message.type() === "error") errors.push(`${message.text()} ${message.location().url}`);
+  });
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("requestfailed", (request) => {
+    const reason = request.failure()?.errorText;
+    // Chrome drops a video request once it has the metadata it asked for.
+    if (reason === "net::ERR_ABORTED" && request.url().endsWith(".mp4")) return;
+    failed.push(`${reason} ${request.url()}`);
+  });
+  page.on("response", (response) => {
+    if (response.status() >= 400) failed.push(`${response.status()} ${response.url()}`);
+    else loaded.push(new URL(response.url()).pathname);
+  });
+  return { errors, failed, loaded };
+}
+
+/** Fonts in, posters decoded, network quiet. */
+async function settle(page: Page) {
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(async () => {
+    await document.fonts.ready;
+    await Promise.all(
+      [...document.querySelectorAll("video[poster]")].map((video) => {
+        const image = new Image();
+        image.src = (video as HTMLVideoElement).poster;
+        return image.decode();
+      }),
+    );
+  });
+}
+
+for (const path of ["", "sponsors/"]) {
+  test(`/${path} has no console errors or failed requests`, async ({ page }) => {
+    const seen = watch(page);
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await settle(page);
+    expect(seen.errors).toEqual([]);
+    expect(seen.failed).toEqual([]);
+    expect(seen.loaded.filter((url) => !url.startsWith(BASE))).toEqual([]);
+  });
+}
+
+test("a bad path shows the 404 page and nothing else fails", async ({ page }) => {
+  const seen = watch(page);
+  const response = await page.goto(BAD);
+  expect(response?.status()).toBe(404);
+  await settle(page);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Not here.");
+  // Only the missing document itself may be reported.
+  expect(seen.errors.filter((error) => !error.endsWith(BAD))).toEqual([]);
+  expect(seen.failed).toEqual([`404 ${response?.url()}`]);
+});
+
+test("every internal link answers 200", async ({ page, request }) => {
+  const links = new Set<string>();
+  for (const path of ["", "sponsors/", BAD]) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator("a[href]")
+      .evaluateAll((anchors) => anchors.map((a) => (a as HTMLAnchorElement).href));
+    const origin = new URL(page.url()).origin;
+    for (const href of hrefs) {
+      const url = new URL(href);
+      if (url.origin !== origin) continue;
+      expect(url.pathname.startsWith(BASE), href).toBe(true);
+      if (url.hash && url.pathname === new URL(page.url()).pathname) {
+        await expect(page.locator(url.hash)).toHaveCount(1);
+      }
+      url.hash = "";
+      links.add(url.href);
+    }
+  }
+  expect(links.size).toBeGreaterThanOrEqual(2);
+  for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
+});
+
+test("fonts, sprites and a poster load under the base path", async ({ page }) => {
+  const seen = watch(page);
+  await page.goto("");
+  await settle(page);
+  for (const file of [
+    "sprites/momo/atlas.png",
+    "sprites/momo-left/atlas.png",
+    "sprites/blobby-reactions/atlas.png",
+    "sprites/blobby-reactions-left/atlas.png",
+    "reels/skydive/poster.jpg",
+  ]) {
+    expect(seen.loaded).toContain(BASE + file);
+  }
+  const fonts = seen.loaded.filter((url) => url.endsWith(".ttf"));
+  expect(fonts.length).toBeGreaterThanOrEqual(2);
+  expect(fonts.every((url) => url.startsWith(BASE))).toBe(true);
+  const faces = await page.evaluate(() =>
+    [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/"/g, "")),
+  );
+  expect(faces).toEqual(expect.arrayContaining(["Schibsted Grotesk", "Martian Mono"]));
+});
+
+const scrollY = (page: Page) => page.evaluate(() => window.scrollY);
+
+test("Space scrolls the page while the toy is idle", async ({ page }) => {
+  await page.goto("");
+  await settle(page);
+  expect(await scrollY(page)).toBe(0);
+  await page.keyboard.press("Space");
+  await expect.poll(() => scrollY(page)).toBeGreaterThan(0);
+});
+
+test("while playing, the keys move Blobby and leave the page still", async ({ page }) => {
+  await page.goto("");
+  await settle(page);
+  await page.getByRole("button", { name: "Play", exact: true }).click();
+  const box = page.getByRole("group", { name: /Blobby toy/ });
+  await box.focus();
+  await expect(box).toBeFocused();
+  const sprite = page.locator(".toy-sprite");
+  const left = () => sprite.evaluate((el) => parseFloat((el as HTMLElement).style.left));
+  const bottom = () => sprite.evaluate((el) => parseFloat((el as HTMLElement).style.bottom));
+
+  // Idle walking may have left him at the right edge: make room first.
+  await page.keyboard.down("ArrowLeft");
+  await page.waitForTimeout(600);
+  await page.keyboard.up("ArrowLeft");
+
+  const before = await left();
+  const scrolled = await scrollY(page);
+  await page.keyboard.down("ArrowRight");
+  await expect.poll(left).toBeGreaterThan(before + 40);
+  await page.keyboard.up("ArrowRight");
+
+  await page.keyboard.press("Space");
+  await expect.poll(bottom).toBeGreaterThan(10);
+  expect(await scrollY(page)).toBe(scrolled);
+});
+
+test.describe("on a phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("a card video plays once it is scrolled into view", async ({ page }) => {
+    await page.goto("");
+    await settle(page);
+    const video = page.locator(".reel video").first();
+    const paused = () => video.evaluate((v) => (v as HTMLVideoElement).paused);
+    const time = () => video.evaluate((v) => (v as HTMLVideoElement).currentTime);
+    expect(await paused()).toBe(true);
+    await video.evaluate((v) => v.scrollIntoView({ block: "center" }));
+    await expect.poll(paused).toBe(false);
+    await expect.poll(time).toBeGreaterThan(0);
+  });
+});
+
+for (const [width, height] of [
+  [1440, 900],
+  [390, 844],
+]) {
+  test.describe(`screenshots at ${width}`, () => {
+    const phone = width < 768;
+    test.use({ viewport: { width, height }, isMobile: phone, hasTouch: phone });
+
+    for (const [name, path] of [
+      ["home", ""],
+      ["sponsors", "sponsors/"],
+    ]) {
+      test(name, async ({ page }) => {
+        await page.goto(path);
+        await settle(page);
+        // Nothing may stick out sideways.
+        const overflow = await page.evaluate(
+          () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        );
+        expect(overflow).toBe(0);
+        await page.screenshot({ path: `tests/e2e/shots/${name}-${width}.png`, fullPage: true });
+      });
+    }
+  });
+}
