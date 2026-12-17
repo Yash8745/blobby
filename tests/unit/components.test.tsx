@@ -41,6 +41,13 @@ describe("Hero", () => {
 });
 
 describe("Header", () => {
+  it("links the wordmark under the base path", () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    render(<Header />);
+    const wordmark = screen.getByRole("link", { name: "Blobby" });
+    expect(wordmark.getAttribute("href")).toBe("/sandbox-pages/");
+  });
+
   it("shows the wordmark and the handle link", () => {
     render(<Header />);
     expect(screen.getByRole("link", { name: "Blobby" })).toBeTruthy();
