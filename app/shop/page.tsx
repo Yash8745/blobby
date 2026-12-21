@@ -22,7 +22,7 @@ export default function Shop() {
         <Band tone="paper" pad="hero">
           <div className="section-head">
             <h1 className="pixel">Shop</h1>
-            <p>Kits and Claude Code skill packs. Every pack has a free tier.</p>
+            <p>Kits and Claude Code skill packs, each with a free tier. Packs open one by one.</p>
           </div>
           <ul className="cart-grid">
             {getProducts().map((product) => (

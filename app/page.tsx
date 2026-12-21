@@ -27,7 +27,7 @@ export default function Home() {
         <Band tone="paper">
           <div className="section-head">
             <h2 className="pixel">Shop</h2>
-            <p>Kits and Claude Code skill packs. Every pack has a free tier.</p>
+            <p>Kits and Claude Code skill packs, each with a free tier. Packs open one by one.</p>
           </div>
           <ul className="cart-grid">
             {getProducts().map((product) => (

@@ -184,10 +184,8 @@
 }
 
 .claim-error {
-  padding: 10px 14px;
-  border: var(--line);
-  background: var(--coin);
   font-weight: 700;
+  color: var(--error);
 }
 
 .claim-links {

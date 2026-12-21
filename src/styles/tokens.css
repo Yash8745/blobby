@@ -6,6 +6,8 @@
   --brand: #06a5ed;
   --brand-deep: #1577ad;
   --coin: #ffcc33;
+  /* Errors only. */
+  --error: #a3221b;
   --muted: #3d5566;
   --muted-on-navy: #a9c4d6;
   --media-bg: #001e2f;
