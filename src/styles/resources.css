@@ -138,3 +138,70 @@
 .reel-res-buy h2 {
   font-size: 30px;
 }
+
+/* Policy and claim pages */
+.policy {
+  display: grid;
+  gap: 16px;
+  max-width: 68ch;
+}
+
+.policy h2 {
+  margin-top: 20px;
+  font-size: 28px;
+}
+
+.policy a {
+  font-weight: 700;
+  text-underline-offset: 3px;
+}
+
+.claim {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0;
+  padding: 24px;
+  border: var(--line);
+  box-shadow: var(--shadow);
+  background: var(--sky);
+}
+
+.claim label {
+  font-weight: 700;
+}
+
+.claim-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.claim input {
+  flex: 1 1 220px;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0 14px;
+  border: var(--line);
+  background: var(--paper);
+  color: var(--navy);
+  font: inherit;
+}
+
+.claim-error {
+  font-weight: 700;
+  color: #a3221b;
+}
+
+.claim-links {
+  display: grid;
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+}
+
+.claim-closed {
+  padding: 16px 20px;
+  border: var(--line);
+  background: var(--sky);
+  font-weight: 700;
+}

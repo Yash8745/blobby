@@ -8,6 +8,8 @@ export type Site = {
   handle: string;
   email: string;
   kitFormUrl: string;
+  /** Delivery Worker origin; empty until checkout opens. */
+  workerUrl?: string;
 };
 
 export type Reel = {

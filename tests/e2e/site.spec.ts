@@ -205,6 +205,12 @@ const ROUTES = [
   "shop/job-search-pack/",
   "shop/linkedin-pack/",
   "sponsors/",
+  "terms/",
+  "privacy/",
+  "refunds/",
+  "delivery/",
+  "contact/",
+  "claim/",
 ];
 
 for (const path of ROUTES) {
