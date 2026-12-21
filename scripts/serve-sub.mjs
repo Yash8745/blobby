@@ -1,4 +1,4 @@
-// Serves the static export the way GitHub Pages does: under /sandbox-pages/.
+// Serves the static export the way GitHub Pages does: under /blobby/.
 import { createReadStream } from "node:fs";
 import { stat } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -6,7 +6,7 @@ import { extname, join, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = fileURLToPath(new URL("../out", import.meta.url));
-const prefix = "/sandbox-pages";
+const prefix = "/blobby";
 const port = 4310;
 const types = {
   ".css": "text/css",

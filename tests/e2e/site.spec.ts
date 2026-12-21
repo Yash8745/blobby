@@ -1,6 +1,6 @@
 import { expect, test, type Page } from "@playwright/test";
 
-const BASE = "/sandbox-pages/";
+const BASE = "/blobby/";
 const BAD = "no-such-page/";
 
 /** Collects everything that went wrong or was fetched while a page is open. */
@@ -72,7 +72,7 @@ for (const [path, title] of [
     await page.goto(path);
     const meta = (key: string) =>
       page.locator(`meta[property="${key}"], meta[name="${key}"]`).getAttribute("content");
-    const site = "https://yash8745.github.io/sandbox-pages/";
+    const site = "https://yash8745.github.io/blobby/";
     const description = await meta("description");
     expect(await meta("og:url")).toBe(site + path);
     for (const card of ["og", "twitter"]) {

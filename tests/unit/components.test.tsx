@@ -42,10 +42,10 @@ describe("Hero", () => {
 
 describe("Header", () => {
   it("links the wordmark under the base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Header />);
     const wordmark = screen.getByRole("link", { name: "Blobby" });
-    expect(wordmark.getAttribute("href")).toBe("/sandbox-pages/");
+    expect(wordmark.getAttribute("href")).toBe("/blobby/");
   });
 
   it("shows the wordmark and the handle link", () => {
@@ -64,10 +64,10 @@ describe("Footer", () => {
   });
 
   it("links Sponsors under the base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Footer />);
     const link = screen.getByRole("link", { name: "Sponsors" });
-    expect(link.getAttribute("href")).toBe("/sandbox-pages/sponsors/");
+    expect(link.getAttribute("href")).toBe("/blobby/sponsors/");
   });
 });
 

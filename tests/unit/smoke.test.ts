@@ -5,8 +5,8 @@ describe("withBase", () => {
   afterEach(() => vi.unstubAllEnvs());
 
   it("prefixes the configured base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
-    expect(withBase("/fonts/a.ttf")).toBe("/sandbox-pages/fonts/a.ttf");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
+    expect(withBase("/fonts/a.ttf")).toBe("/blobby/fonts/a.ttf");
   });
 
   it("returns the path unchanged when unset", () => {

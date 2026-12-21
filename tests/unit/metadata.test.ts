@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { metadata as home } from "../../app/layout";
 import { metadata as sponsors } from "../../app/sponsors/page";
 
-const SITE = "https://yash8745.github.io/sandbox-pages/";
+const SITE = "https://yash8745.github.io/blobby/";
 const image = {
   url: `${SITE}share.png`,
   width: 1200,

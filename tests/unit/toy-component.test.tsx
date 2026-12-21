@@ -60,10 +60,10 @@ describe("BlobbyToy", () => {
   });
 
   it("prefixes sprite URLs with the base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     const { container } = render(<BlobbyToy />);
     const sprite = container.querySelector<HTMLElement>(".toy-sprite")!;
-    expect(sprite.style.backgroundImage).toContain("/sandbox-pages/sprites/momo/atlas.png");
+    expect(sprite.style.backgroundImage).toContain("/blobby/sprites/momo/atlas.png");
   });
 
   it("stays still with no Play pill under reduced motion", () => {

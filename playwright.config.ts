@@ -3,9 +3,9 @@ import { defineConfig, devices } from "@playwright/test";
 
 // The installed Chrome, where there is one, so no browser has to be downloaded.
 const chrome = "C:/Program Files/Google/Chrome/Application/chrome.exe";
-const site = "http://127.0.0.1:4310/sandbox-pages/";
+const site = "http://127.0.0.1:4310/blobby/";
 
-// Needs a build made with NEXT_PUBLIC_BASE_PATH=/sandbox-pages.
+// Needs a build made with NEXT_PUBLIC_BASE_PATH=/blobby.
 export default defineConfig({
   testDir: "tests/e2e",
   use: { baseURL: site },

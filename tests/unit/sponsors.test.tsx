@@ -110,10 +110,10 @@ describe("Sponsors", () => {
 
 describe("Header", () => {
   it("links Sponsors under the base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Header />);
     const link = screen.getByRole("link", { name: "Sponsors" });
-    expect(link.getAttribute("href")).toBe("/sandbox-pages/sponsors/");
+    expect(link.getAttribute("href")).toBe("/blobby/sponsors/");
   });
 });
 
@@ -123,14 +123,14 @@ describe("404", () => {
   });
 
   it("shows Blobby asking, and a way home under the base path", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<NotFound />);
     expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Not here.");
     const home = screen.getByRole("link", { name: "Back to Blobby" });
-    expect(home.getAttribute("href")).toBe("/sandbox-pages/");
+    expect(home.getAttribute("href")).toBe("/blobby/");
     const blobby = screen.getByRole("img", { name: "Blobby with a question mark" });
     expect(blobby.style.backgroundImage).toContain(
-      "/sandbox-pages/sprites/blobby-reactions/atlas.png",
+      "/blobby/sprites/blobby-reactions/atlas.png",
     );
   });
 });

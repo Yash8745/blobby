@@ -135,11 +135,11 @@ describe("ReelCard video", () => {
   });
 
   it("puts the base path on poster, preview and full reel", () => {
-    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/sandbox-pages");
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<ReelGrid />);
-    expect(video().getAttribute("poster")).toBe(`/sandbox-pages${first.poster}`);
-    expect(video().getAttribute("src")).toBe(`/sandbox-pages${first.preview}`);
-    expect(open().querySelector("video")?.getAttribute("src")).toBe(`/sandbox-pages${first.full}`);
+    expect(video().getAttribute("poster")).toBe(`/blobby${first.poster}`);
+    expect(video().getAttribute("src")).toBe(`/blobby${first.preview}`);
+    expect(open().querySelector("video")?.getAttribute("src")).toBe(`/blobby${first.full}`);
   });
 
   it("previews on hover with a fine pointer and ignores scrolling", () => {

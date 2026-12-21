@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 /** Absolute, so share cards never depend on how the base path was set. */
-export const SITE_URL = "https://yash8745.github.io/sandbox-pages/";
+export const SITE_URL = "https://yash8745.github.io/blobby/";
 
 const image = {
   url: `${SITE_URL}share.png`,
