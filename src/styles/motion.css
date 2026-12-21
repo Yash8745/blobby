@@ -81,7 +81,7 @@
     .tiers > .tier,
     .reel-res-grid > li,
     .resource-list > li,
-    .reel-grid > li,
+    .latest-reel > *,
     .reel-res-buy,
     .newsletter {
       animation: reveal linear both;

@@ -50,14 +50,14 @@ describe("Newsletter", () => {
 });
 
 describe("Home", () => {
-  it("orders the home page: reel links, shop, reels, newsletter, footer", () => {
+  it("orders the home page: reel links, shop, latest reel, newsletter, footer", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Home />);
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
       "Links from the latest reels",
       "Shop",
-      "Reels",
+      "Latest reel",
       "Get the week's AI news in one email.",
       "New reels land on Instagram first.",
     ]);

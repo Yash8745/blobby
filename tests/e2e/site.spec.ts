@@ -304,3 +304,15 @@ test("with reduced motion every section is fully visible at once", async ({ page
   expect(opacities.length).toBeGreaterThan(2);
   expect(new Set(opacities)).toEqual(new Set(["1"]));
 });
+
+test("home shows one reel that opens on Instagram, beside a way to the rest", async ({ page }) => {
+  await page.goto("");
+  await expect(page.locator("#reels article.reel")).toHaveCount(1);
+  const watch = page.locator("#reels a.reel-media");
+  await expect(watch).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\//);
+  await expect(watch).toHaveAttribute("target", "_blank");
+  await expect(page.getByRole("link", { name: "See more reels on Instagram" })).toHaveAttribute(
+    "href",
+    "https://www.instagram.com/blobby.ai/",
+  );
+});

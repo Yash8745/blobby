@@ -1,26 +1,5 @@
-.reel-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 420px);
-  justify-content: center;
-  gap: 48px 32px;
-  margin: 40px 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-@media (min-width: 640px) {
-  .reel-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
-@media (min-width: 1024px) {
-  .reel-grid {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-  }
-}
-
 .reel-media {
+  display: block;
   position: relative;
   aspect-ratio: 9 / 16;
   overflow: hidden;
@@ -71,38 +50,52 @@
   overflow-wrap: anywhere;
 }
 
-.reel-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  column-gap: 16px;
-}
-
-.lightbox {
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  padding: 16px var(--pad-side);
-  background: var(--navy);
-  color: var(--paper);
-}
-
-.lightbox button {
-  align-self: flex-end;
-  border: 0;
-  font: inherit;
-  font-weight: 700;
-  cursor: pointer;
-}
-
 /* The largest 9:16 frame that fits under the Close button. */
-.lightbox video {
-  width: min(100%, calc((100vh - 96px) * 9 / 16));
-  width: min(100%, calc((100dvh - 96px) * 9 / 16));
-  aspect-ratio: 9 / 16;
+
+/* Home: one reel beside the way to the rest on Instagram. */
+.latest-reel {
+  display: grid;
+  grid-template-columns: minmax(0, 280px);
+  justify-content: center;
+  gap: 40px 56px;
+  align-items: center;
+}
+
+@media (min-width: 768px) {
+  .latest-reel {
+    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
+    justify-content: start;
+  }
+}
+
+.reel-media {
+  border: var(--line);
+  box-shadow: var(--shadow-raised);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.reel-media:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.latest-reel-text p {
+  max-width: 40ch;
+  margin: 16px 0 28px;
+  color: var(--muted);
+}
+
+/* Blue button on a yellow shadow, outlined in navy. */
+.pill--coin-shadow {
+  box-shadow:
+    4px 4px 0 0 var(--coin),
+    4px 4px 0 2px var(--navy);
+}
+
+.pill--coin-shadow:active {
+  box-shadow:
+    2px 2px 0 0 var(--coin),
+    2px 2px 0 2px var(--navy);
 }

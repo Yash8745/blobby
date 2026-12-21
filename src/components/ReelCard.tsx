@@ -2,15 +2,12 @@
 
 import { useEffect, useRef } from "react";
 import { withBase } from "../lib/base";
-import type { Reel, ReelLink } from "../lib/content";
+import type { ReelLink } from "../lib/content";
 import { linkProps } from "../lib/link";
 import { useReducedMotion } from "../toy/useReducedMotion";
 
 type Props = {
   reel: ReelLink;
-  onPlay: (reel: Reel) => void;
-  /** True while the lightbox is open: previews stay still. */
-  suspended?: boolean;
 };
 
 const hasFinePointer = () => window.matchMedia?.("(pointer: fine)").matches ?? false;
@@ -29,9 +26,10 @@ function mute(video: HTMLVideoElement | null) {
   if (video) video.defaultMuted = video.muted = true;
 }
 
-export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
+/* A muted preview plays here; the reel itself plays on Instagram. */
+export default function ReelCard({ reel }: Props) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const still = useReducedMotion() || suspended;
+  const still = useReducedMotion();
 
   // Touch screens have no hover, so a mostly visible card previews by itself.
   useEffect(() => {
@@ -55,8 +53,10 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
 
   return (
     <article className="reel">
-      <div
+      <a
         className="reel-media"
+        aria-label={`Watch on Instagram: ${reel.title}`}
+        {...linkProps(reel.instagramUrl)}
         onMouseEnter={() => {
           if (!still && hasFinePointer()) preview(videoRef.current!);
         }}
@@ -77,35 +77,11 @@ export default function ReelCard({ reel, onPlay, suspended = false }: Props) {
           loop
           preload="metadata"
         />
-        <button
-          type="button"
-          className="pill reel-play"
-          aria-label={`Play: ${reel.title}`}
-          onClick={(event) => {
-            // Safari does not focus clicked buttons; the lightbox returns focus here.
-            event.currentTarget.focus();
-            onPlay(reel);
-          }}
-        >
-          Play
-        </button>
-      </div>
+        <span className="pill reel-play">Watch on Instagram</span>
+      </a>
       <h3>{reel.title}</h3>
       <p className="reel-source mono">from the source: {reel.source}</p>
-      <div className="reel-meta">
-        <p className="mono">{reel.month}</p>
-        <a
-          className="text-link"
-          aria-label={
-            reel.hasOwnLink
-              ? `Open on Instagram: ${reel.title}`
-              : "Follow on Instagram: opens the Blobby profile"
-          }
-          {...linkProps(reel.instagramUrl)}
-        >
-          {reel.hasOwnLink ? "Open on Instagram" : "Follow on Instagram"}
-        </a>
-      </div>
+      <p className="mono">{reel.month}</p>
     </article>
   );
 }

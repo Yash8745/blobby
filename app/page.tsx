@@ -4,7 +4,7 @@ import Header from "@/src/components/Header";
 import Hero from "@/src/components/Hero";
 import Newsletter from "@/src/components/Newsletter";
 import ProductCard from "@/src/components/ProductCard";
-import ReelGrid from "@/src/components/ReelGrid";
+import LatestReel from "@/src/components/LatestReel";
 import ReelResourceIndex from "@/src/components/ReelResourceIndex";
 import TextLink from "@/src/components/TextLink";
 import { getProducts, getResources } from "@/src/lib/catalog";
@@ -37,7 +37,7 @@ export default function Home() {
             ))}
           </ul>
         </Band>
-        <ReelGrid />
+        <LatestReel />
         <Newsletter site={getSite()} />
       </main>
       <Footer />
