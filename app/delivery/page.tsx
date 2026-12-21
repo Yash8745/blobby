@@ -17,8 +17,8 @@ export default function Delivery() {
       </p>
       <h2>Download links</h2>
       <p>
-        Each link works for 72 hours and up to 5 downloads. After that, claim again with the same payment ID for a
-        fresh link.
+        Each link works for 72 hours. When one expires, claim again with the same payment ID for a fresh link. Each
+        purchase can be downloaded 5 times in all; write to us if you need more.
       </p>
       <h2>Problems</h2>
       <p>
