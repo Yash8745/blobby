@@ -21,7 +21,7 @@ export default function Shop() {
       <main>
         <Band tone="paper" pad="hero">
           <div className="section-head">
-            <h1>Shop</h1>
+            <h1 className="pixel">Shop</h1>
             <p>Kits and Claude Code skill packs. Every pack has a free tier.</p>
           </div>
           <ul className="cart-grid">

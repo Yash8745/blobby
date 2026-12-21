@@ -14,7 +14,7 @@ export default function ReelGrid() {
 
   return (
     <Band tone="sky" pad="band" id="reels">
-      <h2>Reels</h2>
+      <h2 className="pixel">Reels</h2>
       <ul className="reel-grid">
         {reels.map((reel) => (
           <li key={reel.slug}>

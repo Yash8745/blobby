@@ -132,7 +132,7 @@
 }
 
 .price-main {
-  font-family: var(--font-display);
+  font-family: var(--font-body);
   font-size: 34px;
   font-weight: 700;
   line-height: 1;

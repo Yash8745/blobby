@@ -19,7 +19,7 @@ export default function ReelResources() {
       <main>
         <Band tone="paper" pad="hero">
           <div className="section-head">
-            <h1>Reel resources</h1>
+            <h1 className="pixel">Reel resources</h1>
             <p>Every link from every reel. Commented a keyword? Your reel is here.</p>
           </div>
           <ReelResourceIndex reels={getResources()} />

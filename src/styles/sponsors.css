@@ -46,9 +46,8 @@
 
 .stat-value {
   margin: 8px 0;
-  font-family: var(--font-display);
   font-size: 32px;
-  font-weight: 700;
+  font-weight: 800;
   line-height: 1.1;
 }
 

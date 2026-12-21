@@ -45,7 +45,7 @@ export default async function ProductPage({ params }: Params) {
           <ProductView product={product} />
         </Band>
         <Band tone="sky">
-          <h2 className="faq-title">Questions</h2>
+          <h2 className="faq-title pixel">Questions</h2>
           <Faq questions={QUESTIONS} />
         </Band>
         <Newsletter site={getSite()} heading="Get an email when a pack opens." />

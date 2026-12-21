@@ -40,7 +40,7 @@ export default function Sponsors() {
           </div>
         </Band>
         <Band tone="sky">
-          <h2>Numbers</h2>
+          <h2 className="pixel">Numbers</h2>
           {show ? (
             <div className="stats">
               {items.map((item) => (
@@ -54,7 +54,7 @@ export default function Sponsors() {
           )}
         </Band>
         <Band tone="paper">
-          <h2>Formats</h2>
+          <h2 className="pixel">Formats</h2>
           <div className="formats">
             {getFormats().map((format) => (
               <FormatCard key={format.name} {...format} />
@@ -64,14 +64,14 @@ export default function Sponsors() {
         <Band tone="sky">
           <h2>How it works</h2>
           <Steps />
-          <h2 className="rules-title">Rules</h2>
+          <h2 className="rules-title pixel">Rules</h2>
           <div className="section-body">
             <p>We only sponsor products we have tried.</p>
             <p>Sponsored reels carry Instagram&apos;s paid partnership label.</p>
           </div>
         </Band>
         <Band tone="paper">
-          <h2>FAQ</h2>
+          <h2 className="pixel">FAQ</h2>
           <Faq />
           {askPill}
         </Band>

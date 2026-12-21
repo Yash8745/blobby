@@ -253,3 +253,17 @@ for (const [width, height] of [
     }
   });
 }
+
+test("the pixel font is an accent: long headlines and prices use the reading font", async ({ page }) => {
+  const family = (selector: string) =>
+    page.locator(selector).first().evaluate((el) => getComputedStyle(el).fontFamily);
+  await page.goto("");
+  expect(await family(".wordmark")).toMatch(/^"?Pixelify Sans/);
+  expect(await family(".hero h1")).toMatch(/^"?Atkinson Hyperlegible Next/);
+  expect(await family(".cart-label-name")).toMatch(/^"?Pixelify Sans/);
+  await page.goto("shop/reel-kit/");
+  expect(await family(".price-main")).toMatch(/^"?Atkinson Hyperlegible Next/);
+  expect(await family(".tier h2")).toMatch(/^"?Atkinson Hyperlegible Next/);
+  await page.goto("r/map-file/");
+  expect(await family("h1")).toMatch(/^"?Atkinson Hyperlegible Next/);
+});

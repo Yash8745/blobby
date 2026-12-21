@@ -25,7 +25,7 @@ export default function NotFound() {
             backgroundPosition: `-${column * FRAME.width}px -${row * FRAME.height}px`,
           }}
         />
-        <h1>Not here.</h1>
+        <h1 className="pixel">Not here.</h1>
         <div className="not-found-actions">
           <Pill href="/r/" variant="brand">
             See every reel&apos;s links

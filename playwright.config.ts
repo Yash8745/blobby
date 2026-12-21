@@ -21,6 +21,7 @@ export default defineConfig({
   webServer: {
     command: "node scripts/serve-sub.mjs",
     url: site,
-    reuseExistingServer: false,
+    // Locally a running preview of the same out/ folder is fine; CI always starts its own.
+    reuseExistingServer: !process.env.CI,
   },
 });

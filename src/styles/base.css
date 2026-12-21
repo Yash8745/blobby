@@ -46,18 +46,25 @@ ol {
   margin: 0;
 }
 
+/* Headlines use the reading font; the pixel face is an accent (.pixel). */
 h1,
 h2 {
+  font-family: var(--font-body);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+
+.pixel {
   font-family: var(--font-display);
   font-weight: 700;
   letter-spacing: 0;
-  text-wrap: balance;
   font-variant-ligatures: none;
 }
 
 h1 {
   font-size: var(--h1);
-  line-height: 1;
+  line-height: 1.05;
 }
 
 h2 {
