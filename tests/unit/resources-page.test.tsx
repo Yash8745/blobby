@@ -36,7 +36,8 @@ describe("ReelResourceView", () => {
   });
 
   it("says it opens the profile when the reel has no link yet", () => {
-    render(<ReelResourceView reel={getResource("prove-it")!} />);
+    const reel = { ...getResource("prove-it")!, instagramUrl: "https://www.instagram.com/blobby.ai/", hasOwnLink: false };
+    render(<ReelResourceView reel={reel} />);
     const link = screen.getByRole("link", { name: "Open the profile on Instagram" });
     expect(link.getAttribute("href")).toBe("https://www.instagram.com/blobby.ai/");
   });

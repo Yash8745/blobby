@@ -40,6 +40,9 @@ describe("shipped catalog", () => {
 
   it("lists the reels newest first", () => {
     expect(getResources().map((r) => r.slug)).toEqual(["prove-it", "banned-comments", "map-file"]);
+    expect(getResources().find((r) => r.slug === "prove-it")?.instagramUrl).toBe(
+      "https://www.instagram.com/reel/DhOacm-Pjr9/",
+    );
     expect(getResources().find((r) => r.slug === "banned-comments")?.instagramUrl).toBe(
       "https://www.instagram.com/reel/DhOTd8HK6ij/",
     );
@@ -52,7 +55,7 @@ describe("shipped catalog", () => {
   });
 
   it("falls back to the profile when a reel has no link yet", () => {
-    const r = getResource("prove-it")!;
+    const [r] = getResources([{ ...(resourcesFile as ReelResources[])[0], instagramUrl: undefined }]);
     expect(r.instagramUrl).toBe("https://www.instagram.com/blobby.ai/");
     expect(r.hasOwnLink).toBe(false);
   });

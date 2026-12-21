@@ -48,8 +48,9 @@ describe("getReels", () => {
 
   it("ships only posted reels, newest first, each with its own Instagram post", () => {
     const reels = getReels();
-    expect(reels.map((r) => r.slug)).toEqual(["banned-comments", "map-file"]);
+    expect(reels.map((r) => r.slug)).toEqual(["prove-it", "banned-comments", "map-file"]);
     expect(reels.map((r) => r.instagramUrl)).toEqual([
+      "https://www.instagram.com/reel/DhOacm-Pjr9/",
       "https://www.instagram.com/reel/DhOTd8HK6ij/",
       "https://www.instagram.com/reel/DhOMjVkhV8l/",
     ]);

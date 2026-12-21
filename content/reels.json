@@ -1,5 +1,14 @@
 [
   {
+    "slug": "prove-it",
+    "title": "Make your AI agent prove its work",
+    "month": "Dec 2026",
+    "source": "Lauren Tan at AI Engineer",
+    "preview": "/reels/prove-it/preview.mp4",
+    "poster": "/reels/prove-it/cover.jpg",
+    "instagramUrl": "https://www.instagram.com/reel/DhOacm-Pjr9/"
+  },
+  {
     "slug": "banned-comments",
     "title": "Why one team banned 99% of code comments",
     "month": "Dec 2026",

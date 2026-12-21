@@ -118,8 +118,8 @@ function checked<T>(value: T): T {
 }
 
 /** Newest first by postedOn; reels posted the same day keep file order (newest first). */
-export function getResources(): ReelResourcesLink[] {
-  const reels = checked(resourcesFile as ReelResources[]);
+export function getResources(file: ReelResources[] = resourcesFile as ReelResources[]): ReelResourcesLink[] {
+  const reels = checked(file);
   return [...reels]
     .sort((a, b) => (a.postedOn < b.postedOn ? 1 : a.postedOn > b.postedOn ? -1 : 0))
     .map((reel) => ({

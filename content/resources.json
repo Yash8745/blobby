@@ -3,6 +3,7 @@
     "slug": "prove-it",
     "title": "Make your AI agent prove its work",
     "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhOacm-Pjr9/",
     "poster": "/reels/prove-it/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "Lauren Tan at AI Engineer", "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "source": "AI Engineer on YouTube", "why": "The talk the reel quotes: agents that run the app and check their own work." },
