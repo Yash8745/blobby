@@ -42,10 +42,31 @@ describe("TierCard", () => {
     expect(buy.textContent).toBe("Buy ₹799");
   });
 
-  it("soon tier offers Notify me and no buy link", () => {
-    render(<TierCard product={product([])} tier={tier({ priceInr: 799 })} />);
-    expect(screen.getByRole("link", { name: "Notify me" }).getAttribute("href")).toBe("#newsletter");
+  it("soon tier opens Notify me in place, with an email form, and no buy link", () => {
+    const { container } = render(<TierCard product={product([])} tier={tier({ priceInr: 799 })} />);
+    const details = container.querySelector("details.notify");
+    expect(details?.querySelector("summary")?.textContent).toBe("Notify me");
+    expect(container.querySelector('a[href="#newsletter"]')).toBeNull();
+    const form = details?.querySelector("form");
+    expect(form?.getAttribute("action")).toBe("https://app.kit.com/forms/10348958/subscriptions");
+    expect(form?.getAttribute("method")).toBe("post");
+    const input = screen.getByLabelText("Email me when Pro opens") as HTMLInputElement;
+    expect(input.name).toBe("email_address");
+    expect(input.type).toBe("email");
     expect(screen.queryByRole("link", { name: /Buy/ })).toBeNull();
+  });
+
+  it("Notify me points to Instagram when the newsletter is closed", () => {
+    const site = {
+      instagramUrl: "https://www.instagram.com/blobby.ai/",
+      handle: "@blobby.ai",
+      email: "a@b.c",
+      kitFormUrl: "",
+      newsletterOpen: false,
+    };
+    const { container } = render(<TierCard product={product([])} tier={tier({})} site={site} />);
+    expect(container.querySelector("details.notify form")).toBeNull();
+    expect(screen.getByRole("link", { name: "Follow @blobby.ai" }).getAttribute("href")).toBe(site.instagramUrl);
   });
 
   it("soon tier with no price shows no price", () => {

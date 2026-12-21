@@ -267,3 +267,40 @@ test("the pixel font is an accent: long headlines and prices use the reading fon
   await page.goto("r/map-file/");
   expect(await family("h1")).toMatch(/^"?Atkinson Hyperlegible Next/);
 });
+
+test("the header stays on screen after scrolling to the bottom", async ({ page }) => {
+  await page.goto("shop/reel-kit/");
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.waitForFunction(() => document.documentElement.dataset.scrolled === "true");
+  const box = await page.locator(".site-header").boundingBox();
+  expect(box?.y).toBe(0);
+  await expect(page.locator(".site-header").getByRole("link", { name: "Shop" })).toBeInViewport();
+});
+
+test("Notify me opens in place without moving the page", async ({ page }) => {
+  await page.goto("shop/reel-kit/");
+  await page.evaluate(() => window.scrollTo(0, 200));
+  const before = await page.evaluate(() => window.scrollY);
+  await page.locator("details.notify summary").first().click();
+  await expect(page.getByLabel("Email me when Free opens")).toBeVisible();
+  expect(await page.evaluate(() => window.scrollY)).toBe(before);
+  expect(page.url()).not.toContain("#");
+});
+
+test("Back to top returns to the start of the page", async ({ page }) => {
+  await page.goto("shop/reel-kit/");
+  await expect(page.getByRole("button", { name: "Back to top" })).toBeHidden();
+  await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+  await page.getByRole("button", { name: "Back to top" }).click();
+  await page.waitForFunction(() => window.scrollY < 1, undefined, { timeout: 5000 });
+});
+
+test("with reduced motion every section is fully visible at once", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("");
+  const opacities = await page.evaluate(() =>
+    [...document.querySelectorAll(".hero h1, .cart, .section-head")].map((el) => getComputedStyle(el).opacity),
+  );
+  expect(opacities.length).toBeGreaterThan(2);
+  expect(new Set(opacities)).toEqual(new Set(["1"]));
+});

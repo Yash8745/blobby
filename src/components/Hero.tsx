@@ -4,7 +4,7 @@ import Pill from "./Pill";
 
 export default function Hero({ toy }: { toy: ReactNode }) {
   return (
-    <Band tone="paper" pad="hero">
+    <Band tone="paper" pad="hero" className="sky-scene">
       <div className="hero">
         <div>
           <h1>Every link from the reels, and the kits behind them.</h1>

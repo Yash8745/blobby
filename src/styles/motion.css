@@ -1,0 +1,112 @@
+/* Motion: one entrance on load, a gentle rise as sections scroll in, and a soft
+   change between pages. Nothing loops except Blobby. All of it is off for anyone
+   who asks the system for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+
+  ::view-transition-old(root) {
+    animation: page-out 0.16s ease-in both;
+  }
+
+  ::view-transition-new(root) {
+    animation: page-in 0.26s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes page-out {
+    to {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes page-in {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+  }
+
+  /* The entrance: headline, text and buttons rise in turn; the toy hops in. */
+  .hero h1,
+  .hero-sub,
+  .hero-actions,
+  .product-head,
+  .reel-res-main > h1 {
+    animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  .hero-sub {
+    animation-delay: 0.08s;
+  }
+
+  .hero-actions {
+    animation-delay: 0.16s;
+  }
+
+  .hero-toy {
+    animation: hop-in 0.6s 0.2s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+  }
+
+  @keyframes hop-in {
+    0% {
+      opacity: 0;
+      transform: translateY(28px);
+    }
+    60% {
+      opacity: 1;
+      transform: translateY(-6px);
+    }
+    100% {
+      transform: none;
+    }
+  }
+
+  /* Sections rise as they enter the screen (browsers without scroll timelines show them at once). */
+  @supports (animation-timeline: view()) {
+    .section-head,
+    .cart-grid > li,
+    .tiers > .tier,
+    .reel-res-grid > li,
+    .resource-list > li,
+    .reel-grid > li,
+    .reel-res-buy,
+    .newsletter {
+      animation: reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+
+    @keyframes reveal {
+      from {
+        opacity: 0;
+        transform: translateY(24px);
+      }
+    }
+
+    /* The clouds sink a little slower than the page scrolls. */
+    .sky-scene::before {
+      animation: clouds linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0 600px;
+    }
+
+    @keyframes clouds {
+      to {
+        transform: translateY(90px);
+      }
+    }
+  }
+}

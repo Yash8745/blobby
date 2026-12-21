@@ -1,0 +1,202 @@
+/* Depth: a pinned header, raised cards, a pixel sky behind the hero and stepped
+   edges where bands meet. Shades of blue only; navy for outlines. */
+:root {
+  --ambient: 0 14px 24px -14px rgb(0 30 47 / 0.35);
+  --shadow-raised: var(--shadow), var(--ambient);
+  --shadow-lift: 6px 6px 0 var(--navy), 0 20px 30px -14px rgb(0 30 47 / 0.45);
+  --step: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 12'%3E%3Cpath d='M0 12V6h12V0h24v6h12v6z'/%3E%3C/svg%3E");
+}
+
+html {
+  scroll-padding-top: 88px;
+}
+
+/* Header: always on screen; a shadow appears once the page moves. */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  transition: box-shadow 0.2s ease;
+}
+
+html[data-scrolled] .site-header {
+  box-shadow: 0 12px 24px -16px rgb(0 30 47 / 0.5);
+}
+
+/* Raised surfaces. */
+.cart,
+.reel-res-card,
+.reel-res-media,
+.tier--live,
+.tier--free {
+  box-shadow: var(--shadow-raised);
+}
+
+.tier {
+  box-shadow: var(--ambient);
+}
+
+.cart,
+.reel-res-card {
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.cart:hover,
+.reel-res-card:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: var(--shadow-lift);
+}
+
+.cart:active,
+.reel-res-card:active {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-press);
+}
+
+/* Bands meet on a stepped pixel edge instead of a flat line. */
+.band-sky,
+.band-navy {
+  position: relative;
+}
+
+.band-sky {
+  border-top: 0;
+}
+
+.band-sky::before,
+.band-navy::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -12px;
+  height: 12px;
+  background: var(--sky);
+  -webkit-mask: var(--step) 0 0 / 48px 12px repeat-x;
+  mask: var(--step) 0 0 / 48px 12px repeat-x;
+  pointer-events: none;
+}
+
+.band-sky::before {
+  filter: drop-shadow(0 -2px 0 var(--navy)) drop-shadow(2px 0 0 var(--navy)) drop-shadow(-2px 0 0 var(--navy));
+}
+
+.band-navy::before {
+  background: var(--navy);
+}
+
+/* The home hero: a pixel sky in shades of blue, with clouds and hills. */
+.sky-scene {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(to bottom, var(--sky) 0%, var(--paper) 78%);
+}
+
+.sky-scene::before,
+.sky-scene::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.sky-scene::before {
+  top: 24px;
+  height: 260px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='24' y='8' width='32' height='8'/%3E%3Crect x='12' y='16' width='64' height='8'/%3E%3Crect x='0' y='24' width='96' height='8'/%3E%3C/g%3E%3C/svg%3E")
+      8% 20px / 180px 60px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='32' y='8' width='24' height='8'/%3E%3Crect x='16' y='16' width='56' height='8'/%3E%3Crect x='8' y='24' width='80' height='8'/%3E%3C/g%3E%3C/svg%3E")
+      62% 150px / 132px 44px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 40' shape-rendering='crispEdges'%3E%3Cg fill='%23ffffff'%3E%3Crect x='24' y='8' width='32' height='8'/%3E%3Crect x='12' y='16' width='64' height='8'/%3E%3Crect x='0' y='24' width='96' height='8'/%3E%3C/g%3E%3C/svg%3E")
+      96% 40px / 150px 50px no-repeat;
+}
+
+.sky-scene::after {
+  bottom: 0;
+  height: 72px;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 36' shape-rendering='crispEdges'%3E%3Cpath fill='%23b9e2f7' d='M0 36V20h16v-8h24v-8h32v8h24v8h16v-8h32v8h16v8h32v16z'/%3E%3C/svg%3E")
+      0 0 / 384px 72px repeat-x;
+  opacity: 0.9;
+}
+
+/* Back to top. */
+.to-top {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  z-index: 15;
+  box-shadow: var(--shadow-raised);
+}
+
+.to-top[hidden] {
+  display: none;
+}
+
+/* Notify me opens in place inside its tier. */
+.notify summary {
+  list-style: none;
+  cursor: pointer;
+}
+
+.notify summary::-webkit-details-marker {
+  display: none;
+}
+
+.notify[open] summary {
+  transform: translate(2px, 2px);
+  box-shadow: var(--shadow-press);
+}
+
+.notify-body {
+  margin-top: 14px;
+  font-size: var(--small);
+}
+
+.notify-body label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 700;
+}
+
+.notify-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.notify-row input {
+  flex: 1 1 160px;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: var(--line);
+  background: #fff;
+  font: inherit;
+}
+
+/* Phones: clouds stay above the headline so they never sit behind text. */
+@media (max-width: 899px) {
+  .sky-scene::before {
+    top: 0;
+    height: 56px;
+    background-position:
+      4% 8px,
+      200% 0,
+      100% 14px;
+    background-size:
+      120px 40px,
+      0 0,
+      108px 36px;
+  }
+}
+
+.toy-box {
+  box-shadow: var(--shadow-raised);
+}

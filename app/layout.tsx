@@ -9,6 +9,9 @@ import "@/src/styles/newsletter.css";
 import "@/src/styles/sponsors.css";
 import "@/src/styles/resources.css";
 import "@/src/styles/shop.css";
+import "@/src/styles/depth.css";
+import "@/src/styles/motion.css";
+import ScrollCues from "@/src/components/ScrollCues";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yash8745.github.io"),
@@ -23,7 +26,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        {children}
+        <ScrollCues />
+      </body>
     </html>
   );
 }
