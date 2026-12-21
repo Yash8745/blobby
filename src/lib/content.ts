@@ -21,7 +21,6 @@ export type Reel = {
   source: string;
   preview: string;
   poster: string;
-  full: string;
   instagramUrl?: string;
 };
 

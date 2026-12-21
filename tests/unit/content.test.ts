@@ -15,7 +15,6 @@ const reel = {
   source: "Outlet",
   preview: "/reels/one/preview.mp4",
   poster: "/reels/one/poster.jpg",
-  full: "/reels/one/full.mp4",
 };
 
 const stat = { label: "Followers", value: "3", asOf: "2026-12-17" };
@@ -47,16 +46,16 @@ describe("getReels", () => {
     expect([card.instagramUrl, card.hasOwnLink]).toEqual([own, true]);
   });
 
-  it("ships the three reels newest first with their media paths", () => {
+  it("ships only posted reels, newest first, each with its own Instagram post", () => {
     const reels = getReels();
-    expect(reels.map((r) => r.slug)).toEqual(["skydive", "gpt63", "hashicorp"]);
+    expect(reels.map((r) => r.slug)).toEqual(["banned-comments", "map-file"]);
+    expect(reels.map((r) => r.instagramUrl)).toEqual([
+      "https://www.instagram.com/reel/DhOTd8HK6ij/",
+      "https://www.instagram.com/reel/DhOMjVkhV8l/",
+    ]);
     for (const r of reels) {
-      expect([r.preview, r.poster, r.full]).toEqual([
-        `/reels/${r.slug}/preview.mp4`,
-        `/reels/${r.slug}/poster.jpg`,
-        `/reels/${r.slug}/full.mp4`,
-      ]);
-      expect(r.instagramUrl).toBe(getSite().instagramUrl);
+      expect(r.hasOwnLink).toBe(true);
+      expect([r.preview, r.poster]).toEqual([`/reels/${r.slug}/preview.mp4`, `/reels/${r.slug}/cover.jpg`]);
     }
   });
 });

@@ -127,7 +127,7 @@ test("fonts, sprites and a poster load under the base path", async ({ page }) =>
     "sprites/momo-left/atlas.png",
     "sprites/blobby-reactions/atlas.png",
     "sprites/blobby-reactions-left/atlas.png",
-    "reels/skydive/poster.jpg",
+    "reels/banned-comments/cover.jpg",
   ]) {
     expect(seen.loaded).toContain(BASE + file);
   }

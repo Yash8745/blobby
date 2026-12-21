@@ -40,6 +40,9 @@ describe("shipped catalog", () => {
 
   it("lists the reels newest first", () => {
     expect(getResources().map((r) => r.slug)).toEqual(["prove-it", "banned-comments", "map-file"]);
+    expect(getResources().find((r) => r.slug === "banned-comments")?.instagramUrl).toBe(
+      "https://www.instagram.com/reel/DhOTd8HK6ij/",
+    );
   });
 
   it("uses the reel's own link when it has one", () => {

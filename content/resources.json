@@ -15,6 +15,7 @@
     "slug": "banned-comments",
     "title": "Why one team banned 99% of code comments",
     "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhOTd8HK6ij/",
     "poster": "/reels/banned-comments/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "Lauren Tan at AI Engineer", "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "source": "AI Engineer on YouTube", "why": "Where she explains turning agent mistakes into checks instead of comments." },

@@ -18,10 +18,7 @@ function boxes(data: Buffer): string[] {
 }
 
 describe.each(getReels())("media for $slug", (reel) => {
-  it.each([
-    ["preview", reel.preview, 1_500_000],
-    ["full", reel.full, 8_000_000],
-  ])("%s is within its size limit and starts fast", (_, path, limit) => {
+  it.each([["preview", reel.preview, 1_500_000]])("%s is within its size limit and starts fast", (_, path, limit) => {
     const data = file(path);
     expect(data.length).toBeGreaterThan(0);
     expect(data.length).toBeLessThanOrEqual(limit);
