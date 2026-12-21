@@ -28,10 +28,10 @@ export default function Sponsors() {
     <>
       <Header />
       <main>
-        <Band tone="navy" pad="hero">
+        <Band tone="paper" pad="hero">
           <div className="sponsor-hero">
             <h1>
-              Put your product in front of people who follow <span className="accent">AI.</span>
+              Put your product in front of people who follow AI.
             </h1>
             <p>
               Blobby makes 30-second reels on AI news for developers and people who use AI tools.
@@ -39,7 +39,7 @@ export default function Sponsors() {
             {askPill}
           </div>
         </Band>
-        <Band tone="paper" pad="band">
+        <Band tone="sky">
           <h2>Numbers</h2>
           {show ? (
             <div className="stats">
@@ -53,7 +53,7 @@ export default function Sponsors() {
             </p>
           )}
         </Band>
-        <Band tone="navy" pad="band">
+        <Band tone="paper">
           <h2>Formats</h2>
           <div className="formats">
             {getFormats().map((format) => (
@@ -61,7 +61,7 @@ export default function Sponsors() {
             ))}
           </div>
         </Band>
-        <Band tone="paper" pad="band">
+        <Band tone="sky">
           <h2>How it works</h2>
           <Steps />
           <h2 className="rules-title">Rules</h2>
@@ -70,7 +70,7 @@ export default function Sponsors() {
             <p>Sponsored reels carry Instagram&apos;s paid partnership label.</p>
           </div>
         </Band>
-        <Band tone="navy" pad="band">
+        <Band tone="paper">
           <h2>FAQ</h2>
           <Faq />
           {askPill}

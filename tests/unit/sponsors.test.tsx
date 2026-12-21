@@ -33,11 +33,11 @@ afterEach(() => {
 });
 
 describe("Sponsors", () => {
-  it("has one accented word in the h1", () => {
+  it("has a plain h1 with no accented word", () => {
     render(<Sponsors />);
     const h1 = screen.getByRole("heading", { level: 1 });
     expect(h1.textContent).toBe("Put your product in front of people who follow AI.");
-    expect(h1.querySelector(".accent")?.textContent).toBe("AI.");
+    expect(h1.querySelector(".accent")).toBeNull();
   });
 
   it("shows only the fallback line at 3 followers", () => {

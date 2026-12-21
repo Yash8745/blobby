@@ -95,10 +95,6 @@
   font-size: var(--h2);
 }
 
-.reel-res-intro {
-  color: var(--muted);
-}
-
 .resource-list {
   display: grid;
   margin-top: 8px;

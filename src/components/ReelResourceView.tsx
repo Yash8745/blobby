@@ -20,7 +20,6 @@ export default function ReelResourceView({ reel }: { reel: ReelResourcesLink }) 
       <div className="reel-res-main">
         <p className="mono">Reel from {formatDay(reel.postedOn)}</p>
         <h1>{reel.title}</h1>
-        <p className="reel-res-intro">Everything the reel mentions, with where it comes from.</p>
         <ResourceList resources={reel.resources} />
         <div className="reel-res-buy">
           <h2>Make reels like this</h2>

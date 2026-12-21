@@ -70,15 +70,11 @@ function open() {
 }
 
 describe("ReelGrid", () => {
-  it("is the #reels section with the fixed heading and note", () => {
+  it("is the #reels section with its heading and no reading instructions", () => {
     const { container } = render(<ReelGrid />);
     expect(container.querySelector("section#reels")?.className).toContain("band-sky");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Reels");
-    expect(
-      screen.getByText(
-        "Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or find Blobby on Instagram.",
-      ),
-    ).toBeTruthy();
+    expect(container.querySelector(".reels-note")).toBeNull();
     expect(screen.getAllByRole("listitem")).toHaveLength(reels.length);
   });
 

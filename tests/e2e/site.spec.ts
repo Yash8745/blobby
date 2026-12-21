@@ -75,7 +75,7 @@ test("a bad path shows the 404 page and nothing else fails", async ({ page }) =>
 });
 
 for (const [path, title] of [
-  ["", "Blobby: AI news in 30 seconds"],
+  ["", "Blobby: links from every reel, and the kits behind them"],
   ["sponsors/", "Sponsor Blobby"],
 ]) {
   test(`/${path} has share tags and a served share image`, async ({ page, request }) => {
@@ -97,7 +97,7 @@ for (const [path, title] of [
 
 test("every internal link answers 200", async ({ page, request }) => {
   const links = new Set<string>();
-  for (const path of ["", "sponsors/", BAD]) {
+  for (const path of ["", "sponsors/", "r/map-file/", "shop/", "shop/reel-kit/", "claim/", BAD]) {
     await page.goto(path);
     const hrefs = await page
       .locator("a[href]")

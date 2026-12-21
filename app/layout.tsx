@@ -12,9 +12,9 @@ import "@/src/styles/shop.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yash8745.github.io"),
-  title: "Blobby: AI news in 30 seconds",
+  title: "Blobby: links from every reel, and the kits behind them",
   description:
-    "Short animated reels on what just happened in AI, with the receipts.",
+    "The sources from every Blobby reel on AI tools and news, and the kits and Claude Code skills we make them with.",
   ...shareCards(SITE_URL),
 };
 
