@@ -1,14 +1,15 @@
 /* Reel resource index */
 .reel-res-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
-  gap: 24px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: 40px 28px;
   padding: 0;
   list-style: none;
 }
 
 .reel-res-card {
   display: grid;
+  grid-template-rows: auto 1fr;
   height: 100%;
   border: var(--line);
   box-shadow: var(--shadow);
@@ -19,9 +20,9 @@
 .reel-res-card img {
   width: 100%;
   height: auto;
-  aspect-ratio: 4 / 5;
+  aspect-ratio: 4 / 3;
   object-fit: cover;
-  object-position: center 45%;
+  object-position: center 22%;
   border-bottom: var(--line);
   background: var(--media-bg);
 }

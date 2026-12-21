@@ -26,7 +26,7 @@ html[data-scrolled] .site-header {
 /* Raised surfaces. */
 .cart,
 .reel-res-card,
-.reel-res-media,
+.reel-res-media img,
 .tier--live,
 .tier--free {
   box-shadow: var(--shadow-raised);

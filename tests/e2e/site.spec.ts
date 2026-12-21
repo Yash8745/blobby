@@ -337,3 +337,30 @@ test("hovering a reel card shows its resources on the sheets", async ({ page }) 
   const face = (await card.locator(".folder-face").boundingBox())!;
   await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(face.y - 20);
 });
+
+test("reel cards fill the row instead of leaving an empty column", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("r/");
+  const wrap = (await page.locator(".reel-res-grid").boundingBox())!;
+  const cards = page.locator(".reel-res-card");
+  const last = (await cards.last().boundingBox())!;
+  expect(wrap.x + wrap.width - (last.x + last.width)).toBeLessThan(8);
+});
+
+test.describe("folder cards on a touch screen", () => {
+  test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+
+  test("the first tap opens the folder, the second opens the page", async ({ page }) => {
+    await page.goto("shop/");
+    const card = page.locator(".cart").first();
+    await card.scrollIntoViewIfNeeded();
+    const sheet = card.locator(".folder-sheet--2");
+    const before = (await sheet.boundingBox())!.y;
+    await card.tap();
+    await expect(card).toHaveAttribute("data-open", "true");
+    await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(before - 30);
+    expect(page.url()).toMatch(/\/shop\/$/);
+    await card.tap();
+    await page.waitForURL(/\/shop\/reel-kit\/$/);
+  });
+});

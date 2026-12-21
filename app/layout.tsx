@@ -12,6 +12,7 @@ import "@/src/styles/shop.css";
 import "@/src/styles/depth.css";
 import "@/src/styles/folder.css";
 import "@/src/styles/motion.css";
+import FolderTap from "@/src/components/FolderTap";
 import ScrollCues from "@/src/components/ScrollCues";
 
 export const metadata: Metadata = {
@@ -30,6 +31,7 @@ export default function RootLayout({
       <body>
         {children}
         <ScrollCues />
+        <FolderTap />
       </body>
     </html>
   );

@@ -63,8 +63,7 @@
 
 @media (min-width: 768px) {
   .latest-reel {
-    grid-template-columns: minmax(0, 340px) minmax(0, 1fr);
-    justify-content: start;
+    grid-template-columns: minmax(0, 320px) minmax(0, 440px);
   }
 }
 

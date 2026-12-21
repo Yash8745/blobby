@@ -46,3 +46,17 @@
   margin-top: 12px;
   color: var(--muted);
 }
+
+/* Wide screens: heading on the left, form on the right. */
+@media (min-width: 900px) {
+  .newsletter {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 56px;
+    align-items: end;
+  }
+
+  .newsletter form {
+    margin-top: 0;
+  }
+}

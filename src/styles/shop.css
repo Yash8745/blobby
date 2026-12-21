@@ -1,7 +1,7 @@
 /* Product cards drawn as pixel cartridges. */
 .cart-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr));
   gap: 28px;
   padding: 0;
   list-style: none;
@@ -167,4 +167,15 @@
 
 .faq-title {
   margin-bottom: 32px;
+}
+
+/* Phones: a shorter label so each cartridge fits with room around it. */
+@media (max-width: 639px) {
+  .cart-label {
+    min-height: 104px;
+  }
+
+  .cart-label-name {
+    font-size: 26px;
+  }
 }

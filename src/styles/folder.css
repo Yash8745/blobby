@@ -48,7 +48,7 @@
   display: -webkit-box;
   overflow: hidden;
   -webkit-box-orient: vertical;
-  -webkit-line-clamp: 3;
+  -webkit-line-clamp: 2;
   font-size: 14px;
   font-weight: 700;
   line-height: 1.3;
@@ -91,22 +91,66 @@
   position: relative;
 }
 
+/* Open: the sheets rise only part way, so their lower half stays tucked inside the
+   folder and they read as pages coming out of it. Hover opens it with a mouse;
+   FolderTap sets data-open on the first tap on a touch screen. */
 @media (hover: hover) {
   :is(.cart, .reel-res-card):is(:hover, :focus-visible) .folder-face {
-    transform: perspective(900px) rotateX(9deg);
+    transform: perspective(900px) rotateX(8deg);
   }
 
   :is(.cart, .reel-res-card):is(:hover, :focus-visible) .folder-sheet--1 {
-    transform: translate(-40%, -80%) rotate(-12deg);
+    transform: translate(-22%, -56%) rotate(-8deg);
   }
 
   :is(.cart, .reel-res-card):is(:hover, :focus-visible) .folder-sheet--2 {
-    transform: translate(0, -104%) rotate(2deg);
+    transform: translate(0, -68%) rotate(1.5deg);
   }
 
   :is(.cart, .reel-res-card):is(:hover, :focus-visible) .folder-sheet--3 {
-    transform: translate(40%, -74%) rotate(12deg);
+    transform: translate(22%, -52%) rotate(8deg);
   }
+}
+
+:is(.cart, .reel-res-card)[data-open] .folder-face {
+  transform: perspective(900px) rotateX(8deg);
+}
+
+:is(.cart, .reel-res-card)[data-open] .folder-sheet--1 {
+  transform: translate(-22%, -56%) rotate(-8deg);
+}
+
+:is(.cart, .reel-res-card)[data-open] .folder-sheet--2 {
+  transform: translate(0, -68%) rotate(1.5deg);
+}
+
+:is(.cart, .reel-res-card)[data-open] .folder-sheet--3 {
+  transform: translate(22%, -52%) rotate(8deg);
+}
+
+.cart-grid > li:has([data-open]),
+.reel-res-grid > li:has([data-open]) {
+  position: relative;
+  z-index: 2;
+}
+
+/* A reel card is drawn as a folder: a blue back with a tab shows above the cover,
+   and the sheets come out between the back and the cover. */
+.reel-res-card .folder {
+  margin-top: 12px;
+}
+
+.reel-res-card .folder::before {
+  content: "";
+  position: absolute;
+  inset: -12px 0 0;
+  z-index: 0;
+  background: var(--brand-deep);
+  clip-path: polygon(0 0, 40% 0, 46% 12px, 100% 12px, 100% 100%, 0 100%);
+}
+
+.reel-res-card .folder-sheets {
+  z-index: 0;
 }
 
 /* Its left edge sits under the middle sheet, so its words go to the right. */
