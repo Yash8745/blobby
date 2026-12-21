@@ -1,0 +1,39 @@
+[
+  {
+    "slug": "prove-it",
+    "title": "Make your AI agent prove its work",
+    "postedOn": "2026-12-22",
+    "poster": "/reels/prove-it/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Lauren Tan at AI Engineer", "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "source": "AI Engineer on YouTube", "why": "The talk the reel quotes: agents that run the app and check their own work." },
+      { "kind": "talk", "title": "Matt Pocock and Lauren Tan, live", "url": "https://www.youtube.com/watch?v=MN9dGgmLyso", "source": "Matt Pocock on YouTube", "why": "The long session where she walks through the setup." },
+      { "kind": "repo", "title": "pstack", "url": "https://github.com/cursor/plugins", "source": "Cursor on GitHub", "why": "The plugin set mentioned in the talks." },
+      { "kind": "repo", "title": "Matt Pocock's skills", "url": "https://github.com/mattpocock/skills", "source": "Matt Pocock on GitHub", "why": "Ready-made agent skills you can copy into your own setup." }
+    ]
+  },
+  {
+    "slug": "banned-comments",
+    "title": "Why one team banned 99% of code comments",
+    "postedOn": "2026-12-22",
+    "poster": "/reels/banned-comments/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Lauren Tan at AI Engineer", "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "source": "AI Engineer on YouTube", "why": "Where she explains turning agent mistakes into checks instead of comments." },
+      { "kind": "talk", "title": "Matt Pocock and Lauren Tan, live", "url": "https://www.youtube.com/watch?v=MN9dGgmLyso", "source": "Matt Pocock on YouTube", "why": "More on the lint rules, including the useEffect ban." },
+      { "kind": "repo", "title": "pstack", "url": "https://github.com/cursor/plugins", "source": "Cursor on GitHub", "why": "The plugin set mentioned in the talks." },
+      { "kind": "repo", "title": "Matt Pocock's skills", "url": "https://github.com/mattpocock/skills", "source": "Matt Pocock on GitHub", "why": "Ready-made agent skills you can copy into your own setup." }
+    ]
+  },
+  {
+    "slug": "map-file",
+    "title": "One file that stops your AI agent getting lost",
+    "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhOMjVkhV8l/",
+    "poster": "/reels/map-file/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Lauren Tan at AI Engineer", "url": "https://www.youtube.com/watch?v=O_zcc6Xl12g", "source": "AI Engineer on YouTube", "why": "Where the feature map idea comes from." },
+      { "kind": "talk", "title": "Matt Pocock and Lauren Tan, live", "url": "https://www.youtube.com/watch?v=MN9dGgmLyso", "source": "Matt Pocock on YouTube", "why": "She shows how the map is written and kept up to date." },
+      { "kind": "repo", "title": "pstack", "url": "https://github.com/cursor/plugins", "source": "Cursor on GitHub", "why": "The plugin set mentioned in the talks." },
+      { "kind": "repo", "title": "Matt Pocock's skills", "url": "https://github.com/mattpocock/skills", "source": "Matt Pocock on GitHub", "why": "Ready-made agent skills you can copy into your own setup." }
+    ]
+  }
+]

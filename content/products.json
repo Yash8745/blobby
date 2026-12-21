@@ -1,0 +1,44 @@
+[
+  {
+    "slug": "reel-kit",
+    "name": "Reel kit",
+    "summary": "Make short animated reels in code: captions, timing and checks, rendered with FFmpeg.",
+    "tiers": [
+      { "name": "Free", "status": "soon", "includes": ["The core script and page template", "A setup guide"] },
+      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "Extra templates and caption styles", "Style, pace and safe-area checks"] },
+      { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A command-line tool to start, render and check a reel"] },
+      { "name": "Max", "status": "soon", "includes": ["Everything in Ultra", "A local app to build reels without code"] }
+    ],
+    "notices": ["Parts are built on Animatic by Udit Rawat (MIT licence); his notice ships with the files."]
+  },
+  {
+    "slug": "video-skill-pack",
+    "name": "Video skill pack for Claude Code",
+    "summary": "Claude Code skills that turn a topic into a short video, from script to cut.",
+    "tiers": [
+      { "name": "Free", "status": "soon", "includes": ["Basic prompts for scripting a short video"] },
+      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "A make-video skill with the full workflow", "One Python script that cuts the video with FFmpeg"] },
+      { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A character add-on: on first run it asks about your character and uses the reference sheet you give it"] }
+    ],
+    "notices": []
+  },
+  {
+    "slug": "job-search-pack",
+    "name": "Job-search pack",
+    "summary": "Tailor a resume to each job from one master file, and check every fact before you send it.",
+    "tiers": [
+      { "name": "Free", "status": "soon", "includes": ["Prompts for tailoring a resume from a master file"] },
+      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "A checker that compares a tailored resume with your master and flags invented facts", "The step-by-step fact-check workflow"] }
+    ],
+    "notices": ["Links to Career Ops by Santiago Fernández de Valderrama (MIT); its code is not included."]
+  },
+  {
+    "slug": "linkedin-pack",
+    "name": "LinkedIn pack",
+    "summary": "Voice and outreach rules for writing LinkedIn posts and messages with an AI agent.",
+    "tiers": [
+      { "name": "Free", "status": "soon", "includes": ["Voice and outreach rules", "A link to the LinkedIn agent skills they work with"] }
+    ],
+    "notices": ["Works with the LinkedIn agent skills by Jake Schincariol (MIT), linked, not included."]
+  }
+]
