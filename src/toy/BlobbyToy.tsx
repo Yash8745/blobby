@@ -105,7 +105,7 @@ export default function BlobbyToy() {
         {!still && (
           <div className="toy-controls">
             <p className="toy-status">Blobby hops on his own. Steer him.</p>
-            <button type="button" className="pill pill-light toy-pill" onClick={toggle}>
+            <button type="button" className="pill pill--buy toy-pill" onClick={toggle}>
               {playing ? "Stop" : "Play"}
             </button>
           </div>

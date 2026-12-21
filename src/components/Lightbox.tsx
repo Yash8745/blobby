@@ -38,7 +38,7 @@ export default function Lightbox({ reel, onClose }: { reel: Reel; onClose: () =>
       }}
     >
       <span data-guard tabIndex={0} onFocus={() => videoRef.current!.focus()} />
-      <button ref={closeRef} type="button" className="pill pill-light" onClick={onClose}>
+      <button ref={closeRef} type="button" className="pill pill--brand" onClick={onClose}>
         Close
       </button>
       <video

@@ -10,8 +10,9 @@
   flex-direction: column;
   aspect-ratio: 1;
   min-height: 320px;
-  border: 1px solid var(--brand-deep);
-  border-radius: 0;
+  border: var(--line);
+  box-shadow: var(--shadow);
+  background: var(--sky);
   overflow: hidden;
 }
 
@@ -47,6 +48,7 @@
   pointer-events: none;
   position: absolute;
   background: var(--paper);
+  outline: 2px solid var(--navy);
 }
 
 /* Two lines of "type" on each falling headline. */
@@ -96,8 +98,6 @@
 .toy-pill {
   flex: none;
   min-width: 96px;
-  border: 0;
-  font: inherit;
   font-weight: 700;
   cursor: pointer;
 }

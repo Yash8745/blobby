@@ -193,26 +193,34 @@ test.describe("on a phone", () => {
   });
 });
 
-test("the hero accent stays on one line and nothing scrolls sideways", async ({ page }) => {
-  await page.goto("");
-  await settle(page);
-  for (const width of [320, 360, 390, 640, 768, 899, 900, 1024, 1280, 1440, 1920]) {
-    await page.setViewportSize({ width, height: 900 });
-    const found = await page.evaluate(() => {
-      const root = document.documentElement;
-      const accent = document.querySelector<HTMLElement>(".hero h1 .accent")!;
-      const h1 = accent.closest("h1")!;
-      return {
-        overflow: root.scrollWidth - root.clientWidth,
-        lines: Math.round(accent.offsetHeight / parseFloat(getComputedStyle(h1).lineHeight)),
-        spill: accent.getBoundingClientRect().right - h1.getBoundingClientRect().right,
-      };
-    });
-    expect(found.overflow, `overflow at ${width}`).toBe(0);
-    expect(found.lines, `accent lines at ${width}`).toBe(1);
-    expect(found.spill, `accent spill at ${width}`).toBeLessThanOrEqual(0.5);
-  }
-});
+const ROUTES = [
+  "",
+  "r/",
+  "r/map-file/",
+  "r/banned-comments/",
+  "r/prove-it/",
+  "shop/",
+  "shop/reel-kit/",
+  "shop/video-skill-pack/",
+  "shop/job-search-pack/",
+  "shop/linkedin-pack/",
+  "sponsors/",
+];
+
+for (const path of ROUTES) {
+  test(`/${path} answers 200 and nothing scrolls sideways at 11 widths`, async ({ page }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await settle(page);
+    for (const width of [320, 360, 390, 640, 768, 899, 900, 1024, 1280, 1440, 1920]) {
+      await page.setViewportSize({ width, height: 900 });
+      const overflow = await page.evaluate(
+        () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+      );
+      expect(overflow, `overflow at ${width}`).toBe(0);
+    }
+  });
+}
 
 for (const [width, height] of [
   [1440, 900],

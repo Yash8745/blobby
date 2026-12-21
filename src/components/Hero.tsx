@@ -1,29 +1,27 @@
 import type { ReactNode } from "react";
-import { getSite } from "../lib/content";
 import Band from "./Band";
 import Pill from "./Pill";
-import TextLink from "./TextLink";
 
 export default function Hero({ toy }: { toy: ReactNode }) {
-  const { instagramUrl } = getSite();
   return (
-    <Band tone="navy" pad="hero">
+    <Band tone="paper" pad="hero">
       <div className="hero">
         <div>
-          <h1>
-            AI news, in <span className="accent">30 seconds.</span>
-          </h1>
+          <h1>Every link from the reels, and the kits behind them.</h1>
           <p className="hero-sub">
-            Short animated reels on what just happened in AI, with the receipts.
+            Blobby makes 30-second reels on AI tools and news. Each reel has a page with its
+            sources. The shop has the kits and Claude Code skills we make them with.
           </p>
           <div className="hero-actions">
-            <Pill href={instagramUrl} variant="brand">
-              Follow on Instagram
+            <Pill href="/r/" variant="brand">
+              Find your reel
             </Pill>
-            <TextLink href="#reels">Watch the reels</TextLink>
+            <Pill href="/shop/" variant="plain">
+              Visit the shop
+            </Pill>
           </div>
         </div>
-        <div>{toy}</div>
+        <div className="hero-toy">{toy}</div>
       </div>
     </Band>
   );

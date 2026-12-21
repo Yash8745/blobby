@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import Home from "../../app/page";
 import Newsletter from "../../src/components/Newsletter";
 import { getSite } from "../../src/lib/content";
@@ -12,7 +12,10 @@ const open = getSite({ ...base, kitFormUrl: "https://kit.test/forms/1/subscripti
 const input = () => screen.getByLabelText<HTMLInputElement>("Email address");
 const button = () => screen.getByRole<HTMLButtonElement>("button", { name: "Subscribe" });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
 
 describe("Newsletter", () => {
   it("has the heading and a required email field", () => {
@@ -47,13 +50,26 @@ describe("Newsletter", () => {
 });
 
 describe("Home", () => {
-  it("puts the newsletter between the reels and the footer", () => {
+  it("orders the home page: reel links, shop, reels, newsletter, footer", () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Home />);
     const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
     expect(headings).toEqual([
+      "Links from the latest reels",
+      "Shop",
       "Reels",
       "Get the week's AI news in one email.",
       "New reels land on Instagram first.",
     ]);
+    const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(
+      expect.arrayContaining([
+        "/blobby/r/prove-it/",
+        "/blobby/r/banned-comments/",
+        "/blobby/r/map-file/",
+        "/blobby/shop/reel-kit/",
+        "/blobby/shop/linkedin-pack/",
+      ]),
+    );
   });
 });

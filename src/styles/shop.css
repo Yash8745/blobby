@@ -1,7 +1,7 @@
 /* Product cards drawn as pixel cartridges. */
 .cart-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr));
   gap: 28px;
   padding: 0;
   list-style: none;
