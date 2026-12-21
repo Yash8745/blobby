@@ -1,12 +1,17 @@
 import type { getSite } from "../lib/content";
 import Band from "./Band";
 
-export default function Newsletter({ site }: { site: ReturnType<typeof getSite> }) {
+type Props = {
+  site: ReturnType<typeof getSite>;
+  heading?: string;
+};
+
+export default function Newsletter({ site, heading = "Get the week's AI news in one email." }: Props) {
   const open = site.newsletterOpen;
   return (
-    <Band tone="navy" pad="band">
+    <Band tone="navy" pad="band" id="newsletter">
       <div className="newsletter">
-        <h2>Get the week&apos;s AI news in one email.</h2>
+        <h2>{heading}</h2>
         <form {...(open && { method: "post", action: site.kitFormUrl })}>
           <label className="mono" htmlFor="newsletter-email">
             Email address
@@ -21,7 +26,7 @@ export default function Newsletter({ site }: { site: ReturnType<typeof getSite> 
               disabled={!open}
               aria-describedby={open ? undefined : "newsletter-note"}
             />
-            <button className="pill pill-light" type="submit" disabled={!open}>
+            <button className="pill pill--brand" type="submit" disabled={!open}>
               Subscribe
             </button>
           </div>

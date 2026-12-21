@@ -1,0 +1,110 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import Price from "../../src/components/Price";
+import ProductCard from "../../src/components/ProductCard";
+import ProductView from "../../src/components/ProductView";
+import TierCard from "../../src/components/TierCard";
+import type { Product, Tier } from "../../src/lib/catalog";
+
+beforeEach(() => vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby"));
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
+
+const tier = (over: Partial<Tier>): Tier => ({ name: "Pro", status: "soon", includes: ["A thing"], ...over });
+const product = (tiers: Tier[]): Product => ({
+  slug: "reel-kit",
+  name: "Reel kit",
+  summary: "Make reels.",
+  tiers,
+  notices: ["Built on Animatic by Udit Rawat (MIT)."],
+});
+
+describe("TierCard", () => {
+  it("free tier links to the file", () => {
+    render(<TierCard product={product([])} tier={tier({ name: "Free", status: "free", freeUrl: "/free/reel-kit.zip" })} />);
+    const link = screen.getByRole("link", { name: "Get free" });
+    expect(link.getAttribute("href")).toBe("/blobby/free/reel-kit.zip");
+  });
+
+  it("live tier links to checkout with the price on a buy button", () => {
+    render(
+      <TierCard
+        product={product([])}
+        tier={tier({ status: "live", priceInr: 799, priceUsdHint: 9, buyUrl: "https://rzp.io/l/x" })}
+      />,
+    );
+    const buy = screen.getByRole("link", { name: "Buy Reel kit Pro for ₹799" });
+    expect(buy.getAttribute("href")).toBe("https://rzp.io/l/x");
+    expect(buy.className).toContain("pill--buy");
+    expect(buy.textContent).toBe("Buy ₹799");
+  });
+
+  it("soon tier offers Notify me and no buy link", () => {
+    render(<TierCard product={product([])} tier={tier({ priceInr: 799 })} />);
+    expect(screen.getByRole("link", { name: "Notify me" }).getAttribute("href")).toBe("#newsletter");
+    expect(screen.queryByRole("link", { name: /Buy/ })).toBeNull();
+  });
+
+  it("soon tier with no price shows no price", () => {
+    const { container } = render(<TierCard product={product([])} tier={tier({ name: "Max" })} />);
+    expect(container.textContent).not.toMatch(/₹|\$/);
+  });
+
+  it("lists what the tier includes", () => {
+    render(<TierCard product={product([])} tier={tier({ includes: ["One", "Two"] })} />);
+    expect(screen.getAllByRole("listitem").map((li) => li.textContent)).toEqual(["One", "Two"]);
+  });
+});
+
+describe("Price", () => {
+  it("shows rupees with a dollar hint", () => {
+    const { container } = render(<Price tier={tier({ priceInr: 799, priceUsdHint: 9 })} />);
+    expect(container.textContent).toBe("₹799about $9");
+  });
+
+  it("states a launch price with its real end date and the price after", () => {
+    const { container } = render(
+      <Price tier={tier({ priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2027-01-15" })} />,
+    );
+    expect(container.textContent).toContain("₹799 until 15 Jan 2027, then ₹1,299");
+  });
+});
+
+describe("ProductView", () => {
+  it("shows every tier and every notice", () => {
+    render(<ProductView product={product([tier({ name: "Free" }), tier({ name: "Pro" })])} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe("Reel kit");
+    expect(screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent)).toEqual(
+      expect.arrayContaining(["Free", "Pro"]),
+    );
+    expect(screen.getByText("Built on Animatic by Udit Rawat (MIT).")).toBeTruthy();
+  });
+});
+
+describe("ProductCard", () => {
+  it("links to the product page and says when nothing can be bought yet", () => {
+    render(<ProductCard product={product([tier({ priceInr: 799 })])} />);
+    expect(screen.getByRole("link", { name: /Reel kit/ }).getAttribute("href")).toBe("/blobby/shop/reel-kit/");
+    expect(screen.getByText("In the works")).toBeTruthy();
+  });
+
+  it("shows the lowest live price when a tier is on sale", () => {
+    render(
+      <ProductCard
+        product={product([
+          tier({ name: "Free", status: "free", freeUrl: "/free/x.zip" }),
+          tier({ status: "live", priceInr: 799, buyUrl: "https://rzp.io/l/x" }),
+        ])}
+      />,
+    );
+    expect(screen.getByText("Free, or from ₹799")).toBeTruthy();
+  });
+
+  it("says free when only the free tier is out", () => {
+    render(<ProductCard product={product([tier({ name: "Free", status: "free", freeUrl: "/free/x.zip" }), tier({})])} />);
+    expect(screen.getByText("Free now, paid tiers in the works")).toBeTruthy();
+  });
+});

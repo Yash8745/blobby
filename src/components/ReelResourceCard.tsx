@@ -6,6 +6,7 @@ export default function ReelResourceCard({ reel }: { reel: ReelResourcesLink }) 
   return (
     <a className="reel-res-card" href={withBase(`/r/${reel.slug}/`)}>
       {reel.poster && (
+        // eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized
         <img src={withBase(reel.poster)} alt="" width={720} height={1280} loading="lazy" />
       )}
       <span className="reel-res-card-body">

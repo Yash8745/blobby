@@ -5,10 +5,10 @@ const QUESTIONS = [
   ["What does it cost?", "On request until our numbers are public."],
 ];
 
-export default function Faq() {
+export default function Faq({ questions = QUESTIONS }: { questions?: string[][] }) {
   return (
     <div className="faq">
-      {QUESTIONS.map(([question, answer]) => (
+      {questions.map(([question, answer]) => (
         <div key={question}>
           <h3>{question}</h3>
           <p>{answer}</p>

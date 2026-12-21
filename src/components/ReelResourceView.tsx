@@ -10,6 +10,7 @@ export default function ReelResourceView({ reel }: { reel: ReelResourcesLink }) 
     <article className="reel-res">
       <div className="reel-res-media">
         {reel.poster && (
+          // eslint-disable-next-line @next/next/no-img-element -- static export, images are pre-sized
           <img src={withBase(reel.poster)} alt={`Cover of the reel: ${reel.title}`} width={720} height={1280} />
         )}
         <Pill href={reel.instagramUrl} variant="plain">
