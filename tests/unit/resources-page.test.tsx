@@ -1,0 +1,80 @@
+// @vitest-environment jsdom
+import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import ReelResourceCard from "../../src/components/ReelResourceCard";
+import ReelResourceView from "../../src/components/ReelResourceView";
+import ReelResourceIndex from "../../src/components/ReelResourceIndex";
+import { getResource, getResources } from "../../src/lib/catalog";
+
+beforeEach(() => vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby"));
+afterEach(() => {
+  cleanup();
+  vi.unstubAllEnvs();
+});
+
+describe("ReelResourceView", () => {
+  it("shows the title and each resource with its source and reason", () => {
+    const reel = getResource("map-file")!;
+    render(<ReelResourceView reel={reel} />);
+    expect(screen.getByRole("heading", { level: 1 }).textContent).toBe(reel.title);
+    const list = screen.getByRole("list", { name: "Resources" });
+    const items = within(list).getAllByRole("listitem");
+    expect(items).toHaveLength(reel.resources.length);
+    reel.resources.forEach((r, i) => {
+      const link = within(items[i]).getByRole("link", { name: r.title });
+      expect(link.getAttribute("href")).toBe(r.url);
+      expect(link.getAttribute("target")).toBe("_blank");
+      expect(items[i].textContent).toContain(r.source);
+      expect(items[i].textContent).toContain(r.why);
+    });
+  });
+
+  it("links the reel's own Instagram post", () => {
+    render(<ReelResourceView reel={getResource("map-file")!} />);
+    const link = screen.getByRole("link", { name: "Watch on Instagram" });
+    expect(link.getAttribute("href")).toBe("https://www.instagram.com/reel/DhOMjVkhV8l/");
+  });
+
+  it("says it opens the profile when the reel has no link yet", () => {
+    render(<ReelResourceView reel={getResource("prove-it")!} />);
+    const link = screen.getByRole("link", { name: "Open the profile on Instagram" });
+    expect(link.getAttribute("href")).toBe("https://www.instagram.com/blobby.ai/");
+  });
+
+  it("ends with a buy button to the shop when the reel names no product", () => {
+    render(<ReelResourceView reel={getResource("map-file")!} />);
+    const buy = screen.getByRole("link", { name: "Buy paid resources" });
+    expect(buy.getAttribute("href")).toBe("/blobby/shop/");
+    expect(buy.className).toContain("pill--buy");
+  });
+
+  it("sends the buy button to the reel's product when it names one", () => {
+    const reel = { ...getResource("map-file")!, product: "reel-kit" };
+    render(<ReelResourceView reel={reel} />);
+    expect(screen.getByRole("link", { name: "Buy paid resources" }).getAttribute("href")).toBe(
+      "/blobby/shop/reel-kit/",
+    );
+  });
+});
+
+describe("ReelResourceIndex", () => {
+  it("lists every reel newest first, each linking to its page", () => {
+    render(<ReelResourceIndex reels={getResources()} />);
+    const hrefs = screen
+      .getAllByRole("link")
+      .map((a) => a.getAttribute("href"))
+      .filter((h) => h?.startsWith("/blobby/r/"));
+    expect(hrefs).toEqual(["/blobby/r/prove-it/", "/blobby/r/banned-comments/", "/blobby/r/map-file/"]);
+  });
+});
+
+describe("ReelResourceCard", () => {
+  it("names the reel in its link and shows its cover", () => {
+    const reel = getResource("banned-comments")!;
+    const { container } = render(<ReelResourceCard reel={reel} />);
+    expect(screen.getByRole("link", { name: new RegExp(reel.title) })).toBeTruthy();
+    expect(container.querySelector("img")?.getAttribute("src")).toBe(
+      "/blobby/reels/banned-comments/cover.jpg",
+    );
+  });
+});

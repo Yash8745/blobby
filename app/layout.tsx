@@ -7,6 +7,7 @@ import "@/src/styles/toy.css";
 import "@/src/styles/reels.css";
 import "@/src/styles/newsletter.css";
 import "@/src/styles/sponsors.css";
+import "@/src/styles/resources.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://yash8745.github.io"),

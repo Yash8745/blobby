@@ -40,7 +40,7 @@ async function settle(page: Page) {
   });
 }
 
-for (const path of ["", "sponsors/"]) {
+for (const path of ["", "sponsors/", "r/", "r/map-file/", "r/banned-comments/", "r/prove-it/"]) {
   test(`/${path} has no console errors or failed requests`, async ({ page }) => {
     const seen = watch(page);
     const response = await page.goto(path);
@@ -51,6 +51,16 @@ for (const path of ["", "sponsors/"]) {
     expect(seen.loaded.filter((url) => !url.startsWith(BASE))).toEqual([]);
   });
 }
+
+test("a reel slug that does not exist shows the 404 with a way to every reel", async ({ page }) => {
+  const response = await page.goto("r/not-a-reel/");
+  expect(response?.status()).toBe(404);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Not here.");
+  await expect(page.getByRole("link", { name: "See every reel's links" })).toHaveAttribute(
+    "href",
+    "/blobby/r/",
+  );
+});
 
 test("a bad path shows the 404 page and nothing else fails", async ({ page }) => {
   const seen = watch(page);

@@ -26,9 +26,14 @@ export default function NotFound() {
           }}
         />
         <h1>Not here.</h1>
-        <Pill href="/" variant="brand">
-          Back to Blobby
-        </Pill>
+        <div className="not-found-actions">
+          <Pill href="/r/" variant="brand">
+            See every reel&apos;s links
+          </Pill>
+          <Pill href="/" variant="plain">
+            Back to Blobby
+          </Pill>
+        </div>
       </main>
     </>
   );
