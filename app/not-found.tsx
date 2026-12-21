@@ -26,7 +26,7 @@ export default function NotFound() {
           }}
         />
         <h1>Not here.</h1>
-        <Pill href="/" variant="light">
+        <Pill href="/" variant="brand">
           Back to Blobby
         </Pill>
       </main>

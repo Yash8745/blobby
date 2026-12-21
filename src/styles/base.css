@@ -1,16 +1,16 @@
 /* Relative URLs: the bundler rewrites them to include the base path. */
 @font-face {
-  font-family: "Schibsted Grotesk";
-  src: url("../../public/fonts/SchibstedGrotesk.ttf") format("truetype");
-  font-weight: 400 900;
+  font-family: "Pixelify Sans";
+  src: url("../../public/fonts/PixelifySans.ttf") format("truetype");
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Martian Mono";
-  src: url("../../public/fonts/MartianMono.ttf") format("truetype");
-  font-weight: 100 800;
+  font-family: "Atkinson Hyperlegible Next";
+  src: url("../../public/fonts/AtkinsonNext.ttf") format("truetype");
+  font-weight: 200 800;
   font-style: normal;
   font-display: swap;
 }
@@ -22,16 +22,16 @@
 }
 
 html {
-  color-scheme: dark;
+  color-scheme: light;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font-sans);
+  background: var(--paper);
+  color: var(--navy);
+  font-family: var(--font-body);
   font-size: var(--body);
   font-weight: 400;
   line-height: 1.55;
@@ -40,22 +40,34 @@ body {
 h1,
 h2,
 h3,
-p {
+p,
+ul,
+ol {
   margin: 0;
+}
+
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0;
+  text-wrap: balance;
 }
 
 h1 {
   font-size: var(--h1);
-  font-weight: 800;
-  line-height: 0.94;
-  letter-spacing: -0.045em;
+  line-height: 1;
 }
 
 h2 {
   font-size: var(--h2);
-  font-weight: 800;
-  line-height: 0.98;
-  letter-spacing: -0.04em;
+  line-height: 1.05;
+}
+
+h3 {
+  font-size: var(--h3);
+  font-weight: 700;
+  line-height: 1.25;
 }
 
 a {
@@ -70,15 +82,14 @@ canvas {
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid var(--brand-deep);
   outline-offset: 3px;
 }
 
+/* Small secondary text (dates, sources). */
 .mono {
-  font-family: var(--font-mono);
-  font-size: var(--label);
-  letter-spacing: 0;
-  color: var(--label-ink, var(--label-on-dark));
+  font-size: var(--small);
+  color: var(--label-ink, var(--muted));
 }
 
 @media (prefers-reduced-motion: reduce) {

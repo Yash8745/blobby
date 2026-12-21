@@ -4,7 +4,7 @@ import Band from "./Band";
 export default function Newsletter({ site }: { site: ReturnType<typeof getSite> }) {
   const open = site.newsletterOpen;
   return (
-    <Band tone="dark" pad="band">
+    <Band tone="navy" pad="band">
       <div className="newsletter">
         <h2>Get the week&apos;s AI news in one email.</h2>
         <form {...(open && { method: "post", action: site.kitFormUrl })}>

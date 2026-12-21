@@ -1,32 +1,62 @@
+import { withBase } from "../lib/base";
 import { getSite } from "../lib/content";
 import { linkProps } from "../lib/link";
 import Band from "./Band";
 import Pill from "./Pill";
-import TextLink from "./TextLink";
+
+const POLICIES = [
+  ["Terms", "/terms/"],
+  ["Privacy", "/privacy/"],
+  ["Refunds", "/refunds/"],
+  ["Delivery", "/delivery/"],
+  ["Contact", "/contact/"],
+] as const;
 
 export default function Footer() {
   const { instagramUrl, handle, email } = getSite();
   return (
     <footer>
-      <Band tone="dark" pad="footer">
+      <Band tone="navy" pad="footer">
         <div className="footer">
-          <h2>New reels land on Instagram first.</h2>
-          <Pill href={instagramUrl} variant="light">
-            Follow {handle}
-          </Pill>
-          <div className="footer-small">
-            <TextLink href="/sponsors/">Sponsors</TextLink>
-            <p>
-              Contact: message <a {...linkProps(instagramUrl)}>{handle}</a> on Instagram
-              {email && (
-                <>
-                  {" "}
-                  or email <a href={`mailto:${email}`}>{email}</a>
-                </>
-              )}
-            </p>
+          <div>
+            <h2>New reels land on Instagram first.</h2>
+            <Pill href={instagramUrl} variant="brand">
+              Follow {handle}
+            </Pill>
           </div>
+          <nav aria-label="Site">
+            <ul className="footer-links">
+              <li>
+                <a className="text-link" href={withBase("/r/")}>Reels</a>
+              </li>
+              <li>
+                <a className="text-link" href={withBase("/shop/")}>Shop</a>
+              </li>
+              <li>
+                <a className="text-link" href={withBase("/sponsors/")}>Sponsors</a>
+              </li>
+            </ul>
+            <ul className="footer-links">
+              {POLICIES.map(([name, path]) => (
+                <li key={path}>
+                  <a className="text-link" href={withBase(path)}>
+                    {name}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
         </div>
+        <p className="footer-small">
+          Message <a {...linkProps(instagramUrl)}>{handle}</a> on Instagram
+          {email && (
+            <>
+              {" "}
+              or email <a href={`mailto:${email}`}>{email}</a>
+            </>
+          )}
+          .
+        </p>
       </Band>
     </footer>
   );

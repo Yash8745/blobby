@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import Footer from "../../src/components/Footer";
 import Header from "../../src/components/Header";
 import Hero from "../../src/components/Hero";
+import Pill from "../../src/components/Pill";
 import TextLink from "../../src/components/TextLink";
 import { getSite } from "../../src/lib/content";
 
@@ -53,6 +54,50 @@ describe("Header", () => {
     expect(screen.getByRole("link", { name: "Blobby" })).toBeTruthy();
     const handle = screen.getByRole("link", { name: site.handle });
     expect(handle.getAttribute("href")).toBe(site.instagramUrl);
+  });
+});
+
+describe("Header nav", () => {
+  it("links Reels, Shop and Sponsors under the base path", () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
+    render(<Header />);
+    const nav = screen.getByRole("navigation");
+    const hrefs = [...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toEqual(["/blobby/r/", "/blobby/shop/", "/blobby/sponsors/", site.instagramUrl]);
+  });
+});
+
+describe("Pill", () => {
+  it("marks buy buttons with their own class", () => {
+    render(<Pill href="https://rzp.io/x" variant="buy">Buy</Pill>);
+    expect(screen.getByRole("link").className).toContain("pill--buy");
+  });
+
+  it("renders brand and plain variants", () => {
+    render(
+      <>
+        <Pill href="/a/" variant="brand">A</Pill>
+        <Pill href="/b/" variant="plain">B</Pill>
+      </>,
+    );
+    expect(screen.getByRole("link", { name: "A" }).className).toContain("pill--brand");
+    expect(screen.getByRole("link", { name: "B" }).className).toContain("pill--plain");
+  });
+});
+
+describe("Footer policies", () => {
+  it("links every policy page under the base path", () => {
+    vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
+    render(<Footer />);
+    for (const [name, path] of [
+      ["Terms", "terms"],
+      ["Privacy", "privacy"],
+      ["Refunds", "refunds"],
+      ["Delivery", "delivery"],
+      ["Contact", "contact"],
+    ]) {
+      expect(screen.getByRole("link", { name }).getAttribute("href")).toBe(`/blobby/${path}/`);
+    }
   });
 });
 

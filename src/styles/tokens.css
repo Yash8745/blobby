@@ -1,38 +1,37 @@
+/* Palette from Blobby's sprite. Contrast ratios are in the design record. */
 :root {
-  --bg: #000;
-  --ink: #fff;
-  --band: #fff;
-  --band-ink: #000;
-  --muted: #e6e6e6;
-  --accent: #3b82f6;
-  --rule: #262626;
-  /* Secondary labels: each passes AA on its own band. */
-  --label-on-dark: #9ca3af;
-  --label-on-light: #6b7280;
-  --media-bg: #0d1017;
-  --play-bg: rgb(0 0 0 / 0.92);
+  --paper: #f5fbff;
+  --sky: #dcf0fb;
+  --navy: #001e2f;
+  --brand: #06a5ed;
+  --brand-deep: #1577ad;
+  --coin: #ffcc33;
+  --muted: #3d5566;
+  --muted-on-navy: #a9c4d6;
+  --media-bg: #001e2f;
 
-  --font-sans: "Schibsted Grotesk", Arial, sans-serif;
-  --font-mono: "Martian Mono", Consolas, monospace;
+  --line: 2px solid var(--navy);
+  --shadow: 4px 4px 0 var(--navy);
+  --shadow-press: 2px 2px 0 var(--navy);
 
-  --h1: clamp(48px, 7.1vw, 102px);
-  --h2: clamp(36px, 5.4vw, 55px);
-  --body: 17px;
-  --label: clamp(12px, 1.2vw, 14px);
+  --font-display: "Pixelify Sans", "Courier New", monospace;
+  --font-body: "Atkinson Hyperlegible Next", Verdana, sans-serif;
 
-  --pad-hero: clamp(40px, 6vw, 61px);
-  --pad-band: clamp(64px, 10vw, 102px);
-  --pad-footer: clamp(72px, 12vw, 123px);
-  --pad-side: 24px;
+  --h1: clamp(44px, 6.4vw, 88px);
+  --h2: clamp(32px, 4.6vw, 52px);
+  --h3: 22px;
+  --body: 18px;
+  --small: 15px;
 
-  --maxw: 1200px;
-  --radius-pill: 999px;
-  --radius-media: 22px;
-  --radius-frame: 4px;
+  --pad-hero: clamp(40px, 6vw, 72px);
+  --pad-band: clamp(56px, 9vw, 96px);
+  --pad-side: 20px;
+
+  --maxw: 1160px;
 }
 
 @media (min-width: 768px) {
   :root {
-    --pad-side: 48px;
+    --pad-side: 40px;
   }
 }

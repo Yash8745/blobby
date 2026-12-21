@@ -10,8 +10,8 @@
   flex-direction: column;
   aspect-ratio: 1;
   min-height: 320px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius-frame);
+  border: 1px solid var(--brand-deep);
+  border-radius: 0;
   overflow: hidden;
 }
 
@@ -46,7 +46,7 @@
 .toy-drop {
   pointer-events: none;
   position: absolute;
-  background: var(--ink);
+  background: var(--paper);
 }
 
 /* Two lines of "type" on each falling headline. */
@@ -56,7 +56,7 @@
   position: absolute;
   left: 4px;
   height: 2px;
-  background: var(--bg);
+  background: var(--navy);
 }
 
 .toy-drop::before {
@@ -72,11 +72,11 @@
 /* The reels' floor: a thin accent line over two offset rows of dim pixel blocks. */
 .toy-platform {
   height: 24px;
-  border-top: 2px solid var(--accent);
+  border-top: 2px solid var(--brand);
   background:
-    repeating-linear-gradient(90deg, var(--rule) 0 14px, transparent 14px 16px) 0 0 / 100% 8px
+    repeating-linear-gradient(90deg, var(--brand-deep) 0 14px, transparent 14px 16px) 0 0 / 100% 8px
       no-repeat,
-    repeating-linear-gradient(90deg, var(--rule) 0 6px, transparent 6px 8px, var(--rule) 8px 16px)
+    repeating-linear-gradient(90deg, var(--brand-deep) 0 6px, transparent 6px 8px, var(--brand-deep) 8px 16px)
       0 8px / 100% 8px no-repeat;
 }
 

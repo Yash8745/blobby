@@ -13,7 +13,7 @@ export default function ReelGrid() {
   const close = useCallback(() => setOpen(null), []);
 
   return (
-    <Band tone="light" pad="band" id="reels">
+    <Band tone="paper" pad="band" id="reels">
       <h2>Reels</h2>
       <p className="reels-note">
         Reels preview on hover, or as you scroll on a phone. Press Play for the full reel, or find

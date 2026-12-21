@@ -72,7 +72,7 @@ function open() {
 describe("ReelGrid", () => {
   it("is the #reels section with the fixed heading and note", () => {
     const { container } = render(<ReelGrid />);
-    expect(container.querySelector("section#reels")?.className).toContain("band-light");
+    expect(container.querySelector("section#reels")?.className).toContain("band-paper");
     expect(screen.getByRole("heading", { level: 2 }).textContent).toBe("Reels");
     expect(
       screen.getByText(

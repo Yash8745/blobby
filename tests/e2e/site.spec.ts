@@ -127,7 +127,7 @@ test("fonts, sprites and a poster load under the base path", async ({ page }) =>
   const faces = await page.evaluate(() =>
     [...document.fonts].filter((f) => f.status === "loaded").map((f) => f.family.replace(/"/g, "")),
   );
-  expect(faces).toEqual(expect.arrayContaining(["Schibsted Grotesk", "Martian Mono"]));
+  expect(faces).toEqual(expect.arrayContaining(["Pixelify Sans", "Atkinson Hyperlegible Next"]));
 });
 
 const scrollY = (page: Page) => page.evaluate(() => window.scrollY);

@@ -7,7 +7,7 @@ import TextLink from "./TextLink";
 export default function Hero({ toy }: { toy: ReactNode }) {
   const { instagramUrl } = getSite();
   return (
-    <Band tone="dark" pad="hero">
+    <Band tone="navy" pad="hero">
       <div className="hero">
         <div>
           <h1>
@@ -17,7 +17,7 @@ export default function Hero({ toy }: { toy: ReactNode }) {
             Short animated reels on what just happened in AI, with the receipts.
           </p>
           <div className="hero-actions">
-            <Pill href={instagramUrl} variant="light">
+            <Pill href={instagramUrl} variant="brand">
               Follow on Instagram
             </Pill>
             <TextLink href="#reels">Watch the reels</TextLink>

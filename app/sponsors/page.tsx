@@ -20,7 +20,7 @@ export const metadata: Metadata = {
 export default function Sponsors() {
   const { show, items } = getStats();
   const askPill = (
-    <Pill href={`mailto:${getSite().email}?subject=Blobby%20sponsorship`} variant="light">
+    <Pill href={`mailto:${getSite().email}?subject=Blobby%20sponsorship`} variant="brand">
       Ask about a slot
     </Pill>
   );
@@ -28,7 +28,7 @@ export default function Sponsors() {
     <>
       <Header />
       <main>
-        <Band tone="dark" pad="hero">
+        <Band tone="navy" pad="hero">
           <div className="sponsor-hero">
             <h1>
               Put your product in front of people who follow <span className="accent">AI.</span>
@@ -39,7 +39,7 @@ export default function Sponsors() {
             {askPill}
           </div>
         </Band>
-        <Band tone="light" pad="band">
+        <Band tone="paper" pad="band">
           <h2>Numbers</h2>
           {show ? (
             <div className="stats">
@@ -53,7 +53,7 @@ export default function Sponsors() {
             </p>
           )}
         </Band>
-        <Band tone="dark" pad="band">
+        <Band tone="navy" pad="band">
           <h2>Formats</h2>
           <div className="formats">
             {getFormats().map((format) => (
@@ -61,7 +61,7 @@ export default function Sponsors() {
             ))}
           </div>
         </Band>
-        <Band tone="light" pad="band">
+        <Band tone="paper" pad="band">
           <h2>How it works</h2>
           <Steps />
           <h2 className="rules-title">Rules</h2>
@@ -70,7 +70,7 @@ export default function Sponsors() {
             <p>Sponsored reels carry Instagram&apos;s paid partnership label.</p>
           </div>
         </Band>
-        <Band tone="dark" pad="band">
+        <Band tone="navy" pad="band">
           <h2>FAQ</h2>
           <Faq />
           {askPill}
