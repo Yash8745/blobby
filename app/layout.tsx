@@ -10,6 +10,7 @@ import "@/src/styles/sponsors.css";
 import "@/src/styles/resources.css";
 import "@/src/styles/shop.css";
 import "@/src/styles/depth.css";
+import "@/src/styles/folder.css";
 import "@/src/styles/motion.css";
 import ScrollCues from "@/src/components/ScrollCues";
 

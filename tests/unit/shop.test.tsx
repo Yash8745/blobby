@@ -124,6 +124,23 @@ describe("ProductCard", () => {
     expect(screen.getByText("Free, or from ₹799")).toBeTruthy();
   });
 
+  it("holds up to three tier sheets that fan out on hover, hidden from screen readers", () => {
+    const { container } = render(
+      <ProductCard
+        product={product([
+          tier({ name: "Free", includes: ["The core script"] }),
+          tier({ name: "Pro", includes: ["Everything in Free", "Extra templates"] }),
+          tier({ name: "Ultra", includes: ["A CLI"] }),
+          tier({ name: "Max", includes: ["A local app"] }),
+        ])}
+      />,
+    );
+    const sheets = [...container.querySelectorAll(".folder-sheet")];
+    expect(sheets.map((s) => s.textContent)).toEqual(["FreeThe core script", "ProExtra templates", "UltraA CLI"]);
+    expect(container.querySelector(".folder-sheets")?.getAttribute("aria-hidden")).toBe("true");
+    expect(container.querySelector(".folder-face .cart-label")).not.toBeNull();
+  });
+
   it("says free when only the free tier is out", () => {
     render(<ProductCard product={product([tier({ name: "Free", status: "free", freeUrl: "/free/x.zip" }), tier({})])} />);
     expect(screen.getByText("Free now, paid tiers in the works")).toBeTruthy();

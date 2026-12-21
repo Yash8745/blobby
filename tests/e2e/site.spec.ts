@@ -316,3 +316,24 @@ test("home shows one reel that opens on Instagram, beside a way to the rest", as
     "https://www.instagram.com/blobby.ai/",
   );
 });
+
+test("hovering a shop card fans its sheets up out of the top, like opening a folder", async ({ page }) => {
+  await page.goto("shop/");
+  const card = page.locator(".cart").first();
+  const sheet = card.locator(".folder-sheet--2");
+  const before = (await sheet.boundingBox())!.y;
+  await card.hover();
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(before - 40);
+  await page.mouse.move(0, 0);
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeGreaterThan(before - 5);
+});
+
+test("hovering a reel card shows its resources on the sheets", async ({ page }) => {
+  await page.goto("r/");
+  const card = page.locator(".reel-res-card").first();
+  await card.hover();
+  const sheet = card.locator(".folder-sheet--2");
+  await expect(sheet).toBeVisible();
+  const face = (await card.locator(".folder-face").boundingBox())!;
+  await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(face.y - 20);
+});

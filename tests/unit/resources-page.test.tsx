@@ -77,4 +77,13 @@ describe("ReelResourceCard", () => {
       "/blobby/reels/banned-comments/cover.jpg",
     );
   });
+
+  it("opens like a folder: its first three resources sit behind the cover", () => {
+    const reel = getResource("banned-comments")!;
+    const { container } = render(<ReelResourceCard reel={reel} />);
+    const titles = [...container.querySelectorAll(".folder-sheet-title")].map((t) => t.textContent);
+    expect(titles).toEqual(reel.resources.slice(0, 3).map((r) => r.title));
+    expect(container.querySelector(".folder-face img")).not.toBeNull();
+    expect(container.querySelector(".folder-sheets")?.getAttribute("aria-hidden")).toBe("true");
+  });
 });
