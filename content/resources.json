@@ -1,5 +1,46 @@
 [
   {
+    "slug": "road-to-10k",
+    "title": "An AI tries to reach 10,000 followers in 30 days",
+    "postedOn": "2026-12-23",
+    "poster": "/reels/road-to-10k/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Everything shared so far", "url": "https://yash8745.github.io/blobby/r/", "source": "Blobby", "why": "One page per reel, with every link and prompt from it." },
+      { "kind": "tool", "title": "Reel kit, with a free pack", "url": "https://yash8745.github.io/blobby/shop/reel-kit/", "source": "Blobby", "why": "Make short reels from code yourself. Start with the free pack." }
+    ]
+  },
+  {
+    "slug": "creators-disagree",
+    "title": "Three creators can't agree on Claude Opus 5.6",
+    "postedOn": "2026-12-23",
+    "poster": "/reels/creators-disagree/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Claude Opus 5.6 is the most confusing AI", "url": "https://www.youtube.com/watch?v=8uLH3ik23T0", "source": "Matthew Berman", "why": "Very capable, but it makes things up and keeps asking permission." },
+      { "kind": "talk", "title": "I've had Claude Opus 5.6 for a while now", "url": "https://www.youtube.com/watch?v=5vi4xNwRLQo", "source": "Matt Shumer", "why": "The one-shot video edit, the email that went wrong, and why he still builds with GPT." },
+      { "kind": "talk", "title": "Opus 5.6 and Astra 6.3, 12 tests", "url": "https://www.youtube.com/watch?v=kvgxO-RFg7M", "source": "Rob Shocks", "why": "Both results side by side, with scores and costs. One run per test." }
+    ]
+  },
+  {
+    "slug": "paper-01-hide-seek",
+    "title": "Paper 1 of 30: AIs that broke hide and seek",
+    "postedOn": "2026-12-23",
+    "poster": "/reels/paper-01-hide-seek/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Emergent Tool Use From Multi-Agent Autocurricula", "url": "https://arxiv.org/abs/1909.07528", "source": "OpenAI, arXiv", "why": "The paper from the reel. Start with Figure 1: all six strategies in one picture." },
+      { "kind": "doc", "title": "The plain-English post, with clips", "url": "https://openai.com/index/emergent-tool-use/", "source": "OpenAI", "why": "Shows how many rounds each new trick took to appear." },
+      { "kind": "talk", "title": "Multi-Agent Hide and Seek", "url": "https://www.youtube.com/watch?v=kopoLzvh5jY", "source": "OpenAI", "why": "The full three-minute video, box surfing included." }
+    ]
+  },
+  {
+    "slug": "ai-wedding",
+    "title": "The AI agents that planned a wedding",
+    "postedOn": "2026-12-23",
+    "poster": "/reels/ai-wedding/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "OpenAI's incident report", "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/", "source": "OpenAI", "why": "The first-hand account. It is preliminary, and OpenAI says a fuller one will follow." }
+    ]
+  },
+  {
     "slug": "claude-puzzle",
     "title": "Old Claude vs new Claude on one jigsaw puzzle",
     "postedOn": "2026-12-22",

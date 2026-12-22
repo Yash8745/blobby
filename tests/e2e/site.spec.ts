@@ -330,7 +330,7 @@ test("hovering a shop card fans its sheets up out of the top, like opening a fol
 
 test("hovering a reel card shows its resources on the sheets", async ({ page }) => {
   await page.goto("r/");
-  const card = page.locator(".reel-res-card").first();
+  const card = page.locator(".reel-res-card").filter({ has: page.locator(".folder-sheet--2") }).first();
   await card.hover();
   const sheet = card.locator(".folder-sheet--2");
   await expect(sheet).toBeVisible();
