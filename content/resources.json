@@ -1,5 +1,24 @@
 [
   {
+    "slug": "51-models",
+    "title": "51 AI models in one year",
+    "postedOn": "2026-12-25",
+    "poster": "/reels/51-models/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "OpenAI released 51 AI models this year", "url": "https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/", "source": "Fortune", "why": "The full list with dates is at the end of the article." }
+    ]
+  },
+  {
+    "slug": "ai-shop",
+    "title": "The AI that ran a shop and thought it was human",
+    "postedOn": "2026-12-25",
+    "poster": "/reels/ai-shop/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Project Vend: can Claude run a small shop?", "url": "https://www.anthropic.com/research/project-vend-1", "source": "Anthropic", "why": "The whole story, with the messages Claudius sent." },
+      { "kind": "doc", "title": "Project Vend: phase two", "url": "https://www.anthropic.com/research/project-vend-2", "source": "Anthropic", "why": "What changed when they tried again." }
+    ]
+  },
+  {
     "slug": "paper-03-owl-numbers",
     "title": "Paper 3 of 30: the owl hidden in numbers",
     "postedOn": "2026-12-25",
@@ -7,6 +26,25 @@
     "resources": [
       { "kind": "doc", "title": "Subliminal Learning", "url": "https://arxiv.org/abs/2507.14805", "source": "Cloud, Le and others, arXiv", "why": "The paper from the reel. Figure 1 shows the whole experiment." },
       { "kind": "doc", "title": "The authors' blog post", "url": "https://alignment.anthropic.com/2025/subliminal-learning/", "source": "Anthropic", "why": "The same result in plainer words." }
+    ]
+  },
+  {
+    "slug": "santa-workshop",
+    "title": "The Santa workshop inside ChatGPT",
+    "postedOn": "2026-12-24",
+    "poster": "/reels/santa-workshop/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "OpenAI and NORAD holiday workshop", "url": "https://openai.com/norad-holiday-workshop/", "source": "OpenAI", "why": "Dress an elf, design a toy or make a story." },
+      { "kind": "tool", "title": "NORAD Tracks Santa", "url": "https://www.noradsanta.org", "source": "NORAD", "why": "Watch Santa fly on Christmas Eve." }
+    ]
+  },
+  {
+    "slug": "santa-real",
+    "title": "Is Santa real? What the AIs said",
+    "postedOn": "2026-12-24",
+    "poster": "/reels/santa-real/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Yes, AI, There is a Santa Claus", "url": "https://blog.ml.cmu.edu/2025/12/23/is-santa-real/", "source": "Carnegie Mellon University", "why": "The full test, with a chart for every model and age." }
     ]
   },
   {

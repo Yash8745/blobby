@@ -66,7 +66,8 @@ describe("ReelResourceIndex", () => {
       .map((a) => a.getAttribute("href"))
       .filter((h) => h?.startsWith("/blobby/r/"));
     expect(hrefs).toEqual([
-      "/blobby/r/paper-03-owl-numbers/", "/blobby/r/paper-02-robot-fire/",
+      "/blobby/r/51-models/", "/blobby/r/ai-shop/", "/blobby/r/paper-03-owl-numbers/",
+      "/blobby/r/santa-workshop/", "/blobby/r/santa-real/", "/blobby/r/paper-02-robot-fire/",
       "/blobby/r/road-to-10k/", "/blobby/r/creators-disagree/", "/blobby/r/paper-01-hide-seek/", "/blobby/r/ai-wedding/",
       "/blobby/r/claude-puzzle/", "/blobby/r/not-filmed/", "/blobby/r/claude-block/", "/blobby/r/claude-3d-builds/",
       "/blobby/r/prove-it/", "/blobby/r/banned-comments/", "/blobby/r/map-file/"]);
