@@ -64,9 +64,9 @@ describe("Home", () => {
     const hrefs = screen.getAllByRole("link").map((a) => a.getAttribute("href"));
     expect(hrefs).toEqual(
       expect.arrayContaining([
-        "/blobby/r/prove-it/",
-        "/blobby/r/banned-comments/",
-        "/blobby/r/map-file/",
+        "/blobby/r/claude-puzzle/",
+        "/blobby/r/not-filmed/",
+        "/blobby/r/claude-block/",
         "/blobby/shop/reel-kit/",
         "/blobby/shop/linkedin-pack/",
       ]),

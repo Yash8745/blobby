@@ -65,7 +65,9 @@ describe("ReelResourceIndex", () => {
       .getAllByRole("link")
       .map((a) => a.getAttribute("href"))
       .filter((h) => h?.startsWith("/blobby/r/"));
-    expect(hrefs).toEqual(["/blobby/r/prove-it/", "/blobby/r/banned-comments/", "/blobby/r/map-file/"]);
+    expect(hrefs).toEqual([
+      "/blobby/r/claude-puzzle/", "/blobby/r/not-filmed/", "/blobby/r/claude-block/", "/blobby/r/claude-3d-builds/",
+      "/blobby/r/prove-it/", "/blobby/r/banned-comments/", "/blobby/r/map-file/"]);
   });
 });
 
