@@ -86,11 +86,20 @@ describe("Price", () => {
     expect(container.textContent).toBe("₹799about $9");
   });
 
-  it("states a launch price with its real end date and the price after", () => {
+  it("states the winter sale with its real end date and the price after", () => {
     const { container } = render(
       <Price tier={tier({ priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2027-01-15" })} />,
     );
-    expect(container.textContent).toContain("₹799 until 15 Jan 2027, then ₹1,299");
+    expect(container.textContent).toBe("₹799Winter sale until 15 Jan 2027, then ₹1,299");
+  });
+});
+
+describe("ProductCard availability", () => {
+  it("says Free when every tier is free, without promising paid ones", () => {
+    const { container } = render(
+      <ProductCard product={product([tier({ name: "Free", status: "free", freeUrl: "/free/x.zip" })])} />,
+    );
+    expect(container.querySelector(".cart-status")?.textContent).toBe("Free");
   });
 });
 

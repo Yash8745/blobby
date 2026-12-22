@@ -109,8 +109,8 @@
 }
 
 .tier {
-  display: grid;
-  grid-template-rows: auto auto 1fr auto auto;
+  display: flex;
+  flex-direction: column;
   gap: 14px;
   padding: 22px;
   border: var(--line);
@@ -178,4 +178,19 @@
   .cart-label-name {
     font-size: 26px;
   }
+}
+
+/* The sale line: the coin colour marks money. */
+.price-launch {
+  justify-self: start;
+  margin-top: 6px;
+  padding: 2px 8px;
+  background: var(--coin);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+/* Cards in a row share a height; the button takes up the slack, not the list. */
+.tier-action {
+  margin-top: auto;
 }

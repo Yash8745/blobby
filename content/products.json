@@ -4,23 +4,23 @@
     "name": "Reel kit",
     "summary": "Make short animated reels in code: captions, timing and checks, rendered with FFmpeg.",
     "tiers": [
-      { "name": "Free", "status": "soon", "includes": ["The core script and page template", "A setup guide"] },
-      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "Extra templates and caption styles", "Style, pace and safe-area checks"] },
+      { "name": "Free", "status": "free", "freeUrl": "/free/reel-kit-free.zip", "includes": ["The core script and page template", "A setup guide"] },
+      { "name": "Pro", "status": "soon", "priceInr": 599, "priceUsdHint": 7, "regularPriceInr": 1299, "launchEndsOn": "2027-01-15", "includes": ["Everything in Free", "Three templates and three caption styles", "Style, pace and safe-area checks"] },
       { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A command-line tool to start, render and check a reel"] },
       { "name": "Max", "status": "soon", "includes": ["Everything in Ultra", "A local app to build reels without code"] }
     ],
-    "notices": ["Parts are built on Animatic by Udit Rawat (MIT licence); his notice ships with the files."]
+    "notices": ["You need Node.js, FFmpeg, and Chrome or Edge. All are free."]
   },
   {
     "slug": "video-skill-pack",
     "name": "Video skill pack for Claude Code",
     "summary": "Claude Code skills that turn a topic into a short video, from script to cut.",
     "tiers": [
-      { "name": "Free", "status": "soon", "includes": ["Basic prompts for scripting a short video"] },
-      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "A make-video skill with the full workflow", "One Python script that cuts the video with FFmpeg"] },
+      { "name": "Free", "status": "free", "freeUrl": "/free/video-skill-pack-free.zip", "includes": ["Four prompts, from topic to checked script"] },
+      { "name": "Pro", "status": "soon", "priceInr": 599, "priceUsdHint": 7, "regularPriceInr": 1299, "launchEndsOn": "2027-01-15", "includes": ["Everything in Free", "A make-video skill with the full workflow", "One Python script that cuts the video with FFmpeg"] },
       { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A character add-on: on first run it asks about your character and uses the reference sheet you give it"] }
     ],
-    "notices": []
+    "notices": ["Pro needs Claude Code, Python and FFmpeg. You bring the clips, pictures and voice; the pack does not generate them."]
   },
   {
     "slug": "job-search-pack",
@@ -37,7 +37,7 @@
     "name": "LinkedIn pack",
     "summary": "Voice and outreach rules for writing LinkedIn posts and messages with an AI agent.",
     "tiers": [
-      { "name": "Free", "status": "soon", "includes": ["Voice and outreach rules", "A link to the LinkedIn agent skills they work with"] }
+      { "name": "Free", "status": "free", "freeUrl": "/free/linkedin-pack-free.zip", "includes": ["Voice and outreach rules", "A link to the LinkedIn agent skills they work with"] }
     ],
     "notices": ["Works with the LinkedIn agent skills by Jake Schincariol (MIT), linked, not included."]
   }

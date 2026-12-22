@@ -282,7 +282,7 @@ test("Notify me opens in place without moving the page", async ({ page }) => {
   await page.evaluate(() => window.scrollTo(0, 200));
   const before = await page.evaluate(() => window.scrollY);
   await page.locator("details.notify summary").first().click();
-  await expect(page.getByLabel("Email me when Free opens")).toBeVisible();
+  await expect(page.getByLabel("Email me when Pro opens")).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
   expect(page.url()).not.toContain("#");
 });
@@ -364,4 +364,12 @@ test.describe("folder cards on a touch screen", () => {
     await card.tap();
     await page.waitForURL(/\/shop\/reel-kit\/$/);
   });
+});
+
+test("Get free downloads a zip", async ({ page }) => {
+  await page.goto("shop/reel-kit/");
+  const download = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Get free" }).click();
+  expect((await download).suggestedFilename()).toBe("reel-kit-free.zip");
+  expect(await (await download).failure()).toBeNull();
 });

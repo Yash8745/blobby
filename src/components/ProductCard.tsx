@@ -9,6 +9,7 @@ function availability(product: Product): string {
     .filter((t) => t.status === "live" && t.priceInr !== undefined)
     .map((t) => t.priceInr as number);
   if (live.length) return `${free ? "Free, or from" : "From"} ${inr(Math.min(...live))}`;
+  if (product.tiers.every((t) => t.status === "free")) return "Free";
   if (free) return "Free now, paid tiers in the works";
   return "In the works";
 }

@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import resourcesFile from "../../content/resources.json";
 import productsFile from "../../content/products.json";
@@ -58,6 +59,12 @@ describe("shipped catalog", () => {
     const [r] = getResources([{ ...(resourcesFile as ReelResources[])[0], instagramUrl: undefined }]);
     expect(r.instagramUrl).toBe("https://www.instagram.com/blobby.ai/");
     expect(r.hasOwnLink).toBe(false);
+  });
+
+  it("ships a file for every free tier it links to", () => {
+    const urls = getProducts().flatMap((p) => p.tiers.map((t) => t.freeUrl).filter((u) => u !== undefined));
+    expect(urls.length).toBeGreaterThan(0);
+    for (const url of urls) expect(existsSync(`public${url}`), url).toBe(true);
   });
 
   it("finds products by slug", () => {
