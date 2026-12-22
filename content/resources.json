@@ -101,7 +101,7 @@
   {
     "slug": "claude-puzzle",
     "title": "Old Claude vs new Claude on one jigsaw puzzle",
-    "postedOn": "2026-12-22",
+    "postedOn": "2026-12-23",
     "poster": "/reels/claude-puzzle/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Getting the most out of Opus 5.6", "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/", "source": "Anthropic", "why": "The guide from the reel: how to brief the new model and check its work." },
@@ -113,6 +113,7 @@
     "slug": "not-filmed",
     "title": "Videos Claude made by writing code",
     "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhQgXdSRSTo/",
     "poster": "/reels/not-filmed/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Starter prompt", "url": "https://claude.ai/new", "source": "Paste it into Claude", "why": "Copy this: \"Write one HTML file that animates honey dripping from a spoon in slow motion. Simulate the fluid yourself, light it like a food commercial, and loop it every 8 seconds. Don't use any image or video files. Look at the result and fix what looks fake before you show me.\"" },
@@ -124,6 +125,7 @@
     "slug": "claude-block",
     "title": "The AI work Claude Opus 5.6 won't do",
     "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhQIyzpIU45/",
     "poster": "/reels/claude-block/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Expanding our safeguards on AI research", "url": "https://www.anthropic.com/news/expanding-safeguards-ai-research", "source": "Anthropic", "why": "Anthropic's side: what is blocked, what isn't, and why." },
@@ -135,6 +137,7 @@
     "slug": "claude-3d-builds",
     "title": "Describe it, then 3D print it",
     "postedOn": "2026-12-22",
+    "instagramUrl": "https://www.instagram.com/reel/DhQB_MaI5co/",
     "poster": "/reels/claude-3d-builds/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Claude 3D Builds, with two prompts to copy", "url": "https://claude.com/resources/articles/claude-3d-builds", "source": "Anthropic", "why": "The two prompts from the reel are under Getting started: a bookshelf and a walking unicorn." },
