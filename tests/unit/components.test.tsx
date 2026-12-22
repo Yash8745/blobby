@@ -23,13 +23,14 @@ describe("Hero", () => {
     expect(h1.querySelector(".accent")).toBeNull();
   });
 
-  it("sends people to their reel first and the shop second", () => {
+  it("sends people to the free resources first, in red, and to their reel second", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Hero toy={null} />);
     const find = screen.getByRole("link", { name: "Find your reel" });
     expect(find.getAttribute("href")).toBe("/blobby/r/");
-    expect(find.className).toContain("pill--brand");
-    expect(screen.getByRole("link", { name: "Visit the shop" }).getAttribute("href")).toBe("/blobby/shop/");
+    const free = screen.getByRole("link", { name: "Get free resources" });
+    expect(free.getAttribute("href")).toBe("/blobby/resource/free/");
+    expect(free.className).toContain("pill--free");
   });
 
   it("renders the toy", () => {
@@ -55,12 +56,12 @@ describe("Header", () => {
 });
 
 describe("Header nav", () => {
-  it("links Reels, Shop and Sponsors under the base path", () => {
+  it("links the free resources and Sponsors under the base path", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Header />);
     const nav = screen.getByRole("navigation");
     const hrefs = [...nav.querySelectorAll("a")].map((a) => a.getAttribute("href"));
-    expect(hrefs).toEqual(["/blobby/r/", "/blobby/shop/", "/blobby/sponsors/", site.instagramUrl]);
+    expect(hrefs).toEqual(["/blobby/resource/free/", "/blobby/sponsors/", site.instagramUrl]);
   });
 });
 
@@ -89,7 +90,7 @@ describe("Footer policies", () => {
     for (const [name, path] of [
       ["Terms", "terms"],
       ["Privacy", "privacy"],
-      ["Refunds", "refunds"],
+      ["No refunds", "refunds"],
       ["Delivery", "delivery"],
       ["Contact", "contact"],
     ]) {

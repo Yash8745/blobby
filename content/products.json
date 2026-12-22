@@ -2,43 +2,222 @@
   {
     "slug": "reel-kit",
     "name": "Reel kit",
-    "summary": "Make short animated reels in code: captions, timing and checks, rendered with FFmpeg.",
+    "headline": "Make reels without a video editor",
+    "summary": "Type your words into a page, set the times, run one command. Out comes a video ready for Instagram.",
+    "cover": "/packs/reel-kit.jpg",
+    "coverAlt": "Three reels made with the kit, with Blobby in front",
     "tiers": [
-      { "name": "Free", "status": "free", "freeUrl": "/free/reel-kit-free.zip", "includes": ["The core script and page template", "A setup guide"] },
-      { "name": "Pro", "status": "live", "buyUrl": "https://blobby-delivery.blobby-delivery.workers.dev/buy?item=reel-kit:pro", "priceInr": 599, "priceUsdHint": 7, "regularPriceInr": 1299, "launchEndsOn": "2027-01-15", "includes": ["Everything in Free", "Three templates and three caption styles", "Style, pace and safe-area checks"] },
-      { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A command-line tool to start, render and check a reel"] },
-      { "name": "Max", "status": "soon", "includes": ["Everything in Ultra", "A local app to build reels without code"] }
+      {
+        "name": "Free",
+        "status": "free",
+        "freeUrl": "/free/reel-kit-free.zip",
+        "includes": [
+          "A finished example reel you can render right away",
+          "Captions that light up word by word",
+          "Scenes that rise, pop or slide in",
+          "Numbers that count up and lists that arrive line by line",
+          "Text placed clear of Instagram's own buttons",
+          "Room for your voiceover",
+          "A setup guide in plain steps"
+        ]
+      },
+      {
+        "name": "Full package",
+        "status": "live",
+        "buyUrl": "https://blobby-delivery.blobby-delivery.workers.dev/buy?item=reel-kit:pro",
+        "priceInr": 599,
+        "priceUsdHint": 7,
+        "regularPriceInr": 1299,
+        "launchEndsOn": "2027-01-15",
+        "includes": [
+          "Three ready-made reels: a big number, a list, and a before-and-after",
+          "Three more caption styles: boxed, one word at a time, and quiet",
+          "A checker that finds blank covers, tiny text, slow stretches and words hidden behind Instagram's buttons"
+        ]
+      }
     ],
-    "notices": ["You need Node.js, FFmpeg, and Chrome or Edge. All are free."]
+    "pitch": "Skip the blank page. Start from a finished reel, swap in your words, and catch the mistakes before you post.",
+    "samples": [
+      {
+        "video": "/packs/number.mp4",
+        "poster": "/packs/number.jpg",
+        "alt": "Reel made from the big number template"
+      },
+      {
+        "video": "/packs/list.mp4",
+        "poster": "/packs/list.jpg",
+        "alt": "Reel made from the list template"
+      },
+      {
+        "video": "/packs/compare.mp4",
+        "poster": "/packs/compare.jpg",
+        "alt": "Reel made from the before-and-after template"
+      }
+    ],
+    "compare": [
+      [
+        "Turn a page into a 1080 x 1920 video",
+        true,
+        true
+      ],
+      [
+        "Count-ups, lists and scene effects",
+        true,
+        true
+      ],
+      [
+        "Add your voiceover",
+        true,
+        true
+      ],
+      [
+        "Reels to start from",
+        "1 example",
+        "1 example and 3 templates"
+      ],
+      [
+        "Caption styles",
+        "1",
+        "4"
+      ],
+      [
+        "Check a reel for mistakes before you post",
+        false,
+        true
+      ],
+      [
+        "Use it for paid client work",
+        true,
+        true
+      ]
+    ],
+    "notices": [
+      "You need Node.js, FFmpeg, and Chrome or Edge. All are free."
+    ]
   },
   {
     "slug": "video-skill-pack",
-    "name": "Video skill pack for Claude Code",
-    "summary": "Claude Code skills that turn a topic into a short video, from script to cut.",
+    "name": "Video skill pack",
+    "headline": "Go from a topic to a script you can record",
+    "summary": "Four prompts that find the angle, write the first line, time the script and cut what isn't true. Use them in Claude or any other assistant.",
+    "cover": "/packs/video-skill-pack.jpg",
+    "coverAlt": "Two of the prompts and a timed script, with Blobby in front",
     "tiers": [
-      { "name": "Free", "status": "free", "freeUrl": "/free/video-skill-pack-free.zip", "includes": ["Four prompts, from topic to checked script"] },
-      { "name": "Pro", "status": "live", "buyUrl": "https://blobby-delivery.blobby-delivery.workers.dev/buy?item=video-skill-pack:pro", "priceInr": 599, "priceUsdHint": 7, "regularPriceInr": 1299, "launchEndsOn": "2027-01-15", "includes": ["Everything in Free", "A make-video skill with the full workflow", "One Python script that cuts the video with FFmpeg"] },
-      { "name": "Ultra", "status": "soon", "priceInr": 1699, "priceUsdHint": 19, "includes": ["Everything in Pro", "A character add-on: on first run it asks about your character and uses the reference sheet you give it"] }
+      {
+        "name": "Free",
+        "status": "free",
+        "freeUrl": "/free/video-skill-pack-free.zip",
+        "includes": [
+          "Angle: five ideas from your topic, each backed by a quote from your source",
+          "First line: eight openings, with the best one picked",
+          "Script: what you say, what's on screen and when, second by second",
+          "Check: finds weak spots and claims with no source",
+          "Works in Claude, ChatGPT or any other assistant"
+        ]
+      },
+      {
+        "name": "Full package",
+        "status": "live",
+        "buyUrl": "https://blobby-delivery.blobby-delivery.workers.dev/buy?item=video-skill-pack:pro",
+        "priceInr": 599,
+        "priceUsdHint": 7,
+        "regularPriceInr": 1299,
+        "launchEndsOn": "2027-01-15",
+        "includes": [
+          "A Claude Code skill that runs every step for you",
+          "It writes the script and waits for your OK",
+          "It lists the clips and pictures you need",
+          "It cuts the video with your text, captions and voiceover",
+          "It checks a frame from every scene before you see it"
+        ]
+      }
     ],
-    "notices": ["Pro needs Claude Code, Python and FFmpeg. You bring the clips, pictures and voice; the pack does not generate them."]
-  },
-  {
-    "slug": "job-search-pack",
-    "name": "Job-search pack",
-    "summary": "Tailor a resume to each job from one master file, and check every fact before you send it.",
-    "tiers": [
-      { "name": "Free", "status": "soon", "includes": ["Prompts for tailoring a resume from a master file"] },
-      { "name": "Pro", "status": "soon", "priceInr": 799, "priceUsdHint": 9, "includes": ["Everything in Free", "A checker that compares a tailored resume with your master and flags invented facts", "The step-by-step fact-check workflow"] }
+    "pitch": "The prompts stop at a script. The full package carries on: say “Make a 30-second video about black holes” in Claude Code and it takes you to the finished video.",
+    "samples": [
+      {
+        "video": "/packs/topic.mp4",
+        "poster": "/packs/topic.jpg",
+        "alt": "Video cut by the skill pack from a short text file"
+      }
     ],
-    "notices": ["Links to Career Ops by Santiago Fernández de Valderrama (MIT); its code is not included."]
+    "compare": [
+      [
+        "Find the angle and the first line",
+        true,
+        true
+      ],
+      [
+        "Write a timed script",
+        true,
+        true
+      ],
+      [
+        "Check every claim against your source",
+        true,
+        true
+      ],
+      [
+        "Run all the steps for you in Claude Code",
+        false,
+        true
+      ],
+      [
+        "Cut the finished video, with text and captions",
+        false,
+        true
+      ],
+      [
+        "Add your voiceover",
+        false,
+        true
+      ]
+    ],
+    "notices": [
+      "The full package needs Claude Code, Python and FFmpeg. You bring the clips, pictures and voice. The pack does not generate them."
+    ]
   },
   {
     "slug": "linkedin-pack",
     "name": "LinkedIn pack",
-    "summary": "Voice and outreach rules for writing LinkedIn posts and messages with an AI agent.",
+    "headline": "LinkedIn posts that sound like you",
+    "summary": "Fill in one page about how you write. Your AI agent uses it for every post and message, so they stop sounding like a robot.",
+    "cover": "/packs/linkedin-pack.jpg",
+    "coverAlt": "The my-voice page beside a finished post, with Blobby in front",
     "tiers": [
-      { "name": "Free", "status": "free", "freeUrl": "/free/linkedin-pack-free.zip", "includes": ["Voice and outreach rules", "A link to the LinkedIn agent skills they work with"] }
+      {
+        "name": "Free",
+        "status": "free",
+        "freeUrl": "/free/linkedin-pack-free.zip",
+        "includes": [
+          "My voice: a one-page form for your words, your facts and what's off limits",
+          "Post rules your agent follows for every draft",
+          "Outreach rules for first messages and follow-ups",
+          "Works in Claude, ChatGPT or any agent that reads a file"
+        ]
+      }
     ],
-    "notices": ["Works with the LinkedIn agent skills by Jake Schincariol (MIT), linked, not included."]
+    "notices": [
+      "Works with the LinkedIn agent skills by Jake Schincariol (MIT), linked, not included."
+    ]
+  },
+  {
+    "slug": "job-search-pack",
+    "name": "Job-search pack",
+    "headline": "One resume, fitted to every job",
+    "summary": "Tailor your resume to each job from one master file, and check every fact before you send it.",
+    "cover": "/packs/job-search-pack.jpg",
+    "coverAlt": "A master resume beside a version fitted to one job, with Blobby looking on",
+    "tiers": [
+      {
+        "name": "Free",
+        "status": "soon",
+        "includes": [
+          "Prompts for tailoring a resume from a master file"
+        ]
+      }
+    ],
+    "notices": [
+      "Links to Career Ops by Santiago Fernández de Valderrama (MIT); its code is not included."
+    ]
   }
 ]

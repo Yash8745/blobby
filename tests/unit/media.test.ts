@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { getReels } from "../../src/lib/content";
+import { getProducts } from "../../src/lib/catalog";
 
 const file = (path: string) => readFileSync(new URL(`../../public${path}`, import.meta.url));
 
@@ -17,17 +17,22 @@ function boxes(data: Buffer): string[] {
   return names;
 }
 
-describe.each(getReels())("media for $slug", (reel) => {
-  it.each([["preview", reel.preview, 1_500_000]])("%s is within its size limit and starts fast", (_, path, limit) => {
-    const data = file(path);
-    expect(data.length).toBeGreaterThan(0);
-    expect(data.length).toBeLessThanOrEqual(limit);
+const samples = getProducts().flatMap((product) => product.samples ?? []);
+
+describe.each(samples)("sample $video", (sample) => {
+  it("is small and starts fast", () => {
+    const data = file(sample.video);
+    expect(data.length).toBeLessThanOrEqual(500_000);
     const order = boxes(data);
     expect(order).toContain("moov");
     expect(order.indexOf("moov")).toBeLessThan(order.indexOf("mdat"));
   });
 
   it("has a JPEG poster", () => {
-    expect([...file(reel.poster).subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
+    expect([...file(sample.poster).subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
   });
+});
+
+it.each(getProducts())("$slug has a JPEG picture", (product) => {
+  expect([...file(product.cover).subarray(0, 3)]).toEqual([0xff, 0xd8, 0xff]);
 });

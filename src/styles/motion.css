@@ -36,7 +36,8 @@
   .hero h1,
   .hero-sub,
   .hero-actions,
-  .product-head,
+  .pack-hero-text,
+  .pack-hero-img,
   .reel-res-main > h1 {
     animation: rise 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) both;
   }
@@ -78,10 +79,10 @@
   @supports (animation-timeline: view()) {
     .section-head,
     .cart-grid > li,
-    .tiers > .tier,
+    .full-head,
+    .full-text,
     .reel-res-grid > li,
     .resource-list > li,
-    .latest-reel > *,
     .reel-res-buy,
     .newsletter {
       animation: reveal linear both;

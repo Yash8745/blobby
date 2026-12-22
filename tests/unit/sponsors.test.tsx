@@ -14,7 +14,6 @@ vi.mock("../../src/lib/content", async (importOriginal) => {
 const real = await vi.importActual<typeof import("../../src/lib/content")>(
   "../../src/lib/content",
 );
-const fallback = "Numbers are published from 1,000 followers. Ask for the latest.";
 const items = ["Followers", "Views", "Reels", "Countries"].map((label) => ({
   label,
   value: `value of ${label}`,
@@ -40,10 +39,10 @@ describe("Sponsors", () => {
     expect(h1.querySelector(".accent")).toBeNull();
   });
 
-  it("shows only the fallback line at 3 followers", () => {
+  it("shows no numbers at 3 followers", () => {
     vi.mocked(getStats).mockReturnValue(statsAt(3));
     const { container } = render(<Sponsors />);
-    expect(screen.getByText(fallback)).toBeTruthy();
+    expect(screen.queryByRole("heading", { name: "Our numbers" })).toBeNull();
     expect(container.querySelectorAll(".stat")).toHaveLength(0);
     expect(container.textContent).not.toContain("value of");
     expect(container.textContent).not.toContain("as of");
@@ -59,7 +58,7 @@ describe("Sponsors", () => {
       expect(stat.textContent).toContain(items[i].value);
       expect(stat.textContent).toContain("as of 17 Dec 2026");
     }
-    expect(screen.queryByText(fallback)).toBeNull();
+    expect(screen.getByRole("heading", { name: "Our numbers" })).toBeTruthy();
   });
 
   it("asks about a slot by email, at the top and the bottom", () => {
@@ -82,29 +81,27 @@ describe("Sponsors", () => {
       "Mention",
       "Newsletter slot",
     ]);
-    expect(cards[2].textContent).toContain("coming soon");
+    expect(cards[2].textContent).toContain("Coming soon");
   });
 
   it("lists the four steps, the rules and the questions", () => {
     const { container } = render(<Sponsors />);
-    expect([...container.querySelectorAll(".steps li")].map((li) => li.textContent)).toEqual([
+    expect([...container.querySelectorAll(".steps h3")].map((li) => li.textContent)).toEqual([
       "Send a brief",
       "Approve the script",
       "The reel goes live",
-      "Results at 72 hours",
+      "Get the results",
     ]);
-    expect(screen.getByText("We only sponsor products we have tried.")).toBeTruthy();
-    expect(
-      screen.getByText("Sponsored reels carry Instagram's paid partnership label."),
-    ).toBeTruthy();
-    expect(screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent)).toEqual(
-      expect.arrayContaining([
-        "How long is a reel?",
-        "Who writes it?",
-        "Can I see results?",
-        "What does it cost?",
-      ]),
-    );
+    expect(screen.getByText("No. We only sponsor products we have tried.")).toBeTruthy();
+    expect(screen.getByText("Yes. Sponsored reels carry Instagram's paid partnership label.")).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 3, name: "What does it cost?" })).toBeTruthy();
+  });
+
+  it("shows three real reels, each opening on Instagram", () => {
+    const { container } = render(<Sponsors />);
+    const hrefs = [...container.querySelectorAll(".sponsor-reels a")].map((a) => a.getAttribute("href"));
+    expect(hrefs).toHaveLength(3);
+    for (const href of hrefs) expect(href).toMatch(/^https:\/\/www\.instagram\.com\/reel\//);
   });
 });
 

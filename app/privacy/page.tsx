@@ -7,7 +7,7 @@ export const metadata: Metadata = { title: "Privacy · Blobby" };
 export default function Privacy() {
   const { email } = getSite();
   return (
-    <PolicyPage title="Privacy" updated="22 Dec 2026">
+    <PolicyPage title="Privacy" updated="23 Dec 2026">
       <h2>This site</h2>
       <p>
         The site sets no cookies and runs no analytics of its own. It is hosted on GitHub Pages, which keeps its own
@@ -15,8 +15,8 @@ export default function Privacy() {
       </p>
       <h2>Newsletter</h2>
       <p>
-        If you sign up, your email address is held by Kit, our newsletter service, and used only to send the
-        newsletter and notices about packs. Every email has an unsubscribe link.
+        If you sign up, or give your email when you take a free pack, your email address is held by Kit, our newsletter service, and used only to send the
+        weekly AI email and news about packs. Every email has an unsubscribe link.
       </p>
       <h2>Purchases</h2>
       <p>

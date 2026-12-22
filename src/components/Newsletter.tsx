@@ -9,7 +9,7 @@ type Props = {
 export default function Newsletter({ site, heading = "Get the week's AI news in one email." }: Props) {
   const open = site.newsletterOpen;
   return (
-    <Band tone="navy" pad="band" id="newsletter">
+    <Band tone="sky" pad="band" id="newsletter">
       <div className="newsletter">
         <h2>{heading}</h2>
         <form {...(open && { method: "post", action: site.kitFormUrl })}>

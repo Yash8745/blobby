@@ -10,14 +10,14 @@ export default function Hero({ toy }: { toy: ReactNode }) {
           <h1>Every link from the reels, and the kits behind them.</h1>
           <p className="hero-sub">
             Blobby makes 30-second reels on AI tools and news. Each reel has a page with its
-            sources. The shop has the kits and Claude Code skills we make them with.
+            sources, and the kits and prompts we make them with are free to take.
           </p>
           <div className="hero-actions">
-            <Pill href="/r/" variant="brand">
-              Find your reel
+            <Pill href="/resource/free/" variant="free">
+              Get free resources
             </Pill>
-            <Pill href="/shop/" variant="plain">
-              Visit the shop
+            <Pill href="/r/" variant="plain">
+              Find your reel
             </Pill>
           </div>
         </div>

@@ -69,15 +69,6 @@
   transition-delay: 0.07s;
 }
 
-/* The cartridge's label is its face. */
-.cart .folder {
-  margin: 16px 16px 0;
-}
-
-.cart .folder .cart-label {
-  margin: 0;
-}
-
 /* The hovered card rises above its neighbours while it is open. */
 .cart-grid > li:hover,
 .reel-res-grid > li:hover,

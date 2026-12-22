@@ -1,20 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { getFormats, getReels, getSite, getStats } from "../../src/lib/content";
+import { getFormats, getSite, getStats } from "../../src/lib/content";
 
 const site = {
   instagramUrl: "https://example.test/profile/",
   handle: "@someone",
   email: "a@example.test",
   kitFormUrl: "",
-};
-
-const reel = {
-  slug: "one",
-  title: "One",
-  month: "Dec 2026",
-  source: "Outlet",
-  preview: "/reels/one/preview.mp4",
-  poster: "/reels/one/poster.jpg",
+  freeByEmail: false,
 };
 
 const stat = { label: "Followers", value: "3", asOf: "2026-12-17" };
@@ -31,33 +23,6 @@ describe("getSite", () => {
 
   it("opens the newsletter when the form URL is set", () => {
     expect(getSite({ ...site, kitFormUrl: "https://example.test/f" }).newsletterOpen).toBe(true);
-  });
-});
-
-describe("getReels", () => {
-  it("falls back to the profile URL", () => {
-    const [card] = getReels([reel], site.instagramUrl);
-    expect([card.instagramUrl, card.hasOwnLink]).toEqual([site.instagramUrl, false]);
-  });
-
-  it("keeps a reel's own Instagram URL", () => {
-    const own = "https://example.test/reel/1/";
-    const [card] = getReels([{ ...reel, instagramUrl: own }], site.instagramUrl);
-    expect([card.instagramUrl, card.hasOwnLink]).toEqual([own, true]);
-  });
-
-  it("ships only posted reels, newest first, each with its own Instagram post", () => {
-    const reels = getReels();
-    expect(reels.map((r) => r.slug)).toEqual(["prove-it", "banned-comments", "map-file"]);
-    expect(reels.map((r) => r.instagramUrl)).toEqual([
-      "https://www.instagram.com/reel/DhOacm-Pjr9/",
-      "https://www.instagram.com/reel/DhOTd8HK6ij/",
-      "https://www.instagram.com/reel/DhOMjVkhV8l/",
-    ]);
-    for (const r of reels) {
-      expect(r.hasOwnLink).toBe(true);
-      expect([r.preview, r.poster]).toEqual([`/reels/${r.slug}/preview.mp4`, `/reels/${r.slug}/cover.jpg`]);
-    }
   });
 });
 
@@ -102,15 +67,15 @@ describe("getFormats", () => {
 
   it("ships the format descriptions", () => {
     const [reel, , newsletter] = getFormats().map((f) => f.what);
-    expect(reel).toBe("A full 30 s Blobby reel about the product, with sources shown on screen.");
+    expect(reel).toBe("A full 30-second Blobby reel about the product, with sources shown on screen.");
     expect(newsletter).toBe("A slot in the weekly newsletter.");
   });
 
   it("ships the three formats", () => {
     expect(getFormats().map((f) => [f.name, f.price])).toEqual([
-      ["Dedicated reel", "on request"],
-      ["Mention", "on request"],
-      ["Newsletter slot", "coming soon"],
+      ["Dedicated reel", "Price on request"],
+      ["Mention", "Price on request"],
+      ["Newsletter slot", "Coming soon"],
     ]);
   });
 });

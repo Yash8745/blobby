@@ -17,7 +17,7 @@ export default function ReelResourceCard({ reel }: { reel: ReelResourcesLink }) 
       <span className="reel-res-card-body">
         <span className="reel-res-card-title">{reel.title}</span>
         <span className="mono">
-          {reel.resources.length} links, {formatDay(reel.postedOn)}
+          {reel.resources.length} {reel.resources.length === 1 ? "link" : "links"}, {formatDay(reel.postedOn)}
         </span>
       </span>
     </a>

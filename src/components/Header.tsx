@@ -25,13 +25,10 @@ export default function Header() {
           Blobby
         </a>
         <nav className="site-nav" aria-label="Main">
-          <a className="nav-link" href={withBase("/r/")}>
-            Reels
+          <a className="nav-link nav-free" href={withBase("/resource/free/")}>
+            Free resources
           </a>
-          <a className="nav-link" href={withBase("/shop/")}>
-            Shop
-          </a>
-          <a className="nav-link" href={withBase("/sponsors/")}>
+          <a className="nav-link nav-sponsors" href={withBase("/sponsors/")}>
             Sponsors
           </a>
           <a className="nav-link nav-handle" {...linkProps(instagramUrl)}>

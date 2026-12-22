@@ -1,11 +1,11 @@
 import { withBase } from "../lib/base";
-import type { ReelResourcesLink } from "../lib/catalog";
+import { packPath, type ReelResourcesLink } from "../lib/catalog";
 import { formatDay } from "../lib/dates";
 import Pill from "./Pill";
 import ResourceList from "./ResourceList";
 
 export default function ReelResourceView({ reel }: { reel: ReelResourcesLink }) {
-  const shopPath = reel.product ? `/shop/${reel.product}/` : "/shop/";
+  const packs = reel.product ? packPath(reel.product) : "/resource/free/";
   return (
     <article className="reel-res">
       <div className="reel-res-media">
@@ -23,9 +23,9 @@ export default function ReelResourceView({ reel }: { reel: ReelResourcesLink }) 
         <ResourceList resources={reel.resources} />
         <div className="reel-res-buy">
           <h2>Make reels like this</h2>
-          <p>The kit and Claude Code skills we use, as packs you can buy.</p>
-          <Pill href={shopPath} variant="buy">
-            Buy paid resources
+          <p>The kit and prompts we use are free. Take them and make your own.</p>
+          <Pill href={packs} variant="free">
+            Get free resources
           </Pill>
         </div>
       </div>

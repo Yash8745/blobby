@@ -40,7 +40,7 @@ async function settle(page: Page) {
   });
 }
 
-for (const path of ["", "sponsors/", "r/", "r/map-file/", "r/banned-comments/", "r/prove-it/"]) {
+for (const path of ["", "resource/free/", "resource/reel-kit/", "sponsors/", "r/", "r/map-file/", "r/banned-comments/", "r/prove-it/"]) {
   test(`/${path} has no console errors or failed requests`, async ({ page }) => {
     const seen = watch(page);
     const response = await page.goto(path);
@@ -75,7 +75,7 @@ test("a bad path shows the 404 page and nothing else fails", async ({ page }) =>
 });
 
 for (const [path, title] of [
-  ["", "Blobby: links from every reel, and the kits behind them"],
+  ["", "Blobby: free AI resources, and the links from every reel"],
   ["sponsors/", "Sponsor Blobby"],
 ]) {
   test(`/${path} has share tags and a served share image`, async ({ page, request }) => {
@@ -97,7 +97,7 @@ for (const [path, title] of [
 
 test("every internal link answers 200", async ({ page, request }) => {
   const links = new Set<string>();
-  for (const path of ["", "sponsors/", "r/map-file/", "shop/", "shop/reel-kit/", "claim/", BAD]) {
+  for (const path of ["", "sponsors/", "r/map-file/", "resource/free/", "resource/reel-kit/", "resource/welcome/", "claim/", BAD]) {
     await page.goto(path);
     const hrefs = await page
       .locator("a[href]")
@@ -118,7 +118,7 @@ test("every internal link answers 200", async ({ page, request }) => {
   for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
 });
 
-test("fonts, sprites and a poster load under the base path", async ({ page }) => {
+test("fonts, sprites and pictures load under the base path", async ({ page }) => {
   const seen = watch(page);
   await page.goto("");
   await settle(page);
@@ -127,7 +127,7 @@ test("fonts, sprites and a poster load under the base path", async ({ page }) =>
     "sprites/momo-left/atlas.png",
     "sprites/blobby-reactions/atlas.png",
     "sprites/blobby-reactions-left/atlas.png",
-    "reels/prove-it/cover.jpg", // the newest reel in content/reels.json
+    "packs/reel-kit.jpg",
   ]) {
     expect(seen.loaded).toContain(BASE + file);
   }
@@ -180,16 +180,18 @@ test("while playing, the keys move Blobby and leave the page still", async ({ pa
 test.describe("on a phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
-  test("a card video plays once it is scrolled into view", async ({ page }) => {
-    await page.goto("");
+  test("a sample video plays once it is scrolled into view, and a tap pauses it", async ({ page }) => {
+    await page.goto("resource/reel-kit/");
     await settle(page);
-    const video = page.locator(".reel video").first();
+    const video = page.locator(".sample video").first();
     const paused = () => video.evaluate((v) => (v as HTMLVideoElement).paused);
     const time = () => video.evaluate((v) => (v as HTMLVideoElement).currentTime);
     expect(await paused()).toBe(true);
     await video.evaluate((v) => v.scrollIntoView({ block: "center" }));
     await expect.poll(paused).toBe(false);
     await expect.poll(time).toBeGreaterThan(0);
+    await page.locator(".sample").first().tap();
+    await expect.poll(paused).toBe(true);
   });
 });
 
@@ -199,11 +201,12 @@ const ROUTES = [
   "r/map-file/",
   "r/banned-comments/",
   "r/prove-it/",
-  "shop/",
-  "shop/reel-kit/",
-  "shop/video-skill-pack/",
-  "shop/job-search-pack/",
-  "shop/linkedin-pack/",
+  "resource/free/",
+  "resource/welcome/",
+  "resource/reel-kit/",
+  "resource/video-skill-pack/",
+  "resource/job-search-pack/",
+  "resource/linkedin-pack/",
   "sponsors/",
   "terms/",
   "privacy/",
@@ -238,9 +241,14 @@ for (const [width, height] of [
 
     for (const [name, path] of [
       ["home", ""],
+      ["free", "resource/free/"],
+      ["pack", "resource/reel-kit/"],
+      ["skill", "resource/video-skill-pack/"],
       ["sponsors", "sponsors/"],
     ]) {
       test(name, async ({ page }) => {
+        // Sections hide until scrolled to; reduced motion shows them all.
+        await page.emulateMedia({ reducedMotion: "reduce" });
         await page.goto(path);
         await settle(page);
         // Nothing may stick out sideways.
@@ -260,46 +268,54 @@ test("the pixel font is an accent: long headlines and prices use the reading fon
   await page.goto("");
   expect(await family(".wordmark")).toMatch(/^"?Pixelify Sans/);
   expect(await family(".hero h1")).toMatch(/^"?Atkinson Hyperlegible Next/);
-  expect(await family(".cart-label-name")).toMatch(/^"?Pixelify Sans/);
-  await page.goto("shop/reel-kit/");
+  await page.goto("resource/reel-kit/");
   expect(await family(".price-main")).toMatch(/^"?Atkinson Hyperlegible Next/);
-  expect(await family(".tier h2")).toMatch(/^"?Atkinson Hyperlegible Next/);
+  expect(await family("#full h2")).toMatch(/^"?Atkinson Hyperlegible Next/);
   await page.goto("r/map-file/");
   expect(await family("h1")).toMatch(/^"?Atkinson Hyperlegible Next/);
 });
 
 test("the header stays on screen after scrolling to the bottom", async ({ page }) => {
-  await page.goto("shop/reel-kit/");
+  await page.goto("resource/reel-kit/");
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.waitForFunction(() => document.documentElement.dataset.scrolled === "true");
   const box = await page.locator(".site-header").boundingBox();
   expect(box?.y).toBe(0);
-  await expect(page.locator(".site-header").getByRole("link", { name: "Shop" })).toBeInViewport();
+  await expect(page.locator(".site-header").getByRole("link", { name: "Free resources" })).toBeInViewport();
 });
 
-test("both Pro packs have a Buy button to their own checkout, and only they do", async ({ page }) => {
-  for (const [slug, name] of [["reel-kit", "Reel kit"], ["video-skill-pack", "Video skill pack for Claude Code"]]) {
-    await page.goto(`shop/${slug}/`);
-    const buy = page.getByRole("link", { name: `Buy ${name} Pro for ₹599` });
+test("both full packages have a Buy button to their own checkout, and only they do", async ({ page }) => {
+  for (const [slug, name] of [["reel-kit", "Reel kit"], ["video-skill-pack", "Video skill pack"]]) {
+    await page.goto(`resource/${slug}/`);
+    const buy = page.getByRole("link", { name: `Buy the full package for ₹599: ${name}` });
     await expect(buy).toHaveAttribute("href", new RegExp(`/buy\\?item=${slug}:pro$`));
     await expect(page.locator(".pill--buy[href*='/buy?']")).toHaveCount(1);
   }
-  await page.goto("shop/job-search-pack/");
+  await page.goto("resource/job-search-pack/");
   await expect(page.locator("a[href*='/buy?']")).toHaveCount(0);
 });
 
-test("Notify me opens in place without moving the page", async ({ page }) => {
-  await page.goto("shop/reel-kit/");
-  await page.evaluate(() => window.scrollTo(0, 200));
-  const before = await page.evaluate(() => window.scrollY);
-  await page.locator("details.notify summary").first().click();
-  await expect(page.getByLabel("Email me when Ultra opens")).toBeVisible();
-  expect(await page.evaluate(() => window.scrollY)).toBe(before);
-  expect(page.url()).not.toContain("#");
+test("no price shows before a pack's own page", async ({ page }) => {
+  for (const path of ["", "resource/free/", "r/map-file/"]) {
+    await page.goto(path);
+    await expect(page.locator("body")).not.toContainText("₹");
+  }
 });
 
+for (const [from, to] of [
+  ["shop/", "resource/free/"],
+  ["shop/reel-kit/", "resource/reel-kit/"],
+  ["resource/", "resource/free/"],
+]) {
+  test(`/${from} moves on to /${to}`, async ({ page }) => {
+    await page.goto(from);
+    await page.waitForURL(new RegExp(`/blobby/${to}$`));
+    await expect(page.locator("h1")).toBeVisible();
+  });
+}
+
 test("Back to top returns to the start of the page", async ({ page }) => {
-  await page.goto("shop/reel-kit/");
+  await page.goto("resource/reel-kit/");
   await expect(page.getByRole("button", { name: "Back to top" })).toBeHidden();
   await page.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
   await page.getByRole("button", { name: "Back to top" }).click();
@@ -316,20 +332,8 @@ test("with reduced motion every section is fully visible at once", async ({ page
   expect(new Set(opacities)).toEqual(new Set(["1"]));
 });
 
-test("home shows one reel that opens on Instagram, beside a way to the rest", async ({ page }) => {
-  await page.goto("");
-  await expect(page.locator("#reels article.reel")).toHaveCount(1);
-  const watch = page.locator("#reels a.reel-media");
-  await expect(watch).toHaveAttribute("href", /^https:\/\/www\.instagram\.com\//);
-  await expect(watch).toHaveAttribute("target", "_blank");
-  await expect(page.getByRole("link", { name: "See more reels on Instagram" })).toHaveAttribute(
-    "href",
-    "https://www.instagram.com/blobby.ai/",
-  );
-});
-
-test("hovering a shop card fans its sheets up out of the top, like opening a folder", async ({ page }) => {
-  await page.goto("shop/");
+test("hovering a pack fans its sheets up out of the top, like opening a folder", async ({ page }) => {
+  await page.goto("resource/free/");
   const card = page.locator(".cart").first();
   const sheet = card.locator(".folder-sheet--2");
   const before = (await sheet.boundingBox())!.y;
@@ -363,7 +367,7 @@ test.describe("folder cards on a touch screen", () => {
   test.use({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
 
   test("the first tap opens the folder, the second opens the page", async ({ page }) => {
-    await page.goto("shop/");
+    await page.goto("resource/free/");
     const card = page.locator(".cart").first();
     await card.scrollIntoViewIfNeeded();
     const sheet = card.locator(".folder-sheet--2");
@@ -371,16 +375,76 @@ test.describe("folder cards on a touch screen", () => {
     await card.tap();
     await expect(card).toHaveAttribute("data-open", "true");
     await expect.poll(async () => (await sheet.boundingBox())!.y).toBeLessThan(before - 30);
-    expect(page.url()).toMatch(/\/shop\/$/);
+    expect(page.url()).toMatch(/\/resource\/free\/$/);
     await card.tap();
-    await page.waitForURL(/\/shop\/reel-kit\/$/);
+    await page.waitForURL(/\/resource\/reel-kit\/$/);
   });
 });
 
-test("Get free downloads a zip", async ({ page }) => {
-  await page.goto("shop/reel-kit/");
-  const download = page.waitForEvent("download");
-  await page.getByRole("link", { name: "Get free" }).click();
-  expect((await download).suggestedFilename()).toBe("reel-kit-free.zip");
-  expect(await (await download).failure()).toBeNull();
+test.describe("the free pop-up", () => {
+  const KIT = "https://app.kit.com/forms/10348958/subscriptions";
+  const button = (page: Page) => page.locator("main .pill--free").first();
+
+  test("Just get it here downloads the zip, then offers the full package", async ({ page }) => {
+    await page.goto("resource/reel-kit/");
+    await button(page).click();
+    const popup = page.getByRole("dialog");
+    await expect(popup.getByLabel("Your email")).toBeVisible();
+    const download = page.waitForEvent("download");
+    await popup.getByRole("link", { name: "Just get it here" }).click();
+    expect((await download).suggestedFilename()).toBe("reel-kit-free.zip");
+    expect(await (await download).failure()).toBeNull();
+    await expect(popup.getByRole("heading")).toHaveText("Your download has started");
+    await popup.getByRole("link", { name: "See the full package" }).click();
+    await expect(popup).toBeHidden();
+    await expect(page.locator("#full h2")).toBeInViewport();
+  });
+
+  test("an email goes to the sign-up form, and the files still arrive", async ({ page }) => {
+    let sent = "";
+    await page.route(KIT, async (route) => {
+      sent = route.request().postData() ?? "";
+      await route.fulfill({ json: { status: "success" }, headers: { "access-control-allow-origin": "*" } });
+    });
+    await page.goto("resource/free/");
+    await button(page).click();
+    const popup = page.getByRole("dialog");
+    await popup.getByLabel("Your email").fill("someone@example.test");
+    const download = page.waitForEvent("download");
+    await popup.locator("button[type=submit]").click();
+    await download;
+    expect(sent).toContain("someone@example.test");
+  });
+
+  test("a refused address says why, and Escape closes the pop-up", async ({ page }) => {
+    await page.route(KIT, (route) =>
+      route.fulfill({
+        json: { status: "failed", errors: { messages: ["Email address is invalid"] } },
+        headers: { "access-control-allow-origin": "*" },
+      }),
+    );
+    await page.goto("resource/reel-kit/");
+    await button(page).click();
+    const popup = page.getByRole("dialog");
+    await popup.getByLabel("Your email").fill("a@b");
+    await popup.locator("button[type=submit]").click();
+    await expect(popup.getByRole("alert")).toContainText("Email address is invalid");
+    await page.keyboard.press("Escape");
+    await expect(popup).toBeHidden();
+    await expect(button(page)).toBeFocused();
+  });
+
+  for (const width of [320, 1280]) {
+    test(`fits the screen at ${width}`, async ({ page }) => {
+      await page.setViewportSize({ width, height: 640 });
+      await page.goto("resource/reel-kit/");
+      await button(page).click();
+      const box = (await page.getByRole("dialog").boundingBox())!;
+      expect(box.x).toBeGreaterThanOrEqual(0);
+      expect(box.x + box.width).toBeLessThanOrEqual(width);
+      expect(box.y + box.height).toBeLessThanOrEqual(640);
+      await page.waitForTimeout(300);
+      await page.screenshot({ path: `tests/e2e/shots/popup-${width}.png` });
+    });
+  }
 });

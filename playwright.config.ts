@@ -8,6 +8,8 @@ const site = "http://127.0.0.1:4310/blobby/";
 // Needs a build made with NEXT_PUBLIC_BASE_PATH=/blobby.
 export default defineConfig({
   testDir: "tests/e2e",
+  fullyParallel: true,
+  workers: process.env.CI ? 2 : 6,
   use: { baseURL: site },
   projects: [
     {

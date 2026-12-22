@@ -42,18 +42,18 @@ describe("ReelResourceView", () => {
     expect(link.getAttribute("href")).toBe("https://www.instagram.com/blobby.ai/");
   });
 
-  it("ends with a buy button to the shop when the reel names no product", () => {
+  it("ends with a red button to the free resources, with no price", () => {
     render(<ReelResourceView reel={getResource("map-file")!} />);
-    const buy = screen.getByRole("link", { name: "Buy paid resources" });
-    expect(buy.getAttribute("href")).toBe("/blobby/shop/");
-    expect(buy.className).toContain("pill--buy");
+    const buy = screen.getByRole("link", { name: "Get free resources" });
+    expect(buy.getAttribute("href")).toBe("/blobby/resource/free/");
+    expect(buy.className).toContain("pill--free");
   });
 
-  it("sends the buy button to the reel's product when it names one", () => {
+  it("sends that button to the reel's product when it names one", () => {
     const reel = { ...getResource("map-file")!, product: "reel-kit" };
     render(<ReelResourceView reel={reel} />);
-    expect(screen.getByRole("link", { name: "Buy paid resources" }).getAttribute("href")).toBe(
-      "/blobby/shop/reel-kit/",
+    expect(screen.getByRole("link", { name: "Get free resources" }).getAttribute("href")).toBe(
+      "/blobby/resource/reel-kit/",
     );
   });
 });
@@ -82,6 +82,11 @@ describe("ReelResourceCard", () => {
     expect(container.querySelector("img")?.getAttribute("src")).toBe(
       "/blobby/reels/banned-comments/cover.jpg",
     );
+  });
+
+  it("counts one link as one link", () => {
+    const { container } = render(<ReelResourceCard reel={getResource("51-models")!} />);
+    expect(container.textContent).toContain("1 link, ");
   });
 
   it("opens like a folder: its first three resources sit behind the cover", () => {

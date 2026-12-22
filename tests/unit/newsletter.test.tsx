@@ -5,7 +5,7 @@ import Home from "../../app/page";
 import Newsletter from "../../src/components/Newsletter";
 import { getSite } from "../../src/lib/content";
 
-const base = { instagramUrl: "https://example.test/p", handle: "@p", email: "a@b.test" };
+const base = { instagramUrl: "https://example.test/p", handle: "@p", email: "a@b.test", freeByEmail: false };
 const closed = getSite({ ...base, kitFormUrl: "" });
 const open = getSite({ ...base, kitFormUrl: "https://kit.test/forms/1/subscriptions" });
 
@@ -50,14 +50,13 @@ describe("Newsletter", () => {
 });
 
 describe("Home", () => {
-  it("orders the home page: reel links, shop, latest reel, newsletter, footer", () => {
+  it("orders the home page: reel links, free resources, newsletter, footer", () => {
     vi.stubEnv("NEXT_PUBLIC_BASE_PATH", "/blobby");
     render(<Home />);
-    const headings = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent);
+    const headings = screen.getAllByRole("heading", { level: 2 }).filter((h) => !h.closest("dialog")).map((h) => h.textContent);
     expect(headings).toEqual([
       "Links from the latest reels",
-      "Shop",
-      "Latest reel",
+      "Free resources",
       "Get the week's AI news in one email.",
       "New reels land on Instagram first.",
     ]);
@@ -67,8 +66,8 @@ describe("Home", () => {
         "/blobby/r/51-models/",
         "/blobby/r/ai-shop/",
         "/blobby/r/paper-03-owl-numbers/",
-        "/blobby/shop/reel-kit/",
-        "/blobby/shop/linkedin-pack/",
+        "/blobby/resource/reel-kit/",
+        "/blobby/resource/linkedin-pack/",
       ]),
     );
   });

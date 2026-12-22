@@ -8,10 +8,10 @@ export const metadata: Metadata = { title: "Terms · Blobby" };
 export default function Terms() {
   const { email } = getSite();
   return (
-    <PolicyPage title="Terms" updated="22 Dec 2026">
+    <PolicyPage title="Terms" updated="23 Dec 2026">
       <h2>What you buy</h2>
       <p>
-        Packs in the shop are digital files: code, prompts and written guides. Nothing is shipped. Prices are in
+        Packs are digital files: code, prompts and written guides. Nothing is shipped. Prices are in
         Indian rupees and are charged by Razorpay, our payment provider.
       </p>
       <h2>What you may do with the files</h2>
@@ -26,8 +26,8 @@ export default function Terms() {
       </p>
       <h2>If something does not work</h2>
       <p>
-        The files are provided as described on the product page. If one does not work as described, see{" "}
-        <a href={withBase("/refunds/")}>Refunds</a>.
+        The files are provided as described on the product page. All sales are final: see{" "}
+        <a href={withBase("/refunds/")}>No refunds</a>.
       </p>
       <h2>Contact</h2>
       <p>

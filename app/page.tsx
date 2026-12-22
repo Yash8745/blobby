@@ -3,11 +3,10 @@ import Footer from "@/src/components/Footer";
 import Header from "@/src/components/Header";
 import Hero from "@/src/components/Hero";
 import Newsletter from "@/src/components/Newsletter";
-import ProductCard from "@/src/components/ProductCard";
-import LatestReel from "@/src/components/LatestReel";
+import PackGrid from "@/src/components/PackGrid";
 import ReelResourceIndex from "@/src/components/ReelResourceIndex";
 import TextLink from "@/src/components/TextLink";
-import { getProducts, getResources } from "@/src/lib/catalog";
+import { getResources } from "@/src/lib/catalog";
 import { getSite } from "@/src/lib/content";
 import BlobbyToy from "@/src/toy/BlobbyToy";
 
@@ -24,20 +23,13 @@ export default function Home() {
           </div>
           <ReelResourceIndex reels={getResources().slice(0, 3)} />
         </Band>
-        <Band tone="paper">
+        <Band tone="paper" id="free">
           <div className="section-head">
-            <h2 className="pixel">Shop</h2>
-            <p>Kits and Claude Code skill packs, each with a free tier. Packs open one by one.</p>
+            <h2>Free resources</h2>
+            <p>The kits and prompts behind the reels. Pick one and it&apos;s yours.</p>
           </div>
-          <ul className="cart-grid">
-            {getProducts().map((product) => (
-              <li key={product.slug}>
-                <ProductCard product={product} />
-              </li>
-            ))}
-          </ul>
+          <PackGrid />
         </Band>
-        <LatestReel />
         <Newsletter site={getSite()} />
       </main>
       <Footer />

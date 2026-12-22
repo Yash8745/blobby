@@ -7,7 +7,7 @@ import Pill from "./Pill";
 const POLICIES = [
   ["Terms", "/terms/"],
   ["Privacy", "/privacy/"],
-  ["Refunds", "/refunds/"],
+  ["No refunds", "/refunds/"],
   ["Delivery", "/delivery/"],
   ["Contact", "/contact/"],
 ] as const;
@@ -20,17 +20,17 @@ export default function Footer() {
         <div className="footer">
           <div>
             <h2>New reels land on Instagram first.</h2>
-            <Pill href={instagramUrl} variant="brand">
+            <Pill href={instagramUrl} variant="plain">
               Follow {handle}
             </Pill>
           </div>
           <nav aria-label="Site">
             <ul className="footer-links">
               <li>
-                <a className="text-link" href={withBase("/r/")}>Reels</a>
+                <a className="text-link" href={withBase("/resource/free/")}>Free resources</a>
               </li>
               <li>
-                <a className="text-link" href={withBase("/shop/")}>Shop</a>
+                <a className="text-link" href={withBase("/r/")}>Reel links</a>
               </li>
               <li>
                 <a className="text-link" href={withBase("/sponsors/")}>Sponsors</a>

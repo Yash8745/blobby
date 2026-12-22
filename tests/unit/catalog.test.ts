@@ -27,15 +27,18 @@ const reel = (over: Partial<ReelResources> = {}): ReelResources => ({
 const product = (tiers: Product["tiers"], slug = "kit"): Product => ({
   slug,
   name: "Kit",
+  headline: "Do it",
+  cover: "/c.jpg",
+  coverAlt: "A kit",
   summary: "A kit.",
-  tiers,
+  tiers: tiers.some((t) => t.name === "Free") ? tiers : [{ name: "Free", status: "soon", includes: [] }, ...tiers],
   notices: [],
 });
 
 describe("shipped catalog", () => {
   it("validates", () => {
     expect(
-      validateCatalog(resourcesFile as ReelResources[], productsFile as Product[], TODAY),
+      validateCatalog(resourcesFile as ReelResources[], productsFile as unknown as Product[], TODAY),
     ).toEqual([]);
   });
 
@@ -84,7 +87,7 @@ describe("validateCatalog", () => {
   });
 
   it("rejects duplicate product slugs", () => {
-    const p = product([{ name: "Pro", status: "soon", includes: [] }]);
+    const p = product([{ name: "Full package", status: "soon", includes: [] }]);
     expect(errors([], [p, p])).toMatch(/duplicate.*kit/);
   });
 
@@ -104,13 +107,13 @@ describe("validateCatalog", () => {
   });
 
   it("rejects a live tier without a price", () => {
-    const p = product([{ name: "Pro", status: "live", includes: [], buyUrl: "https://rzp.io/x" }]);
-    expect(errors([], [p])).toMatch(/kit Pro.*price/);
+    const p = product([{ name: "Full package", status: "live", includes: [], buyUrl: "https://rzp.io/x" }]);
+    expect(errors([], [p])).toMatch(/kit Full package.*price/);
   });
 
   it("rejects a live tier without a buy URL", () => {
-    const p = product([{ name: "Pro", status: "live", includes: [], priceInr: 799 }]);
-    expect(errors([], [p])).toMatch(/kit Pro.*buyUrl/);
+    const p = product([{ name: "Full package", status: "live", includes: [], priceInr: 799 }]);
+    expect(errors([], [p])).toMatch(/kit Full package.*buyUrl/);
   });
 
   it("rejects a free tier without a file", () => {
@@ -118,21 +121,25 @@ describe("validateCatalog", () => {
     expect(errors([], [p])).toMatch(/kit Free.*freeUrl/);
   });
 
+  it("rejects a pack with no Free tier", () => {
+    expect(errors([], [{ ...product([]), tiers: [] }])).toMatch(/kit.*Free tier/);
+  });
+
   it("rejects a regular price without a launch end date", () => {
-    const p = product([{ name: "Pro", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299 }]);
-    expect(errors([], [p])).toMatch(/kit Pro.*launchEndsOn/);
+    const p = product([{ name: "Full package", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299 }]);
+    expect(errors([], [p])).toMatch(/kit Full package.*launchEndsOn/);
   });
 
   it("rejects a launch price that has ended", () => {
     const p = product([
-      { name: "Pro", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2026-12-01" },
+      { name: "Full package", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2026-12-01" },
     ]);
-    expect(errors([], [p])).toMatch(/kit Pro.*ended/);
+    expect(errors([], [p])).toMatch(/kit Full package.*ended/);
   });
 
   it("accepts a launch price that is still running", () => {
     const p = product([
-      { name: "Pro", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2027-01-15" },
+      { name: "Full package", status: "soon", includes: [], priceInr: 799, regularPriceInr: 1299, launchEndsOn: "2027-01-15" },
     ]);
     expect(errors([], [p])).toBe("");
   });

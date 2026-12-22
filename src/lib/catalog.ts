@@ -18,7 +18,7 @@ export type ReelResources = {
   instagramUrl?: string;
   poster?: string;
   resources: Resource[];
-  /** Product slug for the "Buy paid resources" button; the shop when unset. */
+  /** Product slug for the "Get free resources" button; all of them when unset. */
   product?: string;
 };
 
@@ -27,7 +27,7 @@ export type ReelResourcesLink = ReelResources & { instagramUrl: string; hasOwnLi
 export type TierStatus = "free" | "live" | "soon";
 
 export type Tier = {
-  name: "Free" | "Pro" | "Ultra" | "Max" | "Bundle";
+  name: "Free" | "Full package";
   status: TierStatus;
   includes: string[];
   priceInr?: number;
@@ -40,12 +40,25 @@ export type Tier = {
   freeUrl?: string;
 };
 
+/** A muted clip made with the pack itself. */
+export type Sample = { video: string; poster: string; alt: string };
+
+/** What it is, in the free one, in the full package. */
+export type CompareRow = [label: string, free: string | boolean, full: string | boolean];
+
 export type Product = {
   slug: string;
   name: string;
+  /** What you can do with it, as the page's headline. */
+  headline: string;
   summary: string;
-  cover?: string;
+  cover: string;
+  coverAlt: string;
   tiers: Tier[];
+  /** Why the full package is worth having. */
+  pitch?: string;
+  samples?: Sample[];
+  compare?: CompareRow[];
   notices: string[];
 };
 
@@ -100,6 +113,7 @@ export function validateCatalog(
     }
   }
   for (const product of products) {
+    if (!product.tiers.some((t) => t.name === "Free")) out.push(`${product.slug}: needs a Free tier`);
     for (const tier of product.tiers) out.push(...tierErrors(product, tier, today));
   }
   return out;
@@ -110,7 +124,7 @@ const today = () => new Date().toISOString().slice(0, 10);
 function checked<T>(value: T): T {
   const errors = validateCatalog(
     resourcesFile as ReelResources[],
-    productsFile as Product[],
+    productsFile as unknown as Product[],
     today(),
   );
   if (errors.length) throw new Error(`catalog is invalid:\n${errors.join("\n")}`);
@@ -134,9 +148,21 @@ export function getResource(slug: string): ReelResourcesLink | undefined {
 }
 
 export function getProducts(): Product[] {
-  return checked(productsFile as Product[]);
+  return checked(productsFile as unknown as Product[]);
 }
 
 export function getProduct(slug: string): Product | undefined {
   return getProducts().find((p) => p.slug === slug);
 }
+
+/** Every pack has one; validateCatalog fails the build otherwise. */
+export function freeTier(product: Product): Tier {
+  return product.tiers.find((t) => t.name === "Free")!;
+}
+
+/** The paid package, once it is on sale. */
+export function fullTier(product: Product): Tier | undefined {
+  return product.tiers.find((t) => t.name === "Full package" && t.status === "live");
+}
+
+export const packPath = (slug: string) => `/resource/${slug}/`;

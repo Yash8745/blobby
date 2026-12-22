@@ -9,7 +9,7 @@ export default function Delivery() {
   const { email } = getSite();
   return (
     <PolicyPage title="Delivery" updated="22 Dec 2026">
-      <p>Everything in the shop is a digital download. Nothing is shipped.</p>
+      <p>Every pack is a digital download. Nothing is shipped.</p>
       <h2>After you pay</h2>
       <p>
         Razorpay sends you to the <a href={withBase("/claim/")}>claim page</a>, where your download links appear

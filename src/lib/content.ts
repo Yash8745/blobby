@@ -1,4 +1,3 @@
-import reelsFile from "../../content/reels.json";
 import siteFile from "../../content/site.json";
 import sponsorsFile from "../../content/sponsors.json";
 import statsFile from "../../content/stats.json";
@@ -8,24 +7,11 @@ export type Site = {
   handle: string;
   email: string;
   kitFormUrl: string;
+  /** True once Kit's sign-up email links to /resource/welcome/, where the free files are. */
+  freeByEmail: boolean;
   /** Delivery Worker origin; empty until checkout opens. */
   workerUrl?: string;
 };
-
-export type Reel = {
-  slug: string;
-  title: string;
-  /** e.g. "Dec 2026" */
-  month: string;
-  /** Outlet name */
-  source: string;
-  preview: string;
-  poster: string;
-  instagramUrl?: string;
-};
-
-/** A reel with a link to follow: its own post, or else the profile. */
-export type ReelLink = Reel & { instagramUrl: string; hasOwnLink: boolean };
 
 export type Stat = {
   label: string;
@@ -49,18 +35,6 @@ export type Format = {
 
 export function getSite(site: Site = siteFile): Site & { newsletterOpen: boolean } {
   return { ...site, newsletterOpen: site.kitFormUrl !== "" };
-}
-
-/** File order is display order: keep reels.json newest first. */
-export function getReels(
-  reels: Reel[] = reelsFile,
-  profileUrl: string = siteFile.instagramUrl,
-): ReelLink[] {
-  return reels.map((reel) => ({
-    ...reel,
-    instagramUrl: reel.instagramUrl || profileUrl,
-    hasOwnLink: Boolean(reel.instagramUrl),
-  }));
 }
 
 const ISO_DATE = /^\d{4}-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01])$/;

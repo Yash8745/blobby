@@ -24,32 +24,26 @@ html[data-scrolled] .site-header {
 }
 
 /* Raised surfaces. */
-.cart,
+.pack,
 .reel-res-card,
-.reel-res-media img,
-.tier--live,
-.tier--free {
+.reel-res-media img {
   box-shadow: var(--shadow-raised);
 }
 
-.tier {
-  box-shadow: var(--ambient);
-}
-
-.cart,
+.pack,
 .reel-res-card {
   transition:
     transform 0.12s ease,
     box-shadow 0.12s ease;
 }
 
-.cart:hover,
+.pack:hover,
 .reel-res-card:hover {
   transform: translate(-2px, -2px);
   box-shadow: var(--shadow-lift);
 }
 
-.cart:active,
+.pack:has(.cart:active),
 .reel-res-card:active {
   transform: translate(2px, 2px);
   box-shadow: var(--shadow-press);
@@ -59,10 +53,6 @@ html[data-scrolled] .site-header {
 .band-sky,
 .band-navy {
   position: relative;
-}
-
-.band-sky {
-  border-top: 0;
 }
 
 .band-sky::before,
@@ -77,10 +67,6 @@ html[data-scrolled] .site-header {
   -webkit-mask: var(--step) 0 0 / 48px 12px repeat-x;
   mask: var(--step) 0 0 / 48px 12px repeat-x;
   pointer-events: none;
-}
-
-.band-sky::before {
-  filter: drop-shadow(0 -2px 0 var(--navy)) drop-shadow(2px 0 0 var(--navy)) drop-shadow(-2px 0 0 var(--navy));
 }
 
 .band-navy::before {
@@ -137,48 +123,6 @@ html[data-scrolled] .site-header {
 
 .to-top[hidden] {
   display: none;
-}
-
-/* Notify me opens in place inside its tier. */
-.notify summary {
-  list-style: none;
-  cursor: pointer;
-}
-
-.notify summary::-webkit-details-marker {
-  display: none;
-}
-
-.notify[open] summary {
-  transform: translate(2px, 2px);
-  box-shadow: var(--shadow-press);
-}
-
-.notify-body {
-  margin-top: 14px;
-  font-size: var(--small);
-}
-
-.notify-body label {
-  display: block;
-  margin-bottom: 6px;
-  font-weight: 700;
-}
-
-.notify-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.notify-row input {
-  flex: 1 1 160px;
-  min-width: 0;
-  min-height: 44px;
-  padding: 8px 12px;
-  border: var(--line);
-  background: #fff;
-  font: inherit;
 }
 
 /* Phones: clouds stay above the headline so they never sit behind text. */
