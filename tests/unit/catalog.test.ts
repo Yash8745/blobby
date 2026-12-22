@@ -40,7 +40,7 @@ describe("shipped catalog", () => {
   });
 
   it("lists the reels newest first", () => {
-    expect(getResources().map((r) => r.slug)).toEqual(["road-to-10k", "creators-disagree", "paper-01-hide-seek", "ai-wedding", "claude-puzzle", "not-filmed", "claude-block", "claude-3d-builds", "prove-it", "banned-comments", "map-file"]);
+    expect(getResources().map((r) => r.slug)).toEqual(["paper-03-owl-numbers", "paper-02-robot-fire", "road-to-10k", "creators-disagree", "paper-01-hide-seek", "ai-wedding", "claude-puzzle", "not-filmed", "claude-block", "claude-3d-builds", "prove-it", "banned-comments", "map-file"]);
     expect(getResources().find((r) => r.slug === "prove-it")?.instagramUrl).toBe(
       "https://www.instagram.com/reel/DhOacm-Pjr9/",
     );

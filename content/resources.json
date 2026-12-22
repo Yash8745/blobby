@@ -1,5 +1,25 @@
 [
   {
+    "slug": "paper-03-owl-numbers",
+    "title": "Paper 3 of 30: the owl hidden in numbers",
+    "postedOn": "2026-12-25",
+    "poster": "/reels/paper-03-owl-numbers/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Subliminal Learning", "url": "https://arxiv.org/abs/2507.14805", "source": "Cloud, Le and others, arXiv", "why": "The paper from the reel. Figure 1 shows the whole experiment." },
+      { "kind": "doc", "title": "The authors' blog post", "url": "https://alignment.anthropic.com/2025/subliminal-learning/", "source": "Anthropic", "why": "The same result in plainer words." }
+    ]
+  },
+  {
+    "slug": "paper-02-robot-fire",
+    "title": "Paper 2 of 30: people who followed a robot into danger",
+    "postedOn": "2026-12-24",
+    "poster": "/reels/paper-02-robot-fire/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Catastrophic overtrust in unreliable robots", "url": "https://doi.org/10.1016/j.chbah.2026.100423", "source": "Computers in Human Behavior: Artificial Humans", "why": "The paper from the reel, free to read." },
+      { "kind": "doc", "title": "The university's summary", "url": "https://news.ucmerced.edu/news/2026/why-people-experiment-followed-flawed-robots-mortal-danger", "source": "UC Merced", "why": "How the VR test worked, with quotes from the researchers." }
+    ]
+  },
+  {
     "slug": "road-to-10k",
     "title": "An AI tries to reach 10,000 followers in 30 days",
     "postedOn": "2026-12-23",
