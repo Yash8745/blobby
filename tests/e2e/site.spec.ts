@@ -277,12 +277,23 @@ test("the header stays on screen after scrolling to the bottom", async ({ page }
   await expect(page.locator(".site-header").getByRole("link", { name: "Shop" })).toBeInViewport();
 });
 
+test("both Pro packs have a Buy button to their own checkout, and only they do", async ({ page }) => {
+  for (const [slug, name] of [["reel-kit", "Reel kit"], ["video-skill-pack", "Video skill pack for Claude Code"]]) {
+    await page.goto(`shop/${slug}/`);
+    const buy = page.getByRole("link", { name: `Buy ${name} Pro for ₹599` });
+    await expect(buy).toHaveAttribute("href", new RegExp(`/buy\\?item=${slug}:pro$`));
+    await expect(page.locator(".pill--buy[href*='/buy?']")).toHaveCount(1);
+  }
+  await page.goto("shop/job-search-pack/");
+  await expect(page.locator("a[href*='/buy?']")).toHaveCount(0);
+});
+
 test("Notify me opens in place without moving the page", async ({ page }) => {
   await page.goto("shop/reel-kit/");
   await page.evaluate(() => window.scrollTo(0, 200));
   const before = await page.evaluate(() => window.scrollY);
   await page.locator("details.notify summary").first().click();
-  await expect(page.getByLabel("Email me when Pro opens")).toBeVisible();
+  await expect(page.getByLabel("Email me when Ultra opens")).toBeVisible();
   expect(await page.evaluate(() => window.scrollY)).toBe(before);
   expect(page.url()).not.toContain("#");
 });
