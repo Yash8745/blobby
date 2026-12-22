@@ -127,7 +127,7 @@ test("fonts, sprites and a poster load under the base path", async ({ page }) =>
     "sprites/momo-left/atlas.png",
     "sprites/blobby-reactions/atlas.png",
     "sprites/blobby-reactions-left/atlas.png",
-    "reels/banned-comments/cover.jpg",
+    "reels/prove-it/cover.jpg", // the newest reel in content/reels.json
   ]) {
     expect(seen.loaded).toContain(BASE + file);
   }
@@ -343,8 +343,9 @@ test("reel cards fill the row instead of leaving an empty column", async ({ page
   await page.goto("r/");
   const wrap = (await page.locator(".reel-res-grid").boundingBox())!;
   const cards = page.locator(".reel-res-card");
-  const last = (await cards.last().boundingBox())!;
-  expect(wrap.x + wrap.width - (last.x + last.width)).toBeLessThan(8);
+  // The last row may be part-full; a whole empty column may not appear.
+  const edges = await cards.evaluateAll((all) => all.map((card) => card.getBoundingClientRect().right));
+  expect(wrap.x + wrap.width - Math.max(...edges)).toBeLessThan(8);
 });
 
 test.describe("folder cards on a touch screen", () => {
