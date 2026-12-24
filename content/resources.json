@@ -1,5 +1,40 @@
 [
   {
+    "slug": "google-simulation",
+    "title": "Make Google build it for you",
+    "postedOn": "2026-12-26",
+    "poster": "/reels/google-simulation/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Google AI Mode", "url": "https://www.google.com/ai", "source": "Google, sign in first", "why": "Where to paste the prompts below. In English for now, and it can make mistakes." },
+      { "kind": "tool", "title": "Prompt 1: a simulation", "url": "https://www.google.com/ai", "source": "Paste it into AI Mode", "why": "Copy this: \"Make an interactive simulation of a black hole. Give me sliders for its mass and for how close a star passes, and show what happens to the star.\"" },
+      { "kind": "tool", "title": "Prompt 2: a calculator", "url": "https://www.google.com/ai", "source": "Paste it into AI Mode", "why": "Copy this: \"Build a calculator that compares two home loans side by side. Let me change the price, the interest rate and the down payment, and show the total cost.\"" },
+      { "kind": "tool", "title": "Prompt 3: a diagram you can move", "url": "https://www.google.com/ai", "source": "Paste it into AI Mode", "why": "Copy this: \"Make an interactive diagram of how a mechanical watch works. Let me turn each gear and label the part I touch.\"" },
+      { "kind": "tool", "title": "Prompt 4: something for school", "url": "https://www.google.com/ai", "source": "Paste it into AI Mode", "why": "Copy this: \"Make an interactive model that shows why we have seasons. Let me drag the Earth around the Sun and tilt it.\"" },
+      { "kind": "tool", "title": "Prompt 5: change it", "url": "https://www.google.com/ai", "source": "Use it as a follow-up", "why": "Copy this: \"Keep everything, but make the controls bigger, add a reset button, and explain in one line what each slider does.\"" },
+      { "kind": "doc", "title": "Google's help page", "url": "https://support.google.com/websearch/answer/16011537", "source": "Google", "why": "The part called Interactive visuals in AI Mode." }
+    ]
+  },
+  {
+    "slug": "one-dollar-genius",
+    "title": "The $1 perfect score, and who marked it",
+    "postedOn": "2026-12-26",
+    "poster": "/reels/one-dollar-genius/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Mistral Discovery", "url": "https://mistral.ai/news/mistral-discovery/", "source": "Mistral", "why": "The claim is under Frontier intelligence on a budget. Mistral ran and published the test itself." },
+      { "kind": "doc", "title": "AI and the 2026 Olympiad", "url": "https://news.airosetta.com/en/news/imo2026-ai-fullscore-claude-gpt5-6-kimi-k3", "source": "AIRosetta", "why": "Where the $51 figure for Claude Fable 5 comes from." }
+    ]
+  },
+  {
+    "slug": "paper-04-ai-town",
+    "title": "Paper 4 of 30: the AI town that threw a party",
+    "postedOn": "2026-12-26",
+    "poster": "/reels/paper-04-ai-town/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Generative Agents", "url": "https://arxiv.org/abs/2304.03442", "source": "Park and others, arXiv", "why": "The paper from the reel. The party is in sections 3.4 and 7.1." },
+      { "kind": "talk", "title": "The 30 second version", "url": "https://www.youtube.com/watch?v=ZdoU9vI2yCg", "source": "ACM SIGCHI", "why": "The authors' own short video of the town." }
+    ]
+  },
+  {
     "slug": "figure-loop",
     "title": "400 robots learning to do dishes",
     "postedOn": "2026-12-25",
