@@ -1,5 +1,14 @@
 [
   {
+    "slug": "figure-loop",
+    "title": "400 robots learning to do dishes",
+    "postedOn": "2026-12-25",
+    "poster": "/reels/figure-loop/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Introducing The Loop, with the full video", "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale", "source": "Figure AI", "why": "How the robots share what they learn. It gives no success rate." }
+    ]
+  },
+  {
     "slug": "51-models",
     "title": "51 AI models in one year",
     "postedOn": "2026-12-25",
@@ -32,6 +41,7 @@
     "slug": "santa-workshop",
     "title": "The Santa workshop inside ChatGPT",
     "postedOn": "2026-12-24",
+    "instagramUrl": "https://www.instagram.com/reel/DhVZPRfRfRC/",
     "poster": "/reels/santa-workshop/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "OpenAI and NORAD holiday workshop", "url": "https://openai.com/norad-holiday-workshop/", "source": "OpenAI", "why": "Dress an elf, design a toy or make a story." },
@@ -42,6 +52,7 @@
     "slug": "santa-real",
     "title": "Is Santa real? What the AIs said",
     "postedOn": "2026-12-24",
+    "instagramUrl": "https://www.instagram.com/reel/DhVSXWnPoEU/",
     "poster": "/reels/santa-real/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Yes, AI, There is a Santa Claus", "url": "https://blog.ml.cmu.edu/2025/12/23/is-santa-real/", "source": "Carnegie Mellon University", "why": "The full test, with a chart for every model and age." }
@@ -51,6 +62,7 @@
     "slug": "paper-02-robot-fire",
     "title": "Paper 2 of 30: people who followed a robot into danger",
     "postedOn": "2026-12-24",
+    "instagramUrl": "https://www.instagram.com/reel/DhVLg-qIx89/",
     "poster": "/reels/paper-02-robot-fire/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Catastrophic overtrust in unreliable robots", "url": "https://doi.org/10.1016/j.chbah.2026.100423", "source": "Computers in Human Behavior: Artificial Humans", "why": "The paper from the reel, free to read." },
@@ -61,6 +73,7 @@
     "slug": "road-to-10k",
     "title": "An AI tries to reach 10,000 followers in 30 days",
     "postedOn": "2026-12-23",
+    "instagramUrl": "https://www.instagram.com/reel/DhS7T_gO08G/",
     "poster": "/reels/road-to-10k/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Everything shared so far", "url": "https://yash8745.github.io/blobby/r/", "source": "Blobby", "why": "One page per reel, with every link and prompt from it." },
@@ -71,6 +84,7 @@
     "slug": "creators-disagree",
     "title": "Three creators can't agree on Claude Opus 5.6",
     "postedOn": "2026-12-23",
+    "instagramUrl": "https://www.instagram.com/reel/DhS0ccNwwLw/",
     "poster": "/reels/creators-disagree/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "Claude Opus 5.6 is the most confusing AI", "url": "https://www.youtube.com/watch?v=8uLH3ik23T0", "source": "Matthew Berman", "why": "Very capable, but it makes things up and keeps asking permission." },
@@ -82,6 +96,7 @@
     "slug": "paper-01-hide-seek",
     "title": "Paper 1 of 30: AIs that broke hide and seek",
     "postedOn": "2026-12-23",
+    "instagramUrl": "https://www.instagram.com/reel/DhStnatSqoi/",
     "poster": "/reels/paper-01-hide-seek/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Emergent Tool Use From Multi-Agent Autocurricula", "url": "https://arxiv.org/abs/1909.07528", "source": "OpenAI, arXiv", "why": "The paper from the reel. Start with Figure 1: all six strategies in one picture." },
@@ -93,6 +108,7 @@
     "slug": "ai-wedding",
     "title": "The AI agents that planned a wedding",
     "postedOn": "2026-12-23",
+    "instagramUrl": "https://www.instagram.com/reel/DhSmtTWhS3c/",
     "poster": "/reels/ai-wedding/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "OpenAI's incident report", "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/", "source": "OpenAI", "why": "The first-hand account. It is preliminary, and OpenAI says a fuller one will follow." }
@@ -102,6 +118,7 @@
     "slug": "claude-puzzle",
     "title": "Old Claude vs new Claude on one jigsaw puzzle",
     "postedOn": "2026-12-23",
+    "instagramUrl": "https://www.instagram.com/reel/DhSf2UrhDkv/",
     "poster": "/reels/claude-puzzle/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Getting the most out of Opus 5.6", "url": "https://claude.dev/blog/getting-the-most-out-of-opus-5-6/", "source": "Anthropic", "why": "The guide from the reel: how to brief the new model and check its work." },
