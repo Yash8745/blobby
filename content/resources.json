@@ -1,5 +1,40 @@
 [
   {
+    "slug": "real-or-ai",
+    "title": "Real or AI? The four clips",
+    "postedOn": "2026-12-27",
+    "poster": "/reels/real-or-ai/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "The green water ball: real", "url": "https://www.youtube.com/watch?v=bKk_7NIKY3Y", "source": "NASA Johnson, YouTube", "why": "Coloured water floating on the space station, filmed in 4K." },
+      { "kind": "talk", "title": "Washing hair in space: real", "url": "https://www.youtube.com/watch?v=uIjNfZbUYu8", "source": "NASA Johnson, YouTube", "why": "Astronaut Karen Nyberg shows how it is done, 2013." },
+      { "kind": "talk", "title": "The eagle eye and the woman: AI", "url": "https://www.youtube.com/watch?v=sF9SexIUUk8", "source": "BytePlus, YouTube", "why": "ByteDance's own demo of Seedance 2.5. The eye is at 0:12, the woman at 0:18." }
+    ]
+  },
+  {
+    "slug": "kling-one-prompt",
+    "title": "The blank prompt for an anime fight",
+    "postedOn": "2026-12-27",
+    "poster": "/reels/kling-one-prompt/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Part 1: the scene", "url": "https://kling.ai/", "source": "Copy this into your video AI", "why": "Copy this: \"WHO: [person A: hair, outfit, weapon], on the left. [Person B: hair, outfit, weapon], on the right. WHERE: [place, time of day, what moves in the background]. LOOK: hand drawn 2D anime. FIRST FRAME: [what we see before anyone moves].\"" },
+      { "kind": "tool", "title": "Part 2: the shots", "url": "https://kling.ai/", "source": "Repeat the line for each shot", "why": "Copy this: \"SHOT 1, 0 to 2 s: [what happens]. CAMERA: [low, high, close, wide]. MOVE: [push in, pan, handheld shake, hold still]. SHOT 2, 2 to 4 s: ...\"" },
+      { "kind": "tool", "title": "Part 3: the animator words", "url": "https://kling.ai/", "source": "Add these to the fast shots", "why": "Copy this: \"On the fast move, a smear frame: the arm stretches into a blur for two frames. On the hit, one black and white impact frame, camera held still. Sound: a sharp hit, then silence.\"" },
+      { "kind": "talk", "title": "The fight in the reel", "url": "https://www.youtube.com/watch?v=xKSpiGeYzss", "source": "Julz Cea, YouTube", "why": "The finished 45 seconds. The blank prompt above is ours, not the one Julz used." },
+      { "kind": "talk", "title": "You're Using Kling 4.5 Wrong for AI Anime", "url": "https://www.youtube.com/watch?v=vHxcw_Vio70", "source": "K.D.Wilson, YouTube", "why": "Where the shot by shot method and the smear and impact frames are explained. The video has sponsor links." },
+      { "kind": "talk", "title": "Draft Mode in Kling 4.5", "url": "https://www.youtube.com/watch?v=oCa2mR-ZrTM", "source": "Kling AI, YouTube", "why": "Test at 480p first, then make the 1080p version." }
+    ]
+  },
+  {
+    "slug": "paper-05-blackmail",
+    "title": "Paper 5 of 30: the AI that blackmailed Kyle",
+    "postedOn": "2026-12-27",
+    "poster": "/reels/paper-05-blackmail/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Agentic Misalignment", "url": "https://www.anthropic.com/research/agentic-misalignment", "source": "Anthropic", "why": "The write-up, with the made-up emails and the charts from the reel. All of it is a simulation." },
+      { "kind": "doc", "title": "The paper", "url": "https://arxiv.org/abs/2510.05179", "source": "arXiv", "why": "The full version." }
+    ]
+  },
+  {
     "slug": "xqc-kurzgesagt",
     "title": "xQc and Kurzgesagt on AI art",
     "postedOn": "2026-12-26",
