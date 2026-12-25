@@ -92,6 +92,7 @@
     "slug": "51-models",
     "title": "51 AI models in one year",
     "postedOn": "2026-12-25",
+    "instagramUrl": "https://www.instagram.com/reel/DhX-CMLOzGS/",
     "poster": "/reels/51-models/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "OpenAI released 51 AI models this year", "url": "https://fortune.com/2026/12/21/openai-debuts-gpt-6-2-cyber-and-gpt-ada-bringing-its-model-release-count-to-over-50-for-the-year/", "source": "Fortune", "why": "The full list with dates is at the end of the article." }
@@ -101,6 +102,7 @@
     "slug": "ai-shop",
     "title": "The AI that ran a shop and thought it was human",
     "postedOn": "2026-12-25",
+    "instagramUrl": "https://www.instagram.com/reel/DhX3LWNhQxq/",
     "poster": "/reels/ai-shop/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Project Vend: can Claude run a small shop?", "url": "https://www.anthropic.com/research/project-vend-1", "source": "Anthropic", "why": "The whole story, with the messages Claudius sent." },
