@@ -83,6 +83,7 @@
     "slug": "figure-loop",
     "title": "400 robots learning to do dishes",
     "postedOn": "2026-12-25",
+    "instagramUrl": "https://www.instagram.com/reel/DhYFFBDga0p/",
     "poster": "/reels/figure-loop/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Introducing The Loop, with the full video", "url": "https://www.figure.ai/news/introducing-the-loop-real-world-reinforcement-learning-at-fleet-scale", "source": "Figure AI", "why": "How the robots share what they learn. It gives no success rate." }
