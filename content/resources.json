@@ -1,5 +1,17 @@
 [
   {
+    "slug": "robot-bird",
+    "title": "The robot bird that swims, then flies",
+    "postedOn": "2026-12-27",
+    "poster": "/reels/robot-bird/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Leaping out of the water", "url": "https://www.youtube.com/watch?v=W3n009AyFHQ", "source": "EPFL, YouTube", "why": "The lab's own video, 98 seconds. The lake launch is at 1:21." },
+      { "kind": "doc", "title": "New flapping robot swims and flies like a diving bird", "url": "https://news.mit.edu/2026/new-flapping-robot-swims-and-flies-like-diving-bird-0709", "source": "MIT News", "why": "The plain write-up, with the 70 degree angle." },
+      { "kind": "doc", "title": "The paper, open access", "url": "https://dspace.mit.edu/entities/publication/a8ca74c5-9e2a-42f3-9ddf-636701e91ae2", "source": "Science, July 2026", "why": "The full study." },
+      { "kind": "talk", "title": "Interview with Raphael Zufferey", "url": "https://www.youtube.com/watch?v=4iMR-CvK_do", "source": "Somewhere on Earth podcast, YouTube", "why": "What goes wrong at each angle is at 7:10, and the cost of the parts at 11:19." }
+    ]
+  },
+  {
     "slug": "real-or-ai",
     "title": "Real or AI? The four clips",
     "postedOn": "2026-12-27",
