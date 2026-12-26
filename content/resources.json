@@ -38,6 +38,7 @@
     "slug": "xqc-kurzgesagt",
     "title": "xQc and Kurzgesagt on AI art",
     "postedOn": "2026-12-26",
+    "instagramUrl": "https://www.instagram.com/reel/DhapsobBSVp/",
     "poster": "/reels/xqc-kurzgesagt/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "This AI Company Has No Shame", "url": "https://www.youtube.com/watch?v=_Jm620Z6wyo", "source": "Kurzgesagt, YouTube", "why": "Their case for making art the hard way. The line about creators and artists is at 2:38." },
@@ -48,6 +49,7 @@
     "slug": "google-simulation",
     "title": "Make Google build it for you",
     "postedOn": "2026-12-26",
+    "instagramUrl": "https://www.instagram.com/reel/DhacEGkhFpR/",
     "poster": "/reels/google-simulation/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Google AI Mode", "url": "https://www.google.com/ai", "source": "Google, sign in first", "why": "Where to paste the prompts below. In English for now, and it can make mistakes." },
@@ -63,6 +65,7 @@
     "slug": "one-dollar-genius",
     "title": "The $1 perfect score, and who marked it",
     "postedOn": "2026-12-26",
+    "instagramUrl": "https://www.instagram.com/reel/Dhai1NKNjdq/",
     "poster": "/reels/one-dollar-genius/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Mistral Discovery", "url": "https://mistral.ai/news/mistral-discovery/", "source": "Mistral", "why": "The claim is under Frontier intelligence on a budget. Mistral ran and published the test itself." },
