@@ -1,5 +1,16 @@
 [
   {
+    "slug": "new-year-fireworks",
+    "title": "Opus 5.5 vs 5.6: New Year fireworks",
+    "postedOn": "2026-12-28",
+    "poster": "/reels/new-year-fireworks/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Opus 5.6's fireworks", "url": "https://yash8745.github.io/blobby/reels/new-year-fireworks/opus-5-6.html", "source": "Made in 8.5 minutes, one try", "why": "Opens and plays by itself. Nothing was changed after the model finished." },
+      { "kind": "tool", "title": "Opus 5.5's fireworks", "url": "https://yash8745.github.io/blobby/reels/new-year-fireworks/opus-5-5.html", "source": "Made in 12 minutes, one try", "why": "The same prompt, also untouched." },
+      { "kind": "tool", "title": "The full prompt", "url": "https://claude.ai/", "source": "Copy this into Claude", "why": "Copy this: \"Make one file, index.html: New Year's Eve fireworks over a city by the water at midnight, as beautiful and realistic as you can. Everything is code: no images, no libraries, no network. It fills any window size and starts by itself with no clicks. The camera moves slowly. A clock on a tower counts down the last five seconds to midnight, then the fireworks begin and build to a big finale at about 15 seconds, with their light reflecting in the water. '2027' appears in the fireworks. It must run smoothly in Chrome on a normal laptop. Write the finished file and stop.\"" }
+    ]
+  },
+  {
     "slug": "robot-bird",
     "title": "The robot bird that swims, then flies",
     "postedOn": "2026-12-27",

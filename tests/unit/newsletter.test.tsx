@@ -64,7 +64,7 @@ describe("Home", () => {
     expect(hrefs).toEqual(
       expect.arrayContaining([
         "/blobby/r/robot-bird/",
-        "/blobby/r/real-or-ai/",
+        "/blobby/r/new-year-fireworks/",
         "/blobby/r/paper-05-blackmail/",
         "/blobby/resource/reel-kit/",
         "/blobby/resource/linkedin-pack/",
