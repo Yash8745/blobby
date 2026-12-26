@@ -39,7 +39,7 @@
   {
     "slug": "paper-05-blackmail",
     "title": "Paper 5 of 30: the AI that blackmailed Kyle",
-    "postedOn": "2026-12-27",
+    "postedOn": "2026-12-28",
     "poster": "/reels/paper-05-blackmail/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Agentic Misalignment", "url": "https://www.anthropic.com/research/agentic-misalignment", "source": "Anthropic", "why": "The write-up, with the made-up emails and the charts from the reel. All of it is a simulation." },
@@ -87,7 +87,7 @@
   {
     "slug": "paper-04-ai-town",
     "title": "Paper 4 of 30: the AI town that threw a party",
-    "postedOn": "2026-12-26",
+    "postedOn": "2026-12-27",
     "poster": "/reels/paper-04-ai-town/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Generative Agents", "url": "https://arxiv.org/abs/2304.03442", "source": "Park and others, arXiv", "why": "The paper from the reel. The party is in sections 3.4 and 7.1." },

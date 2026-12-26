@@ -65,7 +65,7 @@ describe("Home", () => {
       expect.arrayContaining([
         "/blobby/r/robot-bird/",
         "/blobby/r/real-or-ai/",
-        "/blobby/r/kling-one-prompt/",
+        "/blobby/r/paper-05-blackmail/",
         "/blobby/resource/reel-kit/",
         "/blobby/resource/linkedin-pack/",
       ]),
