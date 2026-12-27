@@ -77,7 +77,7 @@ const solid = (color, rough, metal = 0) => patch(new THREE.MeshStandardMaterial(
 const add = (g, m, parent = rider) => { const x = new THREE.Mesh(g, m); x.castShadow = true; x.receiveShadow = true; parent.add(x); return x; };
 const box = (w, h, d, x, y, z) => new THREE.BoxGeometry(w, h, d).translate(x, y, z).toNonIndexed();
 add(merge([-0.44, -0.15, 0.15, 0.44].map((x) => box(0.26, 0.06, 2.1, x, 0.40, 0)).concat([box(1.25, 0.07, 0.14, 0, 0.34, 0.7), box(1.25, 0.07, 0.14, 0, 0.34, -0.7)])), solid(0xb8763a, 0.55));
-for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0, 0.06, 1.15], [0, 0.04, 0], [0, 0.05, -1.0], [0, 0.22, -1.42], [0, 0.52, -1.45], [0, 0.6, -1.2]].map(([x, y, z]) => new THREE.Vector3(s * 0.5, y, z)));
+for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0, 0.06, 1.15], [0, 0.04, 0], [0, 0.05, -1.0], [0, 0.22, -1.42], [0, 0.52, -1.45], [0, 0.6, -1.2]].map(([, y, z]) => new THREE.Vector3(s * 0.5, y, z)));
   add(new THREE.TubeGeometry(c, 40, 0.045, 8), solid(0xd8322b, 0.22, 0.3)); for (const z of [-0.7, 0.7]) add(new THREE.CylinderGeometry(0.03, 0.03, 0.32, 8).translate(s * 0.5, 0.2, z), solid(0xd8322b, 0.22, 0.3)); }
 { const g = new THREE.SphereGeometry(1, 120, 80), p = g.attributes.position; for (let i = 0; i < p.count; i++) { const y = p.getY(i); p.setY(i, y > 0 ? y * 0.94 : -Math.pow(-y, 0.8) * 0.42); const sag = y < 0.3 ? 1.06 : 1.06 - (y - 0.3) * 0.12; p.setX(i, p.getX(i) * sag); p.setZ(i, p.getZ(i) * sag); }
   g.computeVertexNormals(); add(g, slime(), body); }
