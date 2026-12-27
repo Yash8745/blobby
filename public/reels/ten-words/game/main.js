@@ -41,7 +41,7 @@ const lakeMesh = new THREE.Mesh(new THREE.PlaneGeometry(260, 320).rotateX(-Math.
   for (let i = 0; i < p.count; i++) { const u = p.getX(i), v = p.getY(i) + 0.5, x = u * 1500, k = Math.pow(v, 0.9);
     p.setXYZ(i, x + (1 - v) * 20 * Math.sin(i), -6 + k * (34 + 62 * ridge(x, 4)) * (0.8 + 0.2 * ridge(x * 1.7 + v * 90, 5)), -560 + v * -90 + 32 * ridge(x * 2 + v * 260, 4)); }
   g.computeVertexNormals();
-  const m = patch(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), { fog: 0.00125,
+  const m = patch(new THREE.MeshStandardMaterial({ roughness: 1, side: THREE.DoubleSide }), { fog: 0.00125, haze: '{ vec3 rd=normalize(vWp-cameraPosition); gl_FragColor.rgb=mix(fogCol(rd),gl_FragColor.rgb,smoothstep(14.,62.,vWp.y)); }',
     color: 'float n1=fbm(vLp.xy*vec2(.05,.03)+vLp.z*.02,6), n2=fbm(vLp.xy*vec2(.16,.07),5); float rk=smoothstep(.44,.56,n1*.6+n2*.4+(.35-vLp.y*.0022)); vec3 real=mix(vec3(.93,.95,1.),vec3(.17,.16,.21),rk); diffuseColor.rgb=mix(vec3(.90,.95,.97),real,wNoise);',
     normal: '{ float e=1.2; vec2 p=vLp.xy*vec2(.07,.05); float a=fbm(p,6),b=fbm(p+vec2(e*.07,0),6),d2=fbm(p+vec2(0,e*.05),6); normal=normalize(normal+wNormal*vec3(a-b,a-d2,0.)*5.); }' });
   const mesh = new THREE.Mesh(g, m); mesh.name = 'mountains'; mesh.frustumCulled = false; scene.add(mesh); }

@@ -10,7 +10,7 @@ const FOG = /* glsl */`
   { vec3 rd=normalize(vWp-cameraPosition); float dist=length(vWp-cameraPosition);
     float f=1.-exp(-pow(dist*FOGD,1.6)); gl_FragColor.rgb=mix(gl_FragColor.rgb,fogCol(rd),f); }`;
 /* Every surface shares the ten switches: `patch` adds them to one of three.js's own materials. */
-export function patch(mat, { vertex = '', begin = '', color = '', rough = '', normal = '', ao = '', end = '', fog = 0.0072, mask = 1 } = {}) {
+export function patch(mat, { vertex = '', begin = '', color = '', rough = '', normal = '', ao = '', end = '', fog = 0.0072, haze = '', mask = 1 } = {}) {
   mat.onBeforeCompile = (s) => {
     Object.assign(s.uniforms, U);
     s.vertexShader = s.vertexShader.replace('#include <common>', `#include <common>\n${GLSL}\nvarying vec3 vWp; varying vec3 vLp; varying float vId;\n${vertex}`)
@@ -25,9 +25,9 @@ export function patch(mat, { vertex = '', begin = '', color = '', rough = '', no
       .replace('#include <normal_fragment_maps>', `#include <normal_fragment_maps>\n${normal}`)
       .replace('#include <aomap_fragment>', `${ao}\n gAO=mix(1.,gAO,wAO); reflectedLight.indirectDiffuse*=gAO; reflectedLight.indirectSpecular*=gAO; reflectedLight.directDiffuse*=mix(1.,gAO,.45);`)
       .replace('#include <opaque_fragment>', `${end}\n#include <opaque_fragment>`)
-      .replace('#include <fog_fragment>', `${FOG.replace('FOGD', fog.toFixed(5))}\n gl_FragColor.a=${mask.toFixed(1)};`);
+      .replace('#include <fog_fragment>', `${FOG.replace('FOGD', fog.toFixed(5))}\n${haze} gl_FragColor.a=${mask.toFixed(1)};`);
   };
-  mat.customProgramCacheKey = () => begin + color + rough + normal + ao + end + fog + mask;
+  mat.customProgramCacheKey = () => begin + color + rough + normal + ao + end + fog + haze + mask;
   return mat;
 }
 const toView = 'normal=normalize((viewMatrix*vec4(N,0.)).xyz);';
