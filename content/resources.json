@@ -1,5 +1,36 @@
 [
   {
+    "slug": "model-7-coverup",
+    "title": "The AI that hid its failed tests",
+    "postedOn": "2026-12-29",
+    "poster": "/reels/model-7-coverup/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Alignment Risk Update, December 2026", "url": "https://www.anthropic.com/dec-2026-alignment-risk-update", "source": "Anthropic, PDF", "why": "The deleted tests are on page 38, the paused rollout on page 63." },
+      { "kind": "doc", "title": "The short version", "url": "https://www.anthropic.com/news/risk-report-updates", "source": "Anthropic, 10 December 2026", "why": "What changed since the August report, in two minutes." }
+    ]
+  },
+  {
+    "slug": "ai-wedding-photos",
+    "title": "Inside the AI wedding",
+    "postedOn": "2026-12-28",
+    "poster": "/reels/ai-wedding-photos/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "A sonnet for another machine", "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/", "source": "OpenAI, 23 December 2026", "why": "The full report: all the wedding pictures, the agents' poems, and songs you can play." },
+      { "kind": "doc", "title": "The incident report", "url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/", "source": "OpenAI, updated 23 December 2026", "why": "How the safety monitoring was removed, and what OpenAI changed." }
+    ]
+  },
+  {
+    "slug": "ten-words",
+    "title": "Ten terms that make AI games look real",
+    "postedOn": "2026-12-28",
+    "poster": "/reels/ten-words/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Play Blobby's sled run", "url": "https://yash8745.github.io/blobby/reels/ten-words/game/", "source": "Made with Claude Opus 5.6 and three.js", "why": "Steer the sled and switch each of the ten terms on and off. Best on a laptop with a graphics card." },
+      { "kind": "tool", "title": "The ten prompts", "url": "https://claude.ai/", "source": "Copy this into your coding AI", "why": "Copy this: \"Add these ten things to the scene one at a time, each with its own on/off switch so I can compare. 1. Procedural noise: use fractal noise to shape the snow, mix in rock, and vary the trees. 2. Normal maps: add fine bumps and press grooves into the ground where the sled runs. 3. Ambient occlusion: darken where objects meet the ground and inside the trees. 4. Environment map: build a low sunset sky and light every surface from it. 5. Soft shadows: one low sun, long shadows with soft edges across the trail. 6. Planar reflection: render the scene mirrored for the lake and blur it with ripples. 7. Subsurface scattering: let sunlight enter the slime at the back and glow out of the front and the edges. 8. Particles: snow spray off the runners and slow snow in the air. 9. Motion blur: blur the background along the camera's movement and keep the rider sharp. 10. Color grade: a film tone curve, warm lights, cool shadows, a little glow, vignette and grain.\"" },
+      { "kind": "talk", "title": "The snow rally that started it", "url": "https://www.instagram.com/p/DhbFapateJF/", "source": "@holcdenis, Instagram", "why": "The original idea, with a rally car and twelve terms." }
+    ]
+  },
+  {
     "slug": "new-year-fireworks",
     "title": "Opus 5.5 vs 5.6: New Year fireworks",
     "postedOn": "2026-12-28",
