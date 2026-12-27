@@ -1,5 +1,5 @@
 import * as THREE from './lib/three.module.js';
-import { GLSL, LAKE, cx, height, lakeAt, rnd } from './world.js';
+import { GLSL, LAKE, LOW, cx, height, lakeAt, rnd } from './world.js';
 import { branchTexture, firGeometry, coneTree, merge } from './textures.js';
 import { U, WORDS, patch, snow, ice, slime } from './materials.js';
 import { Post } from './post.js';
@@ -15,7 +15,7 @@ lake(300, 430);
 
 // light
 const hemi = new THREE.HemisphereLight(0xffffff, 0xd6e6ee, 2.6), sun = new THREE.DirectionalLight(0xffffff, 1);
-sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; sun.shadow.radius = 3;
+sun.castShadow = true; sun.shadow.mapSize.setScalar(LOW ? 1024 : 4096); sun.shadow.bias = -0.0006; sun.shadow.normalBias = 0.06; sun.shadow.radius = 3;
 Object.assign(sun.shadow.camera, { left: -48, right: 48, top: 42, bottom: -30, near: 5, far: 330 });
 scene.add(hemi, sun, sun.target);
 
@@ -30,7 +30,7 @@ const sky = new THREE.Mesh(new THREE.SphereGeometry(900, 48, 32), skyMat('wSky')
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(s, 0, 0.1, 100).texture; }
 
 // ground, dense near the trail
-const NX = 190, NZ = 330, ground = new THREE.Mesh(new THREE.PlaneGeometry(2, 1, NX, NZ).rotateX(-Math.PI / 2), snow());
+const NX = LOW ? 80 : 190, NZ = LOW ? 150 : 330, ground = new THREE.Mesh(new THREE.PlaneGeometry(2, 1, NX, NZ).rotateX(-Math.PI / 2), snow());
 { const p = ground.geometry.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i), t = p.getZ(i) + 0.5; p.setX(i, Math.sign(x) * (Math.abs(x) * 9 + Math.pow(Math.abs(x), 3) * 121)); p.setZ(i, 16 - Math.pow(1 - t, 1.7) * 300); } }
 ground.frustumCulled = false; ground.receiveShadow = true; scene.add(ground);
 const lakeMesh = new THREE.Mesh(new THREE.PlaneGeometry(260, 320).rotateX(-Math.PI / 2), ice()); lakeMesh.receiveShadow = true; scene.add(lakeMesh);
@@ -47,20 +47,20 @@ const lakeMesh = new THREE.Mesh(new THREE.PlaneGeometry(260, 320).rotateX(-Math.
   const mesh = new THREE.Mesh(g, m); mesh.name = 'mountains'; mesh.frustumCulled = false; scene.add(mesh); }
 
 // forest
-const TREES = 1100, bark = patch(new THREE.MeshStandardMaterial({ color: 0x5b3f2c, roughness: 1 }), {});
+const TREES = LOW ? 260 : 1100, ROWS = LOW ? 38 : 70, bark = patch(new THREE.MeshStandardMaterial({ color: 0x5b3f2c, roughness: 1 }), {});
 const needles = patch(new THREE.MeshStandardMaterial({ map: branchTexture(), alphaTest: 0.38, side: THREE.DoubleSide, roughness: 0.9 }), {
   color: 'diffuseColor.rgb*=.62+.45*vId; diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.90,.93,.98),smoothstep(.55,.8,fbm(vWp.xz*1.3+vWp.y,3))*.30);',
   ao: '{ float r=length(vLp.xz)/(2.95*(1.-(vLp.y-1.)/9.4)+.3); gAO=mix(.20,1.,smoothstep(.15,.95,r))*mix(.45,1.,smoothstep(0.,6.,vLp.y)); }',
   end: '{ vec3 V=normalize(cameraPosition-vWp); outgoingLight+=wSSS*diffuseColor.rgb*vec3(1.2,.7,.35)*pow(max(dot(-V,uSun),0.),6.)*.9*gAO; }' });
 const inst = (g, m) => { const x = new THREE.InstancedMesh(g, m, TREES); x.frustumCulled = false; x.castShadow = true; x.receiveShadow = true; scene.add(x); return x; };
 const trunkG = new THREE.CylinderGeometry(0.12, 0.3, 3, 7).translate(0, 1.0, 0);
-const cones = inst(coneTree(), patch(new THREE.MeshStandardMaterial({ color: 0x2fa35c, roughness: 1, flatShading: true }), {})), firs = inst(firGeometry(10), needles), trunks = inst(trunkG, bark);
+const cones = inst(coneTree(), patch(new THREE.MeshStandardMaterial({ color: 0x2fa35c, roughness: 1, flatShading: true }), {})), firs = inst(firGeometry(LOW ? 7 : 10), needles), trunks = inst(trunkG, bark);
 firs.customDepthMaterial = new THREE.MeshDepthMaterial({ depthPacking: THREE.RGBADepthPacking, map: needles.map, alphaTest: 0.38, side: THREE.DoubleSide });
 const M = new THREE.Matrix4(), Q = new THREE.Quaternion(), P = new THREE.Vector3(), S = new THREE.Vector3(), UP = new THREE.Vector3(0, 1, 0);
 let forestRow = null;
 function forest(z) {
   const row = Math.floor(-z / 4); if (row === forestRow) return; forestRow = row; let n = 0;
-  for (let i = row - 5; i < row + 70; i++) for (let k = 0; k < 18 && n < TREES; k++) {
+  for (let i = row - 5; i < row + ROWS; i++) for (let k = 0; k < (LOW ? 8 : 18) && n < TREES; k++) {
     const side = k % 2 ? 1 : -1, far = Math.floor(k / 2), d = 8.2 + far * 5.2 + rnd(i, k) * 5, zz = -(i + rnd(k, i + 5)) * 4, x = cx(zz) + side * d;
     if (rnd(i * 3, k + 2) < 0.2 || (lakeAt(zz) > 0.02 && d < 60)) continue;
     const s = 0.75 + rnd(i, k + 40) * 0.85; P.set(x, height(x, zz) - 0.35, zz); Q.setFromAxisAngle(UP, rnd(k, i) * 6.28); S.set(s * (0.9 + 0.25 * rnd(i, k + 60)), s * (0.95 + 0.3 * rnd(k, i + 60)), s);
@@ -86,7 +86,7 @@ for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * 0.30,
   const dot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); dot.position.set(0.03, 0.10, 0.05); e.add(dot); eyes.add(e); }
 
 // snow in the air and off the runners
-const SPRAY = 2600, FALL = 1800, pg = new THREE.BufferGeometry(), pp = new Float32Array((SPRAY + FALL) * 3), ps = new Float32Array((SPRAY + FALL) * 2);
+const SPRAY = LOW ? 600 : 2600, FALL = LOW ? 400 : 1800, pg = new THREE.BufferGeometry(), pp = new Float32Array((SPRAY + FALL) * 3), ps = new Float32Array((SPRAY + FALL) * 2);
 pg.setAttribute('position', new THREE.BufferAttribute(pp, 3)); pg.setAttribute('look', new THREE.BufferAttribute(ps, 2));
 const puffs = new THREE.Points(pg, new THREE.ShaderMaterial({ transparent: true, depthWrite: false, uniforms: { ...U, px: { value: 1920 } }, blending: THREE.CustomBlending, blendSrc: THREE.SrcAlphaFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.ZeroFactor, blendDstAlpha: THREE.OneFactor,
   vertexShader: `${GLSL} attribute vec2 look; uniform float px; varying float a; varying vec3 w; void main(){ w=position; vec4 m=viewMatrix*vec4(position,1.); gl_Position=projectionMatrix*m; gl_PointSize=min(look.x*px/max(-m.z,.3),px*.06); a=look.y*wPart*smoothstep(.4,1.6,-m.z); }`,
@@ -109,12 +109,12 @@ function snowAir(t, z) {
   pg.attributes.position.needsUpdate = pg.attributes.look.needsUpdate = true;
 }
 
-const mirrorRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: 2 }), mcam = camera.clone(); U.uMirror.value = mirrorRT.texture;
+const mirrorRT = new THREE.WebGLRenderTarget(4, 4, { type: THREE.HalfFloatType, samples: LOW ? 0 : 2 }), mcam = camera.clone(); U.uMirror.value = mirrorRT.texture;
 const BIAS = new THREE.Matrix4().set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1), look = new THREE.Vector3();
 let prevVP = null;
 export function resize(w, h) {
   renderer.setPixelRatio(1); renderer.setSize(w, h, false); camera.aspect = w / h; camera.fov = w > h ? 48 : 58; camera.updateProjectionMatrix();
-  post.size(w, h); mirrorRT.setSize(w >> 1, h >> 1); puffs.material.uniforms.px.value = h; prevVP = null;
+  post.size(w, h); mirrorRT.setSize(w >> (LOW ? 2 : 1), h >> (LOW ? 2 : 1)); puffs.material.uniforms.px.value = h; prevVP = null;
 }
 /* Draw the run at time t. words: {Noise: 0..1, ...}; view: {turn, near, high} for the camera; steer: metres off the line. */
 export function draw(t, words, view = {}, steer = 0) {
@@ -129,7 +129,7 @@ export function draw(t, words, view = {}, steer = 0) {
   look.set(x + (cx(z - 14) - x) * 0.4 * (1 - mid), 1.35, z - 7 * Math.cos(turn)); camera.lookAt(look); camera.rotateZ((lane(z - 9) - lane(z)) * -0.018); camera.updateMatrixWorld();
   // his face looks at the camera; he has no back
   const toCam = Math.atan2(cxx - x, cz - z) - rider.rotation.y; eyes.rotation.y = toCam + 0.16 * Math.sin(t * 0.9); const blink = Math.sin(t * 1.9) > 0.985 ? 0.12 : 1;
-  eyes.children.forEach((e) => { e.position.z = 1.035; e.rotation.x = -0.16; e.scale.set(1.12, 1.12 * blink, 1.9); e.position.x = Math.sign(e.position.x) * 0.27; });
+  eyes.children.forEach((e) => { e.position.z = 1.05; e.rotation.x = -0.16; e.scale.set(1.12, 1.12 * blink, 1.9); e.position.x = Math.sign(e.position.x) * 0.27; });
   ground.position.set(cx(z - 30), 0, z); lakeMesh.position.set(cx(-(LAKE.from + LAKE.to) / 2), 0, -(LAKE.from + LAKE.to) / 2); scene.getObjectByName('mountains').position.set(cx(z) * 0.6, 0, z); sky.position.copy(camera.position);
   forest(z); firs.visible = on('Noise') > 0.5; cones.visible = !firs.visible;
   const s = on('Sky'); hemi.intensity = 2.55 * (1 - s) + 0.12 * s; scene.environmentIntensity = 0.80 * s; sun.color.setRGB(1, 1 - 0.36 * s, 1 - 0.62 * s); sun.intensity = 1.1 + 5.4 * s;

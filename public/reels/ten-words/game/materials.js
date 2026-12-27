@@ -79,7 +79,7 @@ export const ice = () => patch(new THREE.MeshStandardMaterial({ color: 0xffffff,
 /* The slime. Subsurface scattering is light that enters at the back and leaves, bluer, at the front. */
 export const slime = () => patch(new THREE.MeshPhysicalMaterial({ color: 0x06a5ed, roughness: 0.75, clearcoat: 1, clearcoatRoughness: 0.06 }), {
   vertex: 'uniform float uWobble;',
-  begin: `{ float t=uT*7.; float k=.030+uWobble*.05; transformed+=normal*k*(sin(position.x*3.1+t)*sin(position.y*3.7-t*.8)+.6*sin(position.z*4.3+t*1.3)); }`,
+  begin: `{ float t=uT*7.; float k=.018+uWobble*.028; transformed+=normal*k*(sin(position.x*3.1+t)*sin(position.y*3.7-t*.8)+.6*sin(position.z*4.3+t*1.3)); }`,
   color: 'diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.004,.23,.62),wSSS*.55);',
   rough: 'roughnessFactor=mix(.78,mix(.34,.10,wSSS),wNormal);', mask: 0,
   normal: `{ vec3 q=vLp*5.; float e=.12; float a=vn(q.xy+q.z),b=vn(q.xy+q.z+vec2(e,0)),d2=vn(q.xy+q.z+vec2(0,e)); normal=normalize(normal+wNormal*vec3(a-b,a-d2,0.)*.22); }`,

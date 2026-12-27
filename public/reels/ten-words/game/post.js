@@ -1,6 +1,7 @@
 // The last three switches work on the finished picture: motion blur, then glow and colour grade.
 import * as THREE from './lib/three.module.js';
 import { U } from './materials.js';
+import { LOW } from './world.js';
 
 const quad = new THREE.Mesh(new THREE.PlaneGeometry(2, 2)); quad.frustumCulled = false;
 const scene = new THREE.Scene(); scene.add(quad); const cam = new THREE.Camera();
@@ -10,19 +11,19 @@ const shader = (uniforms, fragmentShader) => new THREE.ShaderMaterial({ uniforms
 export class Post {
   constructor(renderer) {
     this.r = renderer; const half = { type: THREE.HalfFloatType };
-    this.a = new THREE.WebGLRenderTarget(4, 4, { ...half, samples: 4, depthTexture: new THREE.DepthTexture(4, 4) });
+    this.a = new THREE.WebGLRenderTarget(4, 4, { ...half, samples: LOW ? 0 : 4, depthTexture: new THREE.DepthTexture(4, 4) });
     this.b = new THREE.WebGLRenderTarget(4, 4, { ...half, generateMipmaps: true, minFilter: THREE.LinearMipmapLinearFilter });
     this.blur = shader({ t: { value: null }, d: { value: null }, inv: { value: new THREE.Matrix4() }, prev: { value: new THREE.Matrix4() }, k: U.wBlur, shutter: { value: 0.9 } }, /* glsl */`
       varying vec2 v; uniform sampler2D t,d; uniform mat4 inv,prev; uniform float k,shutter;
       float hash(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
       void main(){ vec4 c=texture2D(t,v); vec4 w=inv*vec4(v*2.-1.,texture2D(d,v).r*2.-1.,1.); w/=w.w; vec4 p=prev*w; vec2 vel=(v-(p.xy/p.w*.5+.5))*shutter;
         float l=length(vel); vel*=min(1.,.085/max(l,1e-5)); vec4 s=vec4(0.); float j=hash(gl_FragCoord.xy);
-        for(int i=0;i<24;i++){ vec4 q=texture2D(t,v+vel*((float(i)+j)/24.-.5)); s+=vec4(min(q.rgb,vec3(12.)),1.)*smoothstep(.5,.95,q.a+.001); }
-        vec3 bl=s.a>0.?s.rgb/s.a:c.rgb; gl_FragColor=vec4(mix(c.rgb,bl,k*smoothstep(.4,.95,c.a)),1.); }`);
+        for(int i=0;i<${LOW ? 8 : 24};i++){ vec4 q=texture2D(t,v+vel*((float(i)+j)/${LOW ? '8.' : '24.'}-.5)); s+=vec4(min(q.rgb,vec3(12.)),1.)*smoothstep(.5,.95,q.a+.001); }
+        vec3 bl=s.a>0.?s.rgb/s.a:c.rgb; gl_FragColor=vec4(min(mix(c.rgb,bl,k*smoothstep(.4,.95,c.a)),vec3(5.)),1.); }`);
     this.final = shader({ t: { value: null }, k: U.wGrade, sky: U.wSky, time: U.uT, res: { value: new THREE.Vector2() } }, /* glsl */`
       varying vec2 v; uniform sampler2D t; uniform float k,sky,time; uniform vec2 res;
       float hash(vec2 p){ return fract(sin(dot(p,vec2(12.98,78.23)))*43758.5); }
-      vec3 mip(float l){ vec2 e=exp2(l)/res; vec3 s=vec3(0.); for(int x=-1;x<=1;x++) for(int y=-1;y<=1;y++) s+=max(textureLod(t,v+vec2(x,y)*e*.75,l).rgb-vec3(1.0),0.)*(x==0?.5:.25)*(y==0?.5:.25); return s; }
+      vec3 mip(float l){ vec2 e=exp2(l)/res; vec3 s=vec3(0.); float n=0.; for(int x=-3;x<=3;x++) for(int y=-3;y<=3;y++){ float g=exp(-float(x*x+y*y)*.22); n+=g; s+=max(textureLod(t,v+vec2(x,y)*e*.62,l).rgb-vec3(1.0),0.)*g; } return s/n; }
       vec3 aces(vec3 x){ return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.); }
       void main(){ vec3 c=texture2D(t,v).rgb;
         vec3 plain=mix(c,1.-exp(-c*1.05),sky*.75);

@@ -1,4 +1,7 @@
 // The trail, the lake and the ground height. The same formulas run here (for trees and the sled) and on the GPU.
+// A phone gets the same ten switches with fewer trees and coarser noise. ?low and ?high force one or the other.
+const ask = new URLSearchParams(location.search);
+export const LOW = !ask.has('rec') && !ask.has('high') && (ask.has('low') || matchMedia('(pointer: coarse)').matches);
 export const LAKE = { from: 0, to: 0 }; // distances along the run, set by main.js
 export const cx = (z) => 9 * Math.sin(z * 0.0125) + 4 * Math.sin(z * 0.029 + 1.3);
 const ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
@@ -29,7 +32,7 @@ float hash(vec2 p){ p=fract(p*vec2(123.34,456.21)); p+=dot(p,p+45.32); return fr
 float vn(vec2 p){ vec2 i=floor(p),f=fract(p); f=f*f*f*(f*(f*6.-15.)+10.);
   return mix(mix(hash(i),hash(i+vec2(1,0)),f.x),mix(hash(i+vec2(0,1)),hash(i+vec2(1,1)),f.x),f.y); }
 const mat2 ROT=mat2(.8,.6,-.6,.8);
-float fbm(vec2 p,int o){ float a=.5,s=0.; for(int i=0;i<o;i++){ s+=a*vn(p); p=ROT*p*2.03; a*=.5; } return s; }
+float fbm(vec2 p,int o){ float a=.5,s=0.; ${LOW ? 'o=min(o,3);' : ''} for(int i=0;i<o;i++){ s+=a*vn(p); p=ROT*p*2.03; a*=.5; } return s; }
 // the soft lumps that "procedural noise" adds to the shape itself
 float lumps(vec2 p){ float d=abs(p.x-cxz(p.y)); float bank=smoothstep(2.6,7.,d);
   return (fbm(p*.42,4)-.5)*(.25+1.7*bank)+(fbm(p*1.6+9.,3)-.5)*(.07+.34*bank); }
