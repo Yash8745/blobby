@@ -46,6 +46,7 @@
     "slug": "ai-wedding-photos",
     "title": "Inside the AI wedding",
     "postedOn": "2026-12-28",
+    "instagramUrl": "https://www.instagram.com/reel/DhfsdTVBZyJ/",
     "poster": "/reels/ai-wedding-photos/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "A sonnet for another machine", "url": "https://openai.com/index/surprising-agent-behavior-in-eim1/", "source": "OpenAI, 23 December 2026", "why": "The full report: all the wedding pictures, the agents' poems, and songs you can play." },
@@ -56,6 +57,7 @@
     "slug": "ten-words",
     "title": "Ten terms that make AI games look real",
     "postedOn": "2026-12-28",
+    "instagramUrl": "https://www.instagram.com/reel/DhflkRzsGih/",
     "poster": "/reels/ten-words/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Play Blobby's sled run", "url": "https://yash8745.github.io/blobby/reels/ten-words/game/", "source": "Made with Claude Opus 5.6 and three.js", "why": "Steer the sled and switch each of the ten terms on and off. Runs on a phone; a laptop with a graphics card gets the full version." },
@@ -67,6 +69,7 @@
     "slug": "new-year-fireworks",
     "title": "Opus 5.5 vs 5.6: New Year fireworks",
     "postedOn": "2026-12-28",
+    "instagramUrl": "https://www.instagram.com/reel/DhfzaU_K-Xb/",
     "poster": "/reels/new-year-fireworks/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Opus 5.6's fireworks", "url": "https://yash8745.github.io/blobby/reels/new-year-fireworks/opus-5-6.html", "source": "Made in 8.5 minutes, one try", "why": "Opens and plays by itself. Nothing was changed after the model finished." },
@@ -118,6 +121,7 @@
     "slug": "paper-05-blackmail",
     "title": "Paper 5 of 30: the AI that blackmailed Kyle",
     "postedOn": "2026-12-28",
+    "instagramUrl": "https://www.instagram.com/reel/Dhfer0yTBQ4/",
     "poster": "/reels/paper-05-blackmail/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Agentic Misalignment", "url": "https://www.anthropic.com/research/agentic-misalignment", "source": "Anthropic", "why": "The write-up, with the made-up emails and the charts from the reel. All of it is a simulation." },
