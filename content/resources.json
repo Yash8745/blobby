@@ -1,5 +1,38 @@
 [
   {
+    "slug": "musk-deadline",
+    "title": "Smarter than any human by the end of 2026?",
+    "postedOn": "2026-12-29",
+    "poster": "/reels/musk-deadline/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Play the games yourself", "url": "https://arcprize.org/tasks?v=3", "source": "ARC Prize, free in the browser", "why": "The same kind of games the AIs get, with no instructions. Start with LS20." },
+      { "kind": "doc", "title": "The scores", "url": "https://arcprize.org/leaderboard", "source": "ARC Prize leaderboard", "why": "86.6% is Claude Opus 5.6 on the standard ARC-AGI-3 test, 21 December 2026." },
+      { "kind": "talk", "title": "Elon Musk in Davos", "url": "https://www.youtube.com/watch?v=IgifEgm1-e0", "source": "World Economic Forum, 22 January 2026", "why": "The line about this year is at 30:33. Right after it he adds: no later than next year." },
+      { "kind": "talk", "title": "Demis Hassabis and Dario Amodei in Davos", "url": "https://www.youtube.com/watch?v=NnVW9epLlTM", "source": "World Economic Forum, 20 January 2026", "why": "The 50% by the end of the decade is at 2:58, and his answer follows." },
+      { "kind": "doc", "title": "The ARC-AGI-3 paper", "url": "https://arxiv.org/abs/2603.24621", "source": "ARC Prize Foundation, March 2026", "why": "How the games were made, and why people score 100%." }
+    ]
+  },
+  {
+    "slug": "one-gram-jumper",
+    "title": "The one-gram robot that jumps a stair",
+    "postedOn": "2026-12-29",
+    "poster": "/reels/one-gram-jumper/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Tiny robot can precisely control its jump height", "url": "https://www.washington.edu/news/2026/09/23/directhop-hopping-robot/", "source": "University of Washington, September 2026", "why": "The plain write-up, with three of the lab's videos." },
+      { "kind": "doc", "title": "The DirectHop paper", "url": "https://faculty.washington.edu/minster/files/wang_talwekar_fuller_directhop_iros2026.pdf", "source": "IROS 2026, PDF", "why": "The 28 cm jump, the 45 degree ramp for the stair and the 90% first-try recovery." }
+    ]
+  },
+  {
+    "slug": "paper-06-doom",
+    "title": "Paper 6 of 30: Doom with no game engine",
+    "postedOn": "2026-12-29",
+    "poster": "/reels/paper-06-doom/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "Diffusion Models Are Real-Time Game Engines", "url": "https://arxiv.org/abs/2408.14837", "source": "Valevski, Leviathan, Arar, Fruchter, 2024", "why": "The people test is in section 5.1 and the 3 seconds of memory in section 7." },
+      { "kind": "talk", "title": "Full gameplay videos", "url": "https://gamengen.github.io/", "source": "GameNGen project page", "why": "Five levels, every frame drawn by the AI." }
+    ]
+  },
+  {
     "slug": "model-7-coverup",
     "title": "The AI that hid its failed tests",
     "postedOn": "2026-12-29",
