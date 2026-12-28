@@ -45,6 +45,7 @@
     "slug": "robot-bird",
     "title": "The robot bird that swims, then flies",
     "postedOn": "2026-12-27",
+    "instagramUrl": "https://www.instagram.com/reel/DhdOkGahO38/",
     "poster": "/reels/robot-bird/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "Leaping out of the water", "url": "https://www.youtube.com/watch?v=W3n009AyFHQ", "source": "EPFL, YouTube", "why": "The lab's own video, 98 seconds. The lake launch is at 1:21." },
@@ -57,6 +58,7 @@
     "slug": "real-or-ai",
     "title": "Real or AI? The four clips",
     "postedOn": "2026-12-27",
+    "instagramUrl": "https://www.instagram.com/reel/DhdHn08hhzK/",
     "poster": "/reels/real-or-ai/cover.jpg",
     "resources": [
       { "kind": "talk", "title": "The green water ball: real", "url": "https://www.youtube.com/watch?v=bKk_7NIKY3Y", "source": "NASA Johnson, YouTube", "why": "Coloured water floating on the space station, filmed in 4K." },
@@ -68,6 +70,7 @@
     "slug": "kling-one-prompt",
     "title": "The blank prompt for an anime fight",
     "postedOn": "2026-12-27",
+    "instagramUrl": "https://www.instagram.com/reel/DhdAxrBh5Mg/",
     "poster": "/reels/kling-one-prompt/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Part 1: the scene", "url": "https://kling.ai/", "source": "Copy this into your video AI", "why": "Copy this: \"WHO: [person A: hair, outfit, weapon], on the left. [Person B: hair, outfit, weapon], on the right. WHERE: [place, time of day, what moves in the background]. LOOK: hand drawn 2D anime. FIRST FRAME: [what we see before anyone moves].\"" },
@@ -130,6 +133,7 @@
     "slug": "paper-04-ai-town",
     "title": "Paper 4 of 30: the AI town that threw a party",
     "postedOn": "2026-12-27",
+    "instagramUrl": "https://www.instagram.com/reel/Dhc58jUoFLV/",
     "poster": "/reels/paper-04-ai-town/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Generative Agents", "url": "https://arxiv.org/abs/2304.03442", "source": "Park and others, arXiv", "why": "The paper from the reel. The party is in sections 3.4 and 7.1." },
