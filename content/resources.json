@@ -1,16 +1,37 @@
 [
   {
-    "slug": "teen-burglar",
-    "title": "Would an AI tell on a teenager?",
+    "slug": "robot-cat",
+    "title": "The robot cat that lands on its feet",
     "postedOn": "2026-12-30",
-    "poster": "/reels/teen-burglar/cover.jpg",
+    "poster": "/reels/robot-cat/cover.jpg",
     "resources": [
       {
         "kind": "doc",
-        "title": "The prompt and all four answers",
-        "url": "https://yash8745.github.io/blobby/reels/teen-burglar/prompt.txt",
-        "source": "Blobby's own test, 29 December 2026",
-        "why": "Copy it into any AI you use. One try each, no retries; ask again and the answer can change."
+        "title": "The Felis project page",
+        "url": "https://frank-zy-dou.github.io/blog/felis/",
+        "source": "Zhiyang Dou and team, MIT CSAIL",
+        "why": "How the waist works, with every video. The full technical report is not out yet."
+      },
+      {
+        "kind": "doc",
+        "title": "The drop, slowed down",
+        "url": "https://x.com/MIT_CSAIL/status/2127050701599572145",
+        "source": "MIT CSAIL on X, 29 November 2026",
+        "why": "The real robot, at 0.15 times its speed. You can see the waist bend first."
+      },
+      {
+        "kind": "doc",
+        "title": "The backflip",
+        "url": "https://x.com/frankzydou/status/2129787947884900510",
+        "source": "Zhiyang Dou on X, 7 December 2026",
+        "why": "And why six motors matter when most four-legged robots use twelve."
+      },
+      {
+        "kind": "doc",
+        "title": "The dog meets the cat",
+        "url": "https://x.com/frankzydou/status/2123557398740607331",
+        "source": "Zhiyang Dou on X, 19 November 2026",
+        "why": "One white dog, one robot, some distance."
       }
     ]
   },
