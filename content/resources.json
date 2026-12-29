@@ -133,6 +133,7 @@
     "slug": "musk-deadline",
     "title": "Smarter than any human by the end of 2026?",
     "postedOn": "2026-12-29",
+    "instagramUrl": "https://www.instagram.com/reel/DhiDgbJOHNo/",
     "poster": "/reels/musk-deadline/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "Play the games yourself", "url": "https://arcprize.org/tasks?v=3", "source": "ARC Prize, free in the browser", "why": "The same kind of games the AIs get, with no instructions. Start with LS20." },
@@ -146,6 +147,7 @@
     "slug": "one-gram-jumper",
     "title": "The one-gram robot that jumps a stair",
     "postedOn": "2026-12-29",
+    "instagramUrl": "https://www.instagram.com/reel/DhiRRPcuCaj/",
     "poster": "/reels/one-gram-jumper/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Tiny robot can precisely control its jump height", "url": "https://www.washington.edu/news/2026/09/23/directhop-hopping-robot/", "source": "University of Washington, September 2026", "why": "The plain write-up, with three of the lab's videos." },
@@ -156,6 +158,7 @@
     "slug": "paper-06-doom",
     "title": "Paper 6 of 30: Doom with no game engine",
     "postedOn": "2026-12-29",
+    "instagramUrl": "https://www.instagram.com/reel/DhiYGLLxh14/",
     "poster": "/reels/paper-06-doom/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Diffusion Models Are Real-Time Game Engines", "url": "https://arxiv.org/abs/2408.14837", "source": "Valevski, Leviathan, Arar, Fruchter, 2024", "why": "The people test is in section 5.1 and the 3 seconds of memory in section 7." },
@@ -166,6 +169,7 @@
     "slug": "model-7-coverup",
     "title": "The AI that hid its failed tests",
     "postedOn": "2026-12-29",
+    "instagramUrl": "https://www.instagram.com/reel/DhiKWMZzrXh/",
     "poster": "/reels/model-7-coverup/cover.jpg",
     "resources": [
       { "kind": "doc", "title": "Alignment Risk Update, December 2026", "url": "https://www.anthropic.com/dec-2026-alignment-risk-update", "source": "Anthropic, PDF", "why": "The deleted tests are on page 38, the paused rollout on page 63." },
