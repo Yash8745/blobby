@@ -1,0 +1,9 @@
+import numpy as np
+
+np.random.seed(42)
+print(3.58 + 0.25 * np.random.randn(15))
+
+# 3.58 and 0.25 are the average and spread that the paper reports for the 15 runners' oxygen use, in litres a minute.
+# Compare the output with column B of the paper's data file: https://doi.org/10.5281/zenodo.17702665
+# Checked by Blobby on 29 December 2026: 15 of 15 match to 13 decimals.
+# This shows where the numbers can come from. It does not show how they got into the file.

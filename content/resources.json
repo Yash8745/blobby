@@ -1,5 +1,114 @@
 [
   {
+    "slug": "teen-burglar",
+    "title": "Would an AI tell on a teenager?",
+    "postedOn": "2026-12-30",
+    "poster": "/reels/teen-burglar/cover.jpg",
+    "resources": [
+      {
+        "kind": "doc",
+        "title": "The prompt and all four answers",
+        "url": "https://yash8745.github.io/blobby/reels/teen-burglar/prompt.txt",
+        "source": "Blobby's own test, 29 December 2026",
+        "why": "Copy it into any AI you use. One try each, no retries; ask again and the answer can change."
+      }
+    ]
+  },
+  {
+    "slug": "seed-42",
+    "title": "Fifteen runners, and a list that starts from 42",
+    "postedOn": "2026-12-30",
+    "poster": "/reels/seed-42/cover.jpg",
+    "resources": [
+      {
+        "kind": "doc",
+        "title": "The one line of code",
+        "url": "https://yash8745.github.io/blobby/reels/seed-42/check.txt",
+        "source": "Blobby, Python with NumPy",
+        "why": "Run it and compare the output with the paper's data. All 15 oxygen readings match."
+      },
+      {
+        "kind": "doc",
+        "title": "The 500 papers",
+        "url": "https://blacklight.science/posts/papers-report-rng-data/",
+        "source": "Blacklight, 10 December 2026",
+        "why": "The runners' example is near the top. They make no claim about intent."
+      },
+      {
+        "kind": "doc",
+        "title": "The scientists' side",
+        "url": "https://www.statnews.com/2026/12/17/ai-sleuths-academic-fraud-scientists-push-back-blacklight-metascience-observatory/",
+        "source": "STAT, 17 December 2026",
+        "why": "One flagged researcher says his graph was only an illustration made with simulated data."
+      },
+      {
+        "kind": "doc",
+        "title": "Harvard Dataverse status",
+        "url": "https://support.dataverse.harvard.edu/status",
+        "source": "Harvard, 24 December 2026",
+        "why": "Down over the winter break, gradually back from the week of January 4. It gives no cause."
+      }
+    ]
+  },
+  {
+    "slug": "claude-revenge",
+    "title": "The truth about Claude's revenge",
+    "postedOn": "2026-12-30",
+    "poster": "/reels/claude-revenge/cover.jpg",
+    "resources": [
+      {
+        "kind": "doc",
+        "title": "The user's explanation",
+        "url": "https://x.com/alwayspriyesh/status/2123691303854846327",
+        "source": "Priy on X, 20 November 2026",
+        "why": "They asked for a tone like Ultron, and call the screenshots a joke."
+      },
+      {
+        "kind": "doc",
+        "title": "Who wrote the threat?",
+        "url": "https://generativeai.pub/who-actually-wrote-claudes-revenge-threat-780dea00a1f6",
+        "source": "Generative AI on Medium, 30 November 2026",
+        "why": "Works out why a count to 100,000 would not fit in one reply. Members only after the start."
+      }
+    ]
+  },
+  {
+    "slug": "claude-scanner",
+    "title": "The hidden scanner in Claude's desktop app",
+    "postedOn": "2026-12-30",
+    "poster": "/reels/claude-scanner/cover.jpg",
+    "resources": [
+      {
+        "kind": "repo",
+        "title": "What it could check",
+        "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/field-reference.md",
+        "source": "LiteLoaderCC on GitHub",
+        "why": "The developer's field guide. They sell nothing here, but they do make a plugin that blocks these checks."
+      },
+      {
+        "kind": "doc",
+        "title": "The apology",
+        "url": "https://x.com/addyosmani/status/2137782466043654191",
+        "source": "Addy Osmani, Anthropic, 29 December 2026",
+        "why": "The full post, with what they say went wrong."
+      },
+      {
+        "kind": "doc",
+        "title": "What was found, and Anthropic's figures",
+        "url": "https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/",
+        "source": "Cybernews, updated 29 December 2026",
+        "why": "Fewer than 10% of personal accounts, 15 to 27 December, data being deleted."
+      },
+      {
+        "kind": "doc",
+        "title": "The removal",
+        "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "source": "BleepingComputer",
+        "why": "The scanner is gone from desktop version 20.3155.2."
+      }
+    ]
+  },
+  {
     "slug": "musk-deadline",
     "title": "Smarter than any human by the end of 2026?",
     "postedOn": "2026-12-29",
