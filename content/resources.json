@@ -1,5 +1,41 @@
 [
   {
+    "slug": "ai-bosses",
+    "title": "Three AI bosses, three deadlines for 2026",
+    "postedOn": "2026-12-31",
+    "poster": "/reels/ai-bosses/cover.jpg",
+    "resources": [
+      { "kind": "talk", "title": "Elon Musk in Davos", "url": "https://www.youtube.com/watch?v=IgifEgm1-e0&t=1508s", "source": "World Economic Forum, 22 January 2026", "why": "The robotaxi line is at 25:25." },
+      { "kind": "doc", "title": "Where Tesla robotaxis run", "url": "https://thechargeport.com/robotaxi-tracker", "source": "The Charge Port, December 2026", "why": "City by city, and which ones still have someone aboard." },
+      { "kind": "talk", "title": "Dario Amodei in Davos", "url": "https://www.youtube.com/watch?v=NnVW9epLlTM&t=125s", "source": "World Economic Forum, 20 January 2026", "why": "\"Six to twelve months away\" is at 2:06." },
+      { "kind": "doc", "title": "How much of its research Claude leads", "url": "https://www.anthropic.com/institute/measuring-pace-of-ai-development", "source": "Anthropic, 17 September 2026", "why": "26% in August, by its own count, with Claude as the judge. Not the same as all software work." },
+      { "kind": "talk", "title": "Sam Altman on the research intern", "url": "https://www.youtube.com/watch?v=ngDCxlZcecw&t=870s", "source": "OpenAI, 28 October 2025", "why": "He also says \"we may be totally wrong\", at 14:33." },
+      { "kind": "doc", "title": "OpenAI says it got there", "url": "https://openai.com/index/research-acceleration-view-inside-openai/", "source": "OpenAI, 6 September 2026", "why": "Its own measurements, which it calls preliminary." }
+    ]
+  },
+  {
+    "slug": "robot-2027",
+    "title": "Five AIs try to change 2026 to 2027",
+    "postedOn": "2026-12-31",
+    "poster": "/reels/robot-2027/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Watch every run", "url": "https://phail.ai/holidays", "source": "Positronic Robotics", "why": "Pick \"Change 2026 to 2027\" in the list. The page closes after 7 January." },
+      { "kind": "doc", "title": "The bloopers: 13 trees down in 17 tries", "url": "https://robohub.org/happy-holidays-robot-videos/", "source": "Robohub, 23 December 2026", "why": "With holiday videos from other robot labs." },
+      { "kind": "doc", "title": "How a chat model drives a robot arm", "url": "https://positronic.ro/gpt-6-2-astra-first-on-droid", "source": "Positronic Robotics, 2 December 2026", "why": "GPT-6.2 Astra looks at camera pictures and answers with up to five hand positions." }
+    ]
+  },
+  {
+    "slug": "six-terms",
+    "title": "Six terms that fix the AI website look",
+    "postedOn": "2026-12-31",
+    "poster": "/reels/six-terms/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "The prompt", "url": "https://claude.ai/", "source": "Copy this into your coding AI", "why": "Copy this: \"Redesign this page without changing a single word of its text. Work in six steps and show me each one. 1. Spot colour: a warm paper background, near-black ink, and one loud orange used only for the button and one block. No gradients, no purple. 2. Display serif: set the headline in a high-contrast display serif such as DM Serif Display, very large, tight line spacing. 3. Duotone photo: map the photo to two inks, the ink colour for shadows and the orange for midtones, on the paper colour. 4. Broken grid: left-align the headline, cut the photo out, let it run off the right edge and let the button overlap it. 5. Film grain: a fine noise layer over the whole page, low opacity, no pointer events. 6. Marquee: one slightly tilted band of text that scrolls slowly, and stops when the visitor asks for reduced motion.\"" },
+      { "kind": "doc", "title": "DM Serif Display", "url": "https://fonts.google.com/specimen/DM+Serif+Display", "source": "Google Fonts, free", "why": "The headline font in the reel." },
+      { "kind": "doc", "title": "The noodle photo", "url": "https://commons.wikimedia.org/w/index.php?curid=39923890", "source": "Wikimedia Commons, public domain", "why": "Swap in your own picture: the duotone does the rest." }
+    ]
+  },
+  {
     "slug": "robot-cat",
     "title": "The robot cat that lands on its feet",
     "postedOn": "2026-12-30",
