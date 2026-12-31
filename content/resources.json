@@ -1,5 +1,52 @@
 [
   {
+    "slug": "mario-no-back",
+    "title": "Why you can't go back in Super Mario Bros.",
+    "postedOn": "2027-01-02",
+    "poster": "/reels/mario-no-back/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "The game's code, with notes", "url": "https://gist.github.com/1wErt3r/4048722", "source": "SMBDIS.ASM by doppelganger", "why": "Search for \"L_GroundArea6\": that is the map of World 1-1. \"ChkPOffscr\" is the wall at the left edge, and \"OffscreenBoundsCheck\" deletes enemies 72 pixels behind the screen." },
+      { "kind": "doc", "title": "All 101 bytes", "url": "https://gist.github.com/1wErt3r/4048722", "source": "World 1-1, copied from the code", "why": "50 21 07 81 47 24 57 00 63 01 77 01 C9 71 68 F2 E7 73 97 FB 06 83 5C 01 D7 22 E7 00 03 A7 6C 02 B3 22 E3 01 E7 07 47 A0 57 06 A7 01 D3 00 D7 01 07 81 67 20 93 22 03 A3 1C 61 17 21 6F 33 C7 63 D8 62 E9 61 FA 60 4F B3 87 63 9C 01 B7 63 C8 62 D9 61 EA 60 39 F1 87 21 A7 01 B7 20 39 F1 5F 38 6D C1 AF 26 FD. The first two set up the level, the last one says stop, and each pair in between is one order. In C9 71, C is the column, 9 the row, and 71 means a pipe. Enemies are in a list of their own, and hills, clouds and bushes come from a pattern that repeats." },
+      { "kind": "talk", "title": "The gameplay in the reel", "url": "https://www.youtube.com/watch?v=K5yqXTh1IUw", "source": "RetroGame.Stream on YouTube", "why": "The full game with no commentary. The drawings of what the code does are mine." }
+    ]
+  },
+  {
+    "slug": "kart-rival",
+    "title": "Mario Kart 64: karts you can't see don't really drive",
+    "postedOn": "2027-01-02",
+    "poster": "/reels/kart-rival/cover.jpg",
+    "resources": [
+      { "kind": "doc", "title": "The speed rules", "url": "https://github.com/n64decomp/mk64/blob/master/src/cpu_vehicles_camera_path/cpu_speed_control.inc.c", "source": "Mario Kart 64 decompilation, fan-made", "why": "Read \"func_80007D04\". A rival behind you, or in third place or lower, gets CPU_FAST_EFFECT. One in the top two that is far ahead slows down, but only while no camera sees it." },
+      { "kind": "doc", "title": "How the two rivals are picked", "url": "https://github.com/n64decomp/mk64/blob/master/src/cpu_vehicles_camera_path.c", "source": "Mario Kart 64 decompilation, fan-made", "why": "Search for \"func_8000F124\": two random racers, Grand Prix only, never the character you chose." },
+      { "kind": "doc", "title": "What karts do off camera", "url": "https://github.com/n64decomp/mk64/blob/master/src/player_controller.c", "source": "Mario Kart 64 decompilation, fan-made", "why": "Search for \"control_cpu_movement\". It has no collision with the ground, and the kart's height is copied from the track's hidden path." },
+      { "kind": "talk", "title": "The gameplay in the reel", "url": "https://www.youtube.com/watch?v=K0HuUrJurXs", "source": "RetroGame.Stream on YouTube", "why": "The full 150cc Grand Prix with no commentary." }
+    ]
+  },
+  {
+    "slug": "jackhammer",
+    "title": "Inside a jackhammer: only air",
+    "postedOn": "2027-01-01",
+    "poster": "/reels/jackhammer/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Run the jackhammer yourself", "url": "https://yash8745.github.io/blobby/reels/jackhammer/play/", "source": "Made in code with Claude and three.js", "why": "Drag the slider from 10 to 1,000 hits a minute. Simplified: a real one has air holes and seals too." },
+      { "kind": "doc", "title": "The idea, from a patent", "url": "https://patents.google.com/patent/US4529044", "source": "US patent 4,529,044", "why": "An air cushion carries the push from the driven piston to the free one." },
+      { "kind": "doc", "title": "The machine behind the 1,000", "url": "https://www.boschtools.com/us/en/products/bh2760vc-061130A010", "source": "Bosch Brute breaker hammer", "why": "Rated at 1,000 blows a minute." }
+    ]
+  },
+  {
+    "slug": "seven-eras",
+    "title": "One slime, seven eras of video games",
+    "postedOn": "2027-01-01",
+    "poster": "/reels/seven-eras/cover.jpg",
+    "resources": [
+      { "kind": "tool", "title": "Watch it live, in code", "url": "https://yash8745.github.io/blobby/reels/seven-eras/play/", "source": "Made in code with Claude and three.js", "why": "Every world is drawn as you watch. A computer with a graphics card runs it best; the last world is heavy on a phone." },
+      { "kind": "doc", "title": "1962: Spacewar!", "url": "https://www.masswerk.at/spacewar/", "source": "Norbert Landsteiner", "why": "Play the original in your browser, with the glow of the round screen." },
+      { "kind": "doc", "title": "1972: how Pong worked without a program", "url": "https://spectrum.ieee.org/pong", "source": "IEEE Spectrum", "why": "The game was wired from logic chips." },
+      { "kind": "doc", "title": "1985: 25 colors at once", "url": "https://en.wikipedia.org/wiki/List_of_video_game_console_palettes", "source": "Wikipedia", "why": "13 for the background and 12 for the moving things." },
+      { "kind": "doc", "title": "1997: why PlayStation corners wobble", "url": "https://pikuma.com/blog/how-to-make-ps1-graphics", "source": "Pikuma", "why": "Corners were rounded to whole pixels, so they jump." }
+    ]
+  },
+  {
     "slug": "ai-bosses",
     "title": "Three AI bosses, three deadlines for 2026",
     "postedOn": "2026-12-31",
@@ -42,34 +89,10 @@
     "instagramUrl": "https://www.instagram.com/reel/DhkoSVMhIii/",
     "poster": "/reels/robot-cat/cover.jpg",
     "resources": [
-      {
-        "kind": "doc",
-        "title": "The Felis project page",
-        "url": "https://frank-zy-dou.github.io/blog/felis/",
-        "source": "Zhiyang Dou and team, MIT CSAIL",
-        "why": "How the waist works, with every video. The full technical report is not out yet."
-      },
-      {
-        "kind": "doc",
-        "title": "The drop, slowed down",
-        "url": "https://x.com/MIT_CSAIL/status/2127050701599572145",
-        "source": "MIT CSAIL on X, 29 November 2026",
-        "why": "The real robot, at 0.15 times its speed. You can see the waist bend first."
-      },
-      {
-        "kind": "doc",
-        "title": "The backflip",
-        "url": "https://x.com/frankzydou/status/2129787947884900510",
-        "source": "Zhiyang Dou on X, 7 December 2026",
-        "why": "And why six motors matter when most four-legged robots use twelve."
-      },
-      {
-        "kind": "doc",
-        "title": "The dog meets the cat",
-        "url": "https://x.com/frankzydou/status/2123557398740607331",
-        "source": "Zhiyang Dou on X, 19 November 2026",
-        "why": "One white dog, one robot, some distance."
-      }
+      { "kind": "doc", "title": "The Felis project page", "url": "https://frank-zy-dou.github.io/blog/felis/", "source": "Zhiyang Dou and team, MIT CSAIL", "why": "How the waist works, with every video. The full technical report is not out yet." },
+      { "kind": "doc", "title": "The drop, slowed down", "url": "https://x.com/MIT_CSAIL/status/2127050701599572145", "source": "MIT CSAIL on X, 29 November 2026", "why": "The real robot, at 0.15 times its speed. You can see the waist bend first." },
+      { "kind": "doc", "title": "The backflip", "url": "https://x.com/frankzydou/status/2129787947884900510", "source": "Zhiyang Dou on X, 7 December 2026", "why": "And why six motors matter when most four-legged robots use twelve." },
+      { "kind": "doc", "title": "The dog meets the cat", "url": "https://x.com/frankzydou/status/2123557398740607331", "source": "Zhiyang Dou on X, 19 November 2026", "why": "One white dog, one robot, some distance." }
     ]
   },
   {
@@ -79,34 +102,10 @@
     "instagramUrl": "https://www.instagram.com/reel/Dhk2A-ssavw/",
     "poster": "/reels/seed-42/cover.jpg",
     "resources": [
-      {
-        "kind": "doc",
-        "title": "The one line of code",
-        "url": "https://yash8745.github.io/blobby/reels/seed-42/check.txt",
-        "source": "Blobby, Python with NumPy",
-        "why": "Run it and compare the output with the paper's data. All 15 oxygen readings match."
-      },
-      {
-        "kind": "doc",
-        "title": "The 500 papers",
-        "url": "https://blacklight.science/posts/papers-report-rng-data/",
-        "source": "Blacklight, 10 December 2026",
-        "why": "The runners' example is near the top. They make no claim about intent."
-      },
-      {
-        "kind": "doc",
-        "title": "The scientists' side",
-        "url": "https://www.statnews.com/2026/12/17/ai-sleuths-academic-fraud-scientists-push-back-blacklight-metascience-observatory/",
-        "source": "STAT, 17 December 2026",
-        "why": "One flagged researcher says his graph was only an illustration made with simulated data."
-      },
-      {
-        "kind": "doc",
-        "title": "Harvard Dataverse status",
-        "url": "https://support.dataverse.harvard.edu/status",
-        "source": "Harvard, 24 December 2026",
-        "why": "Down over the winter break, gradually back from the week of January 4. It gives no cause."
-      }
+      { "kind": "doc", "title": "The one line of code", "url": "https://yash8745.github.io/blobby/reels/seed-42/check.txt", "source": "Blobby, Python with NumPy", "why": "Run it and compare the output with the paper's data. All 15 oxygen readings match." },
+      { "kind": "doc", "title": "The 500 papers", "url": "https://blacklight.science/posts/papers-report-rng-data/", "source": "Blacklight, 10 December 2026", "why": "The runners' example is near the top. They make no claim about intent." },
+      { "kind": "doc", "title": "The scientists' side", "url": "https://www.statnews.com/2026/12/17/ai-sleuths-academic-fraud-scientists-push-back-blacklight-metascience-observatory/", "source": "STAT, 17 December 2026", "why": "One flagged researcher says his graph was only an illustration made with simulated data." },
+      { "kind": "doc", "title": "Harvard Dataverse status", "url": "https://support.dataverse.harvard.edu/status", "source": "Harvard, 24 December 2026", "why": "Down over the winter break, gradually back from the week of January 4. It gives no cause." }
     ]
   },
   {
@@ -116,20 +115,8 @@
     "instagramUrl": "https://www.instagram.com/reel/DhkvIv_hDMZ/",
     "poster": "/reels/claude-revenge/cover.jpg",
     "resources": [
-      {
-        "kind": "doc",
-        "title": "The user's explanation",
-        "url": "https://x.com/alwayspriyesh/status/2123691303854846327",
-        "source": "Priy on X, 20 November 2026",
-        "why": "They asked for a tone like Ultron, and call the screenshots a joke."
-      },
-      {
-        "kind": "doc",
-        "title": "Who wrote the threat?",
-        "url": "https://generativeai.pub/who-actually-wrote-claudes-revenge-threat-780dea00a1f6",
-        "source": "Generative AI on Medium, 30 November 2026",
-        "why": "Works out why a count to 100,000 would not fit in one reply. Members only after the start."
-      }
+      { "kind": "doc", "title": "The user's explanation", "url": "https://x.com/alwayspriyesh/status/2123691303854846327", "source": "Priy on X, 20 November 2026", "why": "They asked for a tone like Ultron, and call the screenshots a joke." },
+      { "kind": "doc", "title": "Who wrote the threat?", "url": "https://generativeai.pub/who-actually-wrote-claudes-revenge-threat-780dea00a1f6", "source": "Generative AI on Medium, 30 November 2026", "why": "Works out why a count to 100,000 would not fit in one reply. Members only after the start." }
     ]
   },
   {
@@ -139,34 +126,10 @@
     "instagramUrl": "https://www.instagram.com/reel/Dhk853dh80I/",
     "poster": "/reels/claude-scanner/cover.jpg",
     "resources": [
-      {
-        "kind": "repo",
-        "title": "What it could check",
-        "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/field-reference.md",
-        "source": "LiteLoaderCC on GitHub",
-        "why": "The developer's field guide. They sell nothing here, but they do make a plugin that blocks these checks."
-      },
-      {
-        "kind": "doc",
-        "title": "The apology",
-        "url": "https://x.com/addyosmani/status/2137782466043654191",
-        "source": "Addy Osmani, Anthropic, 29 December 2026",
-        "why": "The full post, with what they say went wrong."
-      },
-      {
-        "kind": "doc",
-        "title": "What was found, and Anthropic's figures",
-        "url": "https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/",
-        "source": "Cybernews, updated 29 December 2026",
-        "why": "Fewer than 10% of personal accounts, 15 to 27 December, data being deleted."
-      },
-      {
-        "kind": "doc",
-        "title": "The removal",
-        "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
-        "source": "BleepingComputer",
-        "why": "The scanner is gone from desktop version 20.3155.2."
-      }
+      { "kind": "repo", "title": "What it could check", "url": "https://github.com/LiteLoaderCC/LiteloaderCC/blob/main/docs/field-reference.md", "source": "LiteLoaderCC on GitHub", "why": "The developer's field guide. They sell nothing here, but they do make a plugin that blocks these checks." },
+      { "kind": "doc", "title": "The apology", "url": "https://x.com/addyosmani/status/2137782466043654191", "source": "Addy Osmani, Anthropic, 29 December 2026", "why": "The full post, with what they say went wrong." },
+      { "kind": "doc", "title": "What was found, and Anthropic's figures", "url": "https://cybernews.com/security/anthropic-claude-desktop-umber-finch-tracking/", "source": "Cybernews, updated 29 December 2026", "why": "Fewer than 10% of personal accounts, 15 to 27 December, data being deleted." },
+      { "kind": "doc", "title": "The removal", "url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/", "source": "BleepingComputer", "why": "The scanner is gone from desktop version 20.3155.2." }
     ]
   },
   {
