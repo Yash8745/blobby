@@ -75,6 +75,7 @@
     "slug": "six-terms",
     "title": "Six terms that fix the AI website look",
     "postedOn": "2026-12-31",
+    "instagramUrl": "https://www.instagram.com/reel/DhnNHC4hEcZ/",
     "poster": "/reels/six-terms/cover.jpg",
     "resources": [
       { "kind": "tool", "title": "The prompt", "url": "https://claude.ai/", "source": "Copy this into your coding AI", "why": "Copy this: \"Redesign this page without changing a single word of its text. Work in six steps and show me each one. 1. Spot colour: a warm paper background, near-black ink, and one loud orange used only for the button and one block. No gradients, no purple. 2. Display serif: set the headline in a high-contrast display serif such as DM Serif Display, very large, tight line spacing. 3. Duotone photo: map the photo to two inks, the ink colour for shadows and the orange for midtones, on the paper colour. 4. Broken grid: left-align the headline, cut the photo out, let it run off the right edge and let the button overlap it. 5. Film grain: a fine noise layer over the whole page, low opacity, no pointer events. 6. Marquee: one slightly tilted band of text that scrolls slowly, and stops when the visitor asks for reduced motion.\"" },
