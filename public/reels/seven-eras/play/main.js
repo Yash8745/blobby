@@ -1,12 +1,11 @@
-import { T, W, H, SX, RINGY, YEARS, END, era } from './run.js';
+import { T, W, H, SX, RINGY, END, era, mood } from './run.js';
 import { y1962, y1972, y1985, y2014, loaded } from './flat.js';
 import { y1997, y2005 } from './solid.js';
 const cv = document.querySelector('#c'), q = cv.getContext('2d'), B = document.createElement('canvas'); B.width = W; B.height = H; const b = B.getContext('2d');
 const fr = document.createElement('iframe'); fr.src = '../../ten-words/game/index.html?rec'; document.body.append(fr); await new Promise((r) => { fr.onload = r; }); while (!fr.contentWindow.scene) await new Promise((r) => setTimeout(r, 50));
 const G = fr.contentWindow.scene, on = Object.fromEntries(G.WORDS.map((w) => [w, 1])); G.resize(W, H); const shot = fr.contentDocument.querySelector('canvas');
-function y2026(c, t) { G.draw(t - 35 + 4.5, on, {}, Math.sin((t - 35) * 1.1) * 1.6); c.drawImage(shot, 0, 0, W, H); }
+function y2026(c, t) { G.draw(t - 35 + 4.5, on, { happy: mood(t) === 'happy' }, Math.sin((t - 35) * 1.1) * 1.6); c.drawImage(shot, 0, 0, W, H); }
 const DRAW = [y1962, y1972, y1985, y1997, y2005, y2014, y2026];
-const ST = [['Courier New', '#d9ffe9'], ['Courier New', '#ffffff'], ['Schibsted', '#f8b800'], ['Schibsted', '#ffd96a'], ['Schibsted', '#ffffff'], ['Schibsted', '#ffffff'], ['Schibsted', '#ffffff']];
 document.fonts.add(await new FontFace('Schibsted', 'url(lib/SchibstedGrotesk.ttf)', { weight: '400 900' }).load()); await loaded;
 function frame(t) {
   const e = era(t), u = e ? (t - T[e]) / 0.5 : 9; q.globalAlpha = 1;

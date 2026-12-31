@@ -84,6 +84,8 @@ for (const s of [-1, 1]) { const c = new THREE.CatmullRomCurve3([[0, 0.06, 1.15]
 const eyes = new THREE.Group(); body.add(eyes);
 for (const s of [-1, 1]) { const e = new THREE.Group(); e.position.set(s * 0.30, 0.22, 0); add(new THREE.CapsuleGeometry(0.085, 0.20, 8, 20).scale(1, 1, 0.55), solid(0x05070c, 0.08), e);
   const dot = new THREE.Mesh(new THREE.SphereGeometry(0.032, 12, 12), new THREE.MeshBasicMaterial({ color: 0xffffff })); dot.position.set(0.03, 0.10, 0.05); e.add(dot); eyes.add(e); }
+const smile = new THREE.Group(); body.add(smile); // closed, happy eyes: draw(..., { happy: 1 })
+for (const s of [-1, 1]) { const a = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.036, 10, 28, Math.PI), new THREE.MeshBasicMaterial({ color: 0x0c1c2c })); a.position.x = s * 0.27; smile.add(a); }
 
 // snow in the air and off the runners
 const SPRAY = LOW ? 600 : 2600, FALL = LOW ? 400 : 1800, pg = new THREE.BufferGeometry(), pp = new Float32Array((SPRAY + FALL) * 3), ps = new Float32Array((SPRAY + FALL) * 2);
@@ -130,6 +132,7 @@ export function draw(t, words, view = {}, steer = 0) {
   // his face looks at the camera; he has no back
   const toCam = Math.atan2(cxx - x, cz - z) - rider.rotation.y; eyes.rotation.y = toCam + 0.16 * Math.sin(t * 0.9); const blink = Math.sin(t * 1.9) > 0.985 ? 0.12 : 1;
   eyes.children.forEach((e) => { e.position.z = 1.05; e.rotation.x = -0.16; e.scale.set(1.12, 1.12 * blink, 1.9); e.position.x = Math.sign(e.position.x) * 0.27; });
+  eyes.visible = !view.happy; smile.visible = !!view.happy; smile.rotation.y = eyes.rotation.y; smile.children.forEach((a) => { a.position.y = eyes.children[0].position.y - 0.05; a.position.z = 1.1; a.rotation.x = -0.16; });
   ground.position.set(cx(z - 30), 0, z); lakeMesh.position.set(cx(-(LAKE.from + LAKE.to) / 2), 0, -(LAKE.from + LAKE.to) / 2); scene.getObjectByName('mountains').position.set(cx(z) * 0.6, 0, z); sky.position.copy(camera.position);
   forest(z); firs.visible = on('Noise') > 0.5; cones.visible = !firs.visible;
   const s = on('Sky'); hemi.intensity = 2.55 * (1 - s) + 0.12 * s; scene.environmentIntensity = 0.80 * s; sun.color.setRGB(1, 1 - 0.36 * s, 1 - 0.62 * s); sun.intensity = 1.1 + 5.4 * s;
